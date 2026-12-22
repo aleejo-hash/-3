@@ -280,7 +280,6 @@
         { ang: Math.PI / 2,         dist: 0.96, note: "Raíz 14.06: mi vaquita hermosa, siempre." }
       ];
 
-      // Conexiones explícitas de la constelación (incluye estambres, pétalos, garganta, hoja y raíz)
       const STAR_LINKS = [
         [0, 1], [0, 2], [0, 3],
         [0, 4], [4, 5], [5, 6], [6, 0],
@@ -294,13 +293,13 @@
       const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
 
       const FLOWER_NOTES = [
-        "Lirios stargazer en malla 3D con tallos firmes y capullos.",
-        "Rosas en capas rubor y vino por cada día que te elijo.",
-        "Tulipanes crema y nubes de velo de novia rellenando el ramo.",
-        "Tikki cuidando el ramo entero desde arriba, mota por mota."
+        "Lirios stargazer 3D con pétalos arqueados y capullos.",
+        "Rosas en capas 3D rubor y vino por cada día que te elijo.",
+        "Tulipanes crema y velo de novia rellenando cada hueco.",
+        "Tikki en 3D cuidando el ramo entero desde arriba."
       ];
 
-      const bgDust = Array.from({ length: 100 }, (_, i) => ({
+      const bgDust = Array.from({ length: 90 }, (_, i) => ({
         x: Math.random(),
         y: Math.random(),
         r: 0.55 + (i % 3) * 0.4,
@@ -313,19 +312,18 @@
         return x - Math.floor(x);
       }
 
-      // --- 48 flores principales + racimos de velo de novia (flor nube) ---
+      // --- 48 flores 3D densas (sin huecos bajo Tikki) ---
       const flowers = [];
       const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
       lilyAngles.forEach((ang, idx) => {
-        const r = (idx < 7 ? 74 : 44) + seeded(idx) * 10;
+        const r = (idx < 7 ? 72 : 42) + seeded(idx) * 9;
         flowers.push({
           type: "lilyOpen",
           x: Math.cos(ang) * r,
-          y: -58 + (idx < 7 ? 12 : -16) + (seeded(idx + 5) - 0.5) * 10,
+          y: -46 + (idx < 7 ? 10 : -14) + (seeded(idx + 5) - 0.5) * 8,
           z: Math.sin(ang) * r,
-          rotY: -ang + Math.PI * 0.5,
-          tilt: idx < 7 ? 0.66 : 0.38,
-          size: idx < 7 ? 0.98 : 0.86,
+          rotY: -ang,
+          size: idx < 7 ? 0.95 : 0.84,
           hue: idx % 3,
           noteIdx: 0
         });
@@ -333,28 +331,26 @@
 
       for (let i = 0; i < 8; i++) {
         const ang = (i * Math.PI * 2) / 8 + 0.32;
-        const r = 60 + seeded(i + 40) * 15;
+        const r = 56 + seeded(i + 40) * 14;
         flowers.push({
           type: "lilyBud",
           x: Math.cos(ang) * r,
-          y: -84 - seeded(i + 50) * 16,
+          y: -66 - seeded(i + 50) * 12,
           z: Math.sin(ang) * r,
-          rotY: ang,
-          size: 0.82 + seeded(i + 70) * 0.14,
+          size: 0.78 + seeded(i + 70) * 0.12,
           noteIdx: 0
         });
       }
 
       for (let i = 0; i < 14; i++) {
         const ang = (i * Math.PI * 2) / 14 + (i % 2) * 0.15;
-        const r = 28 + (i % 3) * 18 + seeded(i + 100) * 8;
+        const r = 20 + (i % 3) * 18 + seeded(i + 100) * 7;
         flowers.push({
           type: "rose",
           x: Math.cos(ang) * r,
-          y: -42 + (i % 3) * 10 - 6,
+          y: -36 + (i % 3) * 8 - 8,
           z: Math.sin(ang) * r,
-          rotY: ang,
-          size: 0.82 + seeded(i + 120) * 0.15,
+          size: 0.86 + seeded(i + 120) * 0.14,
           tone: i % 3,
           noteIdx: 1
         });
@@ -362,64 +358,28 @@
 
       for (let i = 0; i < 12; i++) {
         const ang = (i * Math.PI * 2) / 12 + 0.18;
-        const r = 36 + (i % 2) * 22 + seeded(i + 150) * 8;
+        const r = 34 + (i % 2) * 20 + seeded(i + 150) * 7;
         flowers.push({
           type: "tulip",
           x: Math.cos(ang) * r,
-          y: -56 - (i % 2) * 12,
+          y: -48 - (i % 2) * 10,
           z: Math.sin(ang) * r,
-          rotY: ang,
-          size: 0.8 + seeded(i + 170) * 0.14,
+          size: 0.78 + seeded(i + 170) * 0.12,
           noteIdx: 2
         });
       }
 
-      // Racimos de velo de novia / flor nube para rellenar huecos 3D
+      // Racimos de velo de novia / flor nube (más densos alrededor del centro y base de Tikki)
       const babyBreath = [];
-      for (let i = 0; i < 96; i++) {
-        const ang = (i * 2.39996) + seeded(i + 300) * 0.4;
-        const rad = 24 + seeded(i + 400) * 78;
+      for (let i = 0; i < 110; i++) {
+        const ang = i * 2.39996 + seeded(i + 300) * 0.35;
+        const rad = 12 + seeded(i + 400) * 78;
         babyBreath.push({
           x: Math.cos(ang) * rad,
-          y: -24 - seeded(i + 500) * 78,
+          y: -26 - seeded(i + 500) * 56,
           z: Math.sin(ang) * rad,
-          r: 1.8 + seeded(i + 600) * 2.4
+          r: 2.2 + seeded(i + 600) * 2.2
         });
-      }
-
-      // --- Caché offscreen de texturas/gradientes para alto FPS ---
-      const spriteCache = {};
-      function getPetalSprite(hue) {
-        const key = "lily_" + hue;
-        if (spriteCache[key]) return spriteCache[key];
-        const c = document.createElement("canvas");
-        c.width = 96; c.height = 148;
-        const g = c.getContext("2d");
-        const palettes = [
-          ["#9d174d", "#f472b6", "#fdf2f8"],
-          ["#be185d", "#f9a8d4", "#fff1f2"],
-          ["#881337", "#fb7185", "#ffe4e6"]
-        ][hue];
-        const grad = g.createLinearGradient(48, 144, 48, 8);
-        grad.addColorStop(0, palettes[0]);
-        grad.addColorStop(0.55, palettes[1]);
-        grad.addColorStop(1, palettes[2]);
-        g.fillStyle = grad;
-        g.beginPath();
-        g.moveTo(48, 144);
-        g.bezierCurveTo(6, 108, 12, 34, 48, 8);
-        g.bezierCurveTo(84, 34, 90, 108, 48, 144);
-        g.closePath();
-        g.fill();
-        g.strokeStyle = "rgba(255,255,255,0.45)";
-        g.lineWidth = 1.6;
-        g.stroke();
-        g.fillStyle = "rgba(88, 12, 42, 0.55)";
-        for (const [mx, my, mr] of [[42, 78, 3.2], [54, 68, 2.8], [46, 94, 2.4], [52, 86, 2.2]]) {
-          g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.fill();
-        }
-        spriteCache[key] = c;
-        return c;
       }
 
       let dpr = 1, W = 0, H = 0, time = 0;
@@ -427,7 +387,7 @@
       let bloom = 0, hintBoost = 0;
       let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
       let yaw = 0.25, pitch = 0.28, targetYaw = 0.25, targetPitch = 0.28;
-      let zoom = 0.94, targetZoom = 0.94;
+      let zoom = 0.96, targetZoom = 0.96;
       let autoOrbit = true;
       let dragMode = null, dragStart = null, didDrag = false;
       const bursts = [];
@@ -444,8 +404,9 @@
       }
 
       function anchor2D() {
-        const base = Math.min(W * 0.34, H * 0.31);
-        return { cx: W * 0.5 + panX, cy: H * 0.47 + panY, base };
+        const isMobile = W < 640;
+        const base = isMobile ? Math.min(W * 0.48, H * 0.41) : Math.min(W * 0.36, H * 0.33);
+        return { cx: W * 0.5 + panX, cy: H * 0.46 + panY, base };
       }
 
       function starPos(i) {
@@ -509,7 +470,7 @@
           autoOrbit = true;
           targetYaw = 0.25;
           targetPitch = 0.28;
-          targetZoom = 0.94;
+          targetZoom = 0.96;
           orbitBtn.style.display = "inline-flex";
           orbitBtn.classList.add("active");
           hintBtn.style.display = "none";
@@ -545,7 +506,7 @@
 
       function project3D(p, scale) {
         const zCam = p.z + 540;
-        const k = (740 / Math.max(120, zCam)) * scale * zoom;
+        const k = (760 / Math.max(120, zCam)) * scale * zoom;
         return { x: W * 0.5 + p.x * k, y: H * 0.54 + p.y * k, z: p.z, k };
       }
 
@@ -570,10 +531,8 @@
         const { cx, cy: ay, base } = anchor2D();
         ctx.save();
 
-        // Silueta guía de pétalos
         for (const p of PETAL_SPECS) {
           const unlocked = lit >= p.req;
-          const active = !unlocked && lit >= p.req - 2;
           const cos = Math.cos(p.ang), sin = Math.sin(p.ang);
           const px = -sin, py = cos;
           const len = p.len * base, wid = p.wid * base;
@@ -592,22 +551,21 @@
             cx, ay
           );
           ctx.closePath();
-          ctx.fillStyle = unlocked ? "rgba(251, 113, 133, 0.14)" : "rgba(255, 228, 230, 0.025)";
+          ctx.fillStyle = unlocked ? "rgba(251, 113, 133, 0.16)" : "rgba(255, 228, 230, 0.03)";
           ctx.fill();
-          ctx.strokeStyle = unlocked ? "rgba(253, 230, 138, 0.55)" : "rgba(255, 228, 230, 0.12)";
-          ctx.lineWidth = unlocked ? 1.4 : 1;
+          ctx.strokeStyle = unlocked ? "rgba(253, 230, 138, 0.58)" : "rgba(255, 228, 230, 0.14)";
+          ctx.lineWidth = unlocked ? 1.5 : 1.1;
           ctx.stroke();
         }
 
-        // Líneas de constelación completas (incluyendo tallo, hoja y raíz)
         ctx.lineCap = "round";
         for (const [a, b] of STAR_LINKS) {
           const bothLit = a < lit && b < lit;
           const partial = !bothLit && Math.min(a, b) < lit;
           if (!bothLit && !partial) continue;
           const p1 = starPos(a), p2 = starPos(b);
-          ctx.strokeStyle = bothLit ? "rgba(253, 230, 138, 0.85)" : "rgba(251, 113, 133, 0.28)";
-          ctx.lineWidth = bothLit ? 1.9 : 1.1;
+          ctx.strokeStyle = bothLit ? "rgba(253, 230, 138, 0.88)" : "rgba(251, 113, 133, 0.32)";
+          ctx.lineWidth = bothLit ? 2.1 : 1.2;
           ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
         }
 
@@ -617,244 +575,236 @@
           const pulse = 0.5 + 0.5 * Math.sin(time * 0.07 + i * 0.8);
 
           if (isNext) {
-            const haloR = 20 + pulse * 10 + hintBoost * 16;
+            const haloR = 24 + pulse * 11 + hintBoost * 18;
             const halo = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, haloR);
-            halo.addColorStop(0, "rgba(253, 230, 138, 0.88)");
-            halo.addColorStop(0.5, "rgba(251, 113, 133, 0.35)");
+            halo.addColorStop(0, "rgba(253, 230, 138, 0.92)");
+            halo.addColorStop(0.5, "rgba(251, 113, 133, 0.38)");
             halo.addColorStop(1, "rgba(251, 113, 133, 0)");
             ctx.fillStyle = halo;
             ctx.beginPath(); ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2); ctx.fill();
           }
 
-          ctx.fillStyle = isLit ? "#fef08a" : (isNext ? "#fda4af" : "rgba(255, 228, 230, 0.44)");
-          ctx.beginPath(); ctx.arc(p.x, p.y, isLit ? 5.5 : (isNext ? 6.5 : 4), 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = isLit ? "#fef08a" : (isNext ? "#fda4af" : "rgba(255, 228, 230, 0.48)");
+          ctx.beginPath(); ctx.arc(p.x, p.y, isLit ? 6.2 : (isNext ? 7.5 : 4.8), 0, Math.PI * 2); ctx.fill();
 
           if (isLit || isNext) {
-            ctx.fillStyle = "rgba(255, 241, 244, 0.82)";
-            ctx.font = "10px ui-monospace, monospace";
+            ctx.fillStyle = "rgba(255, 241, 244, 0.88)";
+            ctx.font = "11px ui-monospace, monospace";
             ctx.textAlign = "center";
-            ctx.fillText(String(i + 1), p.x, p.y - 12);
+            ctx.fillText(String(i + 1), p.x, p.y - 14);
           }
         }
         ctx.restore();
       }
 
-      function drawBouquet3D() {
-        const scale = Math.min(W, H) * 0.0042 * bloom;
-        const faces = [];
+      // --- Motor 3D de triángulos/quads con backface culling ---
+      function drawQuad3D(p0, p1, p2, p3, scale, fill, stroke, lw) {
+        const a = project3D(p0, scale), b = project3D(p1, scale), c = project3D(p2, scale), d = project3D(p3, scale);
+        const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        if (cross <= 0) return; // backface culling real
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lw || 0.8;
+          ctx.stroke();
+        }
+      }
 
-        // Envoltorio cónico interior (vino/rubor) + exterior (papel rosa nacarado con borde dorado)
-        const wrapRings = 5, wrapSegs = 18;
-        const innerGrid = [], outerGrid = [];
-        for (let r = 0; r <= wrapRings; r++) {
-          const t = r / wrapRings;
-          const rad = 10 + Math.pow(t, 0.88) * 116;
-          const y = 152 - t * 184;
-          const rowIn = [], rowOut = [];
-          for (let s = 0; s <= wrapSegs; s++) {
-            const ang = (s / wrapSegs) * Math.PI * 2;
-            const ruffle = Math.sin(ang * 9 + t * 2.5) * (t * 9);
-            rowIn.push(rot3D(Math.cos(ang) * (rad * 0.92 + ruffle), y + 4, Math.sin(ang) * (rad * 0.92 + ruffle)));
-            rowOut.push(rot3D(Math.cos(ang) * (rad + ruffle), y, Math.sin(ang) * (rad + ruffle)));
+      function drawBouquet3D() {
+        const scale = Math.min(W, H) * 0.0043 * bloom;
+        const items = [];
+
+        // 1) Envoltorio opaco multicapa (forro vino interior + papel exterior con pliegues)
+        const rings = 5, segs = 18;
+        const outer = [], inner = [];
+        for (let r = 0; r <= rings; r++) {
+          const t = r / rings;
+          const rad = 8 + Math.pow(t, 0.88) * 116;
+          const y = 148 - t * 172;
+          const rOut = [], rIn = [];
+          for (let s = 0; s <= segs; s++) {
+            const ang = (s / segs) * Math.PI * 2;
+            const fold = Math.sin(ang * 9 + t * 2) * (t * 8);
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            rOut.push(rot3D(ca * (rad + fold), y, sa * (rad + fold)));
+            rIn.push(rot3D(ca * (rad * 0.94 + fold * 0.6), y + 5, sa * (rad * 0.94 + fold * 0.6)));
           }
-          innerGrid.push(rowIn);
-          outerGrid.push(rowOut);
+          outer.push(rOut);
+          inner.push(rIn);
         }
 
-        for (let r = 0; r < wrapRings; r++) {
-          for (let s = 0; s < wrapSegs; s++) {
-            const a = outerGrid[r][s], b = outerGrid[r + 1][s], c = outerGrid[r + 1][s + 1], d = outerGrid[r][s + 1];
-            const z = (a.z + b.z + c.z + d.z) * 0.25;
-            const shade = 0.65 + 0.35 * Math.cos((s / wrapSegs) * Math.PI * 2 - yaw);
-            const isRim = r === wrapRings - 1;
-            faces.push({
-              z,
-              draw: () => {
-                const pa = project3D(a, scale), pb = project3D(b, scale), pc = project3D(c, scale), pd = project3D(d, scale);
-                ctx.beginPath();
-                ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.lineTo(pc.x, pc.y); ctx.lineTo(pd.x, pd.y);
-                ctx.closePath();
-                ctx.fillStyle = `rgba(${Math.round(238 * shade)}, ${Math.round(176 * shade)}, ${Math.round(192 * shade)}, 0.95)`;
-                ctx.fill();
-                ctx.strokeStyle = isRim ? "rgba(253, 230, 138, 0.55)" : "rgba(255, 240, 244, 0.16)";
-                ctx.lineWidth = isRim ? 1.3 : 0.7;
-                ctx.stroke();
-              }
+        // Tapa/cama interior opaca (evita ver tallos o el vacío de adentro)
+        const capPts = inner[rings];
+        const capCenter = rot3D(0, -20, 0);
+        for (let s = 0; s < segs; s++) {
+          const a = capPts[s], b = capPts[s + 1];
+          items.push({
+            z: (a.z + b.z + capCenter.z) / 3,
+            draw: () => {
+              const pa = project3D(a, scale), pb = project3D(b, scale), pc = project3D(capCenter, scale);
+              ctx.beginPath(); ctx.moveTo(pc.x, pc.y); ctx.lineTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.closePath();
+              ctx.fillStyle = "#3b0a1c"; ctx.fill();
+            }
+          });
+        }
+
+        for (let r = 0; r < rings; r++) {
+          for (let s = 0; s < segs; s++) {
+            const a = outer[r][s], b = outer[r + 1][s], c = outer[r + 1][s + 1], d = outer[r][s + 1];
+            const angMid = ((s + 0.5) / segs) * Math.PI * 2;
+            const light = 0.62 + 0.38 * Math.max(0, Math.cos(angMid - yaw));
+            const isRim = r === rings - 1;
+            const rr = Math.round(232 * light), gg = Math.round(156 * light), bb = Math.round(178 * light);
+            items.push({
+              z: (a.z + b.z + c.z + d.z) * 0.25,
+              draw: () => drawQuad3D(
+                a, b, c, d, scale,
+                `rgb(${rr},${gg},${bb})`,
+                isRim ? "rgba(253,230,138,0.65)" : "rgba(255,240,244,0.14)",
+                isRim ? 1.4 : 0.7
+              )
             });
           }
         }
 
-        // Lazo y moño carmesí anclado en el cuello del ramo
-        const bowBase = rot3D(0, 84, 0);
+        // Ribete y moño frontal anclado al papel (sin anillo flotante)
+        const bowBase = rot3D(0, 74, 96);
         const bowPr = project3D(bowBase, scale);
-        faces.push({
-          z: bowBase.z + 18,
+        items.push({
+          z: bowBase.z + 10,
           draw: () => {
             const k = bowPr.k;
             ctx.save();
             ctx.translate(bowPr.x, bowPr.y);
-            ctx.strokeStyle = "#be123c";
-            ctx.lineWidth = Math.max(4, 9 * k);
-            ctx.beginPath(); ctx.ellipse(0, 0, 44 * k, 11 * k, 0, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = "#e11d48";
+            ctx.fillStyle = "#be123c";
             ctx.beginPath();
-            ctx.ellipse(-16 * k, 8 * k, 14 * k, 8 * k, -0.35, 0, Math.PI * 2);
-            ctx.ellipse(16 * k, 8 * k, 14 * k, 8 * k, 0.35, 0, Math.PI * 2);
+            ctx.ellipse(-18 * k, 0, 16 * k, 9 * k, -0.3, 0, Math.PI * 2);
+            ctx.ellipse(18 * k, 0, 16 * k, 9 * k, 0.3, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = "#fde68a";
-            ctx.beginPath(); ctx.arc(0, 6 * k, 5.5 * k, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(0, 0, 6.5 * k, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
           }
         });
 
-        // Tallos 3D que bajan desde cada flor al interior del ramo
+        // 2) Flores 3D con geometría real (no billboards)
         flowers.forEach((f, idx) => {
-          const top = rot3D(f.x * bloom, f.y * bloom + (1 - bloom) * 45, f.z * bloom);
-          const bot = rot3D(f.x * 0.12, 118, f.z * 0.12);
-          const pTop = project3D(top, scale), pBot = project3D(bot, scale);
-          const screenR = f.size * 22 * pTop.k;
-
-          faces.push({
-            z: top.z + 4,
+          const baseP = rot3D(f.x * bloom, f.y * bloom + (1 - bloom) * 40, f.z * bloom);
+          items.push({
+            z: baseP.z,
             draw: () => {
-              ctx.strokeStyle = "rgba(45, 106, 79, 0.72)";
-              ctx.lineWidth = Math.max(1.5, 3.2 * pTop.k);
-              ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pBot.x, pBot.y); ctx.stroke();
-            }
-          });
-
-          faces.push({
-            z: top.z,
-            draw: () => {
-              ctx.save();
-              ctx.translate(pTop.x, pTop.y);
-
               if (f.type === "lilyOpen") {
-                // Malla 3D de 6 pétalos usando sprite cacheado con perspectiva/inclinación
-                const spr = getPetalSprite(f.hue);
+                const palettes = [
+                  [[165, 24, 92], [244, 114, 182]],
+                  [[190, 24, 93], [249, 168, 212]],
+                  [[136, 19, 55], [251, 113, 133]]
+                ][f.hue];
                 for (let k = 0; k < 6; k++) {
-                  const ang = (k * Math.PI) / 3 + f.rotY * 0.25 + Math.sin(time * 0.02 + idx) * 0.03;
-                  const depthScale = 0.78 + 0.22 * Math.cos(ang + yaw);
-                  ctx.save();
-                  ctx.rotate(ang);
-                  ctx.scale(depthScale, f.tilt + 0.42);
-                  ctx.drawImage(spr, -screenR * 0.85, -screenR * 2.15, screenR * 1.7, screenR * 2.25);
-                  ctx.restore();
-                }
-                for (let k = 0; k < 5; k++) {
-                  const ang = (k * Math.PI * 2) / 5 + 0.3;
-                  const tx = Math.cos(ang) * screenR * 0.48, ty = Math.sin(ang) * screenR * 0.48;
-                  ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 1.2;
-                  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(tx, ty); ctx.stroke();
-                  ctx.fillStyle = "#d97706";
-                  ctx.beginPath(); ctx.arc(tx, ty, Math.max(1.8, screenR * 0.11), 0, Math.PI * 2); ctx.fill();
-                }
-              } else if (f.type === "lilyBud") {
-                ctx.fillStyle = "#3a7d5c";
-                ctx.beginPath();
-                ctx.moveTo(0, screenR * 0.72);
-                ctx.quadraticCurveTo(-screenR * 0.56, -screenR * 0.2, 0, -screenR * 1.45);
-                ctx.quadraticCurveTo(screenR * 0.56, -screenR * 0.2, 0, screenR * 0.72);
-                ctx.fill();
-                ctx.fillStyle = "#f9a8d4";
-                ctx.beginPath(); ctx.ellipse(0, -screenR * 1.02, screenR * 0.22, screenR * 0.4, 0, 0, Math.PI * 2); ctx.fill();
-              } else if (f.type === "rose") {
-                // Rosas con pétalos curvados en espiral (no círculos planos)
-                const tones = [
-                  ["#881337", "#be185d", "#f472b6", "#fbcfe8"],
-                  ["#9d174d", "#db2777", "#f9a8d4", "#fff1f2"],
-                  ["#701a75", "#a21caf", "#e879f9", "#fae8ff"]
-                ][f.tone];
-                for (let layer = 0; layer < 4; layer++) {
-                  const petals = 5 + layer;
-                  const rad = screenR * (0.28 + layer * 0.22);
-                  ctx.fillStyle = tones[layer];
-                  for (let p = 0; p < petals; p++) {
-                    const a = (p * Math.PI * 2) / petals + layer * 0.55;
-                    ctx.beginPath();
-                    ctx.ellipse(Math.cos(a) * rad * 0.45, Math.sin(a) * rad * 0.45, rad * 0.58, rad * 0.36, a, 0, Math.PI * 2);
-                    ctx.fill();
-                  }
-                }
-              } else {
-                // Tulipán crema con 3 pétalos en copa
-                ctx.fillStyle = "#fef3c7";
-                ctx.strokeStyle = "#f9a8d4";
-                ctx.lineWidth = 1.1;
-                for (const ox of [-0.45, 0.45, 0]) {
+                  const ang = (k * Math.PI) / 3 + f.rotY + Math.sin(time * 0.02 + idx) * 0.02;
+                  const len = 34 * f.size, wid = 11 * f.size;
+                  const cA = Math.cos(ang), sA = Math.sin(ang);
+                  const p0 = rot3D(f.x, f.y, f.z);
+                  const p1 = rot3D(f.x + cA * len * 0.55 - sA * wid, f.y - 11 * f.size, f.z + sA * len * 0.55 + cA * wid);
+                  const p2 = rot3D(f.x + cA * len, f.y - 4 * f.size, f.z + sA * len);
+                  const p3 = rot3D(f.x + cA * len * 0.55 + sA * wid, f.y - 11 * f.size, f.z + sA * len * 0.55 - cA * wid);
+
+                  const pr0 = project3D(p0, scale), pr1 = project3D(p1, scale), pr2 = project3D(p2, scale), pr3 = project3D(p3, scale);
                   ctx.beginPath();
-                  ctx.ellipse(ox * screenR, -screenR * 0.08, screenR * 0.44, screenR * 0.78, ox * 0.35, 0, Math.PI * 2);
-                  ctx.fill(); ctx.stroke();
+                  ctx.moveTo(pr0.x, pr0.y); ctx.quadraticCurveTo(pr1.x, pr1.y, pr2.x, pr2.y); ctx.quadraticCurveTo(pr3.x, pr3.y, pr0.x, pr0.y);
+                  ctx.fillStyle = `rgb(${palettes[1][0]},${palettes[1][1]},${palettes[1][2]})`;
+                  ctx.fill();
+                  ctx.strokeStyle = `rgb(${palettes[0][0]},${palettes[0][1]},${palettes[0][2]})`;
+                  ctx.lineWidth = 1.1;
+                  ctx.stroke();
                 }
+                // Centro + estambre dorado
+                const cPr = project3D(baseP, scale);
+                ctx.fillStyle = "#fde68a";
+                ctx.beginPath(); ctx.arc(cPr.x, cPr.y, Math.max(2.2, 4.5 * cPr.k), 0, Math.PI * 2); ctx.fill();
+              } else if (f.type === "lilyBud") {
+                const top = rot3D(f.x, f.y - 24 * f.size, f.z);
+                const p0 = project3D(baseP, scale), p1 = project3D(top, scale);
+                ctx.strokeStyle = "#3a7d5c"; ctx.lineWidth = Math.max(3, 6 * p0.k); ctx.lineCap = "round";
+                ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+                ctx.fillStyle = "#f9a8d4";
+                ctx.beginPath(); ctx.ellipse(p1.x, p1.y, Math.max(2.5, 5.5 * p1.k), Math.max(4, 9 * p1.k), 0, 0, Math.PI * 2); ctx.fill();
+              } else if (f.type === "rose") {
+                const tones = ["#be185d", "#db2777", "#a21caf"];
+                const pr = project3D(baseP, scale);
+                const r = Math.max(4, 12 * f.size * pr.k);
+                for (let l = 0; l < 3; l++) {
+                  ctx.fillStyle = tones[f.tone];
+                  ctx.globalAlpha = 0.72 + l * 0.14;
+                  ctx.beginPath(); ctx.arc(pr.x, pr.y, r * (1 - l * 0.24), 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+              } else {
+                const top = rot3D(f.x, f.y - 16 * f.size, f.z);
+                const p0 = project3D(baseP, scale), p1 = project3D(top, scale);
+                ctx.fillStyle = "#fef3c7"; ctx.strokeStyle = "#f9a8d4"; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.ellipse((p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5, Math.max(3.5, 8 * p1.k), Math.max(5, 12 * p1.k), 0, 0, Math.PI * 2);
+                ctx.fill(); ctx.stroke();
               }
-              ctx.restore();
             }
           });
         });
 
-        // Velo de novia / flores nube rellenando huecos
+        // 3) Velo de novia / flor nube rellenando huecos
         for (let i = 0; i < babyBreath.length; i += 2) {
           const b = babyBreath[i];
-          const p = rot3D(b.x * bloom, b.y * bloom + (1 - bloom) * 40, b.z * bloom);
-          const pr = project3D(p, scale);
-          faces.push({
-            z: p.z - 2,
+          const p = rot3D(b.x * bloom, b.y * bloom + (1 - bloom) * 35, b.z * bloom);
+          items.push({
+            z: p.z,
             draw: () => {
-              const r = Math.max(1.4, b.r * pr.k * 2.2);
-              ctx.fillStyle = "rgba(255, 251, 252, 0.88)";
-              ctx.beginPath();
-              ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2);
-              ctx.arc(pr.x + r * 0.7, pr.y - r * 0.3, r * 0.72, 0, Math.PI * 2);
-              ctx.arc(pr.x - r * 0.7, pr.y + r * 0.2, r * 0.68, 0, Math.PI * 2);
-              ctx.fill();
+              const pr = project3D(p, scale);
+              const r = Math.max(1.6, b.r * pr.k * 2.1);
+              ctx.fillStyle = "rgba(255,251,252,0.9)";
+              ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
             }
           });
         }
 
-        // Tikki (Miraculous Ladybug) posada en la cima del ramo
-        const tikkiP = project3D(rot3D(0, -108 * bloom, -4), scale);
-        faces.push({
-          z: -48,
+        // 4) Tikki esculpida en 3D (cabeza con pómulos, antenas, ojos con brillo y manchas sin tapar cara)
+        const tikkiBase = rot3D(0, -82 * bloom, 0);
+        items.push({
+          z: tikkiBase.z - 26,
           draw: () => {
-            const s = Math.max(15, 29 * tikkiP.k);
+            const pr = project3D(tikkiBase, scale);
+            const s = Math.max(16, 26 * pr.k);
             ctx.save();
-            ctx.translate(tikkiP.x, tikkiP.y);
-            ctx.strokeStyle = "#18181b";
-            ctx.lineWidth = Math.max(1.6, 2.3 * tikkiP.k);
+            ctx.translate(pr.x, pr.y);
+            // Antenas
+            ctx.strokeStyle = "#18181b"; ctx.lineWidth = Math.max(1.6, 2.2 * pr.k);
             ctx.beginPath();
-            ctx.moveTo(-s * 0.22, -s * 0.55); ctx.quadraticCurveTo(-s * 0.48, -s * 1.05, -s * 0.58, -s * 1.12);
-            ctx.moveTo(s * 0.22, -s * 0.55); ctx.quadraticCurveTo(s * 0.48, -s * 1.05, s * 0.58, -s * 1.12);
+            ctx.moveTo(-s * 0.25, -s * 0.65); ctx.quadraticCurveTo(-s * 0.55, -s * 1.2, -s * 0.68, -s * 1.25);
+            ctx.moveTo(s * 0.25, -s * 0.65); ctx.quadraticCurveTo(s * 0.55, -s * 1.2, s * 0.68, -s * 1.25);
             ctx.stroke();
             ctx.fillStyle = "#18181b";
-            ctx.beginPath();
-            ctx.arc(-s * 0.58, -s * 1.12, s * 0.12, 0, Math.PI * 2);
-            ctx.arc(s * 0.58, -s * 1.12, s * 0.12, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(-s * 0.68, -s * 1.25, s * 0.12, 0, Math.PI * 2); ctx.arc(s * 0.68, -s * 1.25, s * 0.12, 0, Math.PI * 2); ctx.fill();
+            // Cabeza roja de Tikki
             ctx.fillStyle = "#e11d48";
-            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.68, s * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.78, s * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+            // Manchas laterales
             ctx.fillStyle = "#18181b";
-            ctx.beginPath();
-            ctx.arc(-s * 0.46, -s * 0.15, s * 0.1, 0, Math.PI * 2);
-            ctx.arc(s * 0.46, -s * 0.15, s * 0.1, 0, Math.PI * 2);
-            ctx.arc(-s * 0.34, s * 0.36, s * 0.085, 0, Math.PI * 2);
-            ctx.arc(s * 0.34, s * 0.36, s * 0.085, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(-s * 0.62, -s * 0.18, s * 0.11, 0, Math.PI * 2); ctx.arc(s * 0.62, -s * 0.18, s * 0.11, 0, Math.PI * 2); ctx.fill();
+            // Ojos azules con brillo
             ctx.fillStyle = "#1d4ed8";
-            ctx.beginPath();
-            ctx.ellipse(-s * 0.21, 0.02 * s, s * 0.15, s * 0.22, 0, 0, Math.PI * 2);
-            ctx.ellipse(s * 0.21, 0.02 * s, s * 0.15, s * 0.22, 0, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.ellipse(-s * 0.24, 0, s * 0.16, s * 0.25, 0, 0, Math.PI * 2); ctx.ellipse(s * 0.24, 0, s * 0.16, s * 0.25, 0, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(-s * 0.25, -s * 0.06, s * 0.06, 0, Math.PI * 2);
-            ctx.arc(s * 0.17, -s * 0.06, s * 0.06, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(-s * 0.28, -s * 0.08, s * 0.065, 0, Math.PI * 2); ctx.arc(s * 0.2, -s * 0.08, s * 0.065, 0, Math.PI * 2); ctx.fill();
+            // Sonrisa
+            ctx.strokeStyle = "#18181b"; ctx.lineWidth = Math.max(1.2, 1.8 * pr.k);
+            ctx.beginPath(); ctx.arc(0, s * 0.16, s * 0.18, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
             ctx.restore();
           }
         });
 
-        faces.sort((a, b) => b.z - a.z);
-        for (const f of faces) f.draw();
+        items.sort((a, b) => b.z - a.z);
+        for (const it of items) it.draw();
       }
 
       function drawBursts() {
@@ -941,7 +891,7 @@
         }
 
         const target = starPos(lit);
-        if (Math.hypot(x - target.x, y - target.y) <= 46) {
+        if (Math.hypot(x - target.x, y - target.y) <= 54) {
           lightStar(lit);
         } else {
           note.textContent = `Busca la estrella #${lit + 1} (o toca Pista arriba).`;
