@@ -246,57 +246,56 @@
       const songBtn = document.getElementById("songBtn");
       const resetBtn = document.getElementById("resetBtn");
 
-      // 6 pétalos abiertos de lirio (forma de estrella floral de 6 puntas redondeadas),
-      // 3 estambres arqueados al centro y tallo elegante con 2 hojas suaves.
+      // 22 estrellas dispuestas sobre la anatomía de un lirio stargazer:
+      // 6 pétalos abiertos con punta suave, 3 estambres arqueados, centro, tallo y hoja.
       const STAR_DEFS = [
-        // 0: Corazón del lirio
-        { nx: 0.00,  ny: 0.02,  note: "El centro: donde aterriza mi cabeza cuando el día se pone pesado.", role: "core" },
+        // 0: Centro
+        { nx: 0.00,  ny: 0.04,  note: "El centro: donde aterriza mi cabeza cuando el día se pone pesado.", role: "core" },
 
         // 1-3: Estambres arqueados con polen
-        { nx: -0.14, ny: -0.17, note: "Estambre izquierdo: tu voz cuando me dice que ya llegaste.", role: "stamen" },
-        { nx: 0.00,  ny: -0.24, note: "Estambre central: ese brillo que no se apaga ni lejos.", role: "stamen" },
-        { nx: 0.14,  ny: -0.17, note: "Estambre derecho: tu risa corta cuando finges ser seria.", role: "stamen" },
+        { nx: -0.15, ny: -0.16, note: "Estambre izquierdo: tu voz cuando me dice que ya llegaste.", role: "stamen" },
+        { nx: 0.00,  ny: -0.25, note: "Estambre central: ese brillo que no se apaga ni lejos.", role: "stamen" },
+        { nx: 0.15,  ny: -0.16, note: "Estambre derecho: tu risa corta cuando finges ser seria.", role: "stamen" },
 
-        // 4-6: Pétalo superior (ancho y curvo, sin pico de pino)
-        { nx: -0.18, ny: -0.45, note: "Hombro del pétalo alto: tu terquedad bonita.", role: "petal" },
-        { nx: 0.00,  ny: -0.66, note: "Punta superior del lirio: lo alto que me haces apuntar.", role: "petal" },
-        { nx: 0.18,  ny: -0.45, note: "Borde alto derecho: cómo me lees sin que diga mucho.", role: "petal" },
+        // 4-6: Pétalo superior (esbelto y arqueado)
+        { nx: -0.11, ny: -0.34, note: "Base del pétalo alto: tu terquedad bonita.", role: "petal" },
+        { nx: 0.00,  ny: -0.68, note: "Punta del lirio: lo alto que me haces apuntar.", role: "petal" },
+        { nx: 0.11,  ny: -0.34, note: "Borde alto derecho: cómo me lees sin que diga mucho.", role: "petal" },
 
-        // 7-9: Pétalo superior izquierdo (abierto hacia afuera)
-        { nx: -0.45, ny: -0.46, note: "Ala alta izquierda: las madrugadas hablando de cualquier cosa.", role: "petal" },
-        { nx: -0.72, ny: -0.36, note: "Punta izquierda alta: el tramo largo sin soltarte.", role: "petal" },
-        { nx: -0.52, ny: -0.14, note: "Curva izquierda: la calma después de un día pesado.", role: "petal" },
+        // 7-9: Pétalo superior izquierdo (abierto y curvo)
+        { nx: -0.29, ny: -0.16, note: "Ala izquierda: las madrugadas hablando de cualquier cosa.", role: "petal" },
+        { nx: -0.66, ny: -0.34, note: "Punta izquierda alta: el tramo largo sin soltarte.", role: "petal" },
+        { nx: -0.38, ny: 0.04,  note: "Curva izquierda: la calma después de un día pesado.", role: "petal" },
 
         // 10-12: Pétalo superior derecho
-        { nx: 0.45,  ny: -0.46, note: "Ala alta derecha: lo mucho que me importa cómo estás.", role: "petal" },
-        { nx: 0.72,  ny: -0.36, note: "Punta derecha alta: cada kilómetro que no pudo ganar.", role: "petal" },
-        { nx: 0.52,  ny: -0.14, note: "Curva derecha: el refugio que armamos a distancia.", role: "petal" },
+        { nx: 0.29,  ny: -0.16, note: "Ala derecha: lo mucho que me importa cómo estás.", role: "petal" },
+        { nx: 0.66,  ny: -0.34, note: "Punta derecha alta: cada kilómetro que no pudo ganar.", role: "petal" },
+        { nx: 0.38,  ny: 0.04,  note: "Curva derecha: el refugio que armamos a distancia.", role: "petal" },
 
-        // 13-15: Pétalo inferior izquierdo
-        { nx: -0.56, ny: 0.18,  note: "Pétalo bajo izquierdo: tus audios guardados como oro.", role: "petal" },
-        { nx: -0.64, ny: 0.42,  note: "Punta baja izquierda: no irme nunca a las malas.", role: "petal" },
-        { nx: -0.32, ny: 0.36,  note: "Base izquierda: la certeza de volver a buscarte.", role: "petal" },
+        // 13-15: Pétalo inferior izquierdo (caída elegante hacia afuera)
+        { nx: -0.27, ny: 0.18,  note: "Cáliz izquierdo: tus audios guardados como oro.", role: "petal" },
+        { nx: -0.56, ny: 0.42,  note: "Punta baja izquierda: no irme nunca a las malas.", role: "petal" },
+        { nx: -0.18, ny: 0.34,  note: "Base izquierda: la certeza de volver a buscarte.", role: "petal" },
 
         // 16-18: Pétalo inferior derecho
-        { nx: 0.56,  ny: 0.18,  note: "Pétalo bajo derecho: lo real que se siente quererte.", role: "petal" },
-        { nx: 0.64,  ny: 0.42,  note: "Punta baja derecha: seguir eligiendo el 14.06.", role: "petal" },
-        { nx: 0.32,  ny: 0.36,  note: "Base derecha: todo lo que construimos.", role: "petal" },
+        { nx: 0.27,  ny: 0.18,  note: "Cáliz derecho: lo real que se siente quererte.", role: "petal" },
+        { nx: 0.56,  ny: 0.42,  note: "Punta baja derecha: seguir eligiendo el 14.06.", role: "petal" },
+        { nx: 0.18,  ny: 0.34,  note: "Base derecha: todo lo que construimos.", role: "petal" },
 
-        // 19-21: Tallo con hojas laterales suaves
-        { nx: 0.00,  ny: 0.33,  note: "Garganta del lirio: donde nace el tallo.", role: "stem" },
-        { nx: -0.24, ny: 0.58,  note: "Hoja del tallo: crecer juntos aunque el mapa sea largo.", role: "leaf" },
-        { nx: 0.00,  ny: 0.84,  note: "Raíz 14.06: mi vaquita hermosa, siempre.", role: "stem" }
+        // 19-21: Tallo suave y hoja
+        { nx: 0.00,  ny: 0.36,  note: "Garganta del lirio: donde nace el tallo.", role: "stem" },
+        { nx: -0.23, ny: 0.56,  note: "Hoja del tallo: crecer juntos aunque el mapa sea largo.", role: "leaf" },
+        { nx: 0.02,  ny: 0.84,  note: "Raíz 14.06: mi vaquita hermosa, siempre.", role: "stem" }
       ];
 
-      // Cada enlace define curvatura perpendicular (curve) para que los pétalos se abran como lirio
-      const LINKS = [
-        [0, 1, -0.12], [0, 2, 0.0], [0, 3, 0.12],
-        [0, 4, -0.14], [4, 5, -0.16], [5, 6, -0.16], [6, 0, 0.14],
-        [0, 7, -0.18], [7, 8, -0.16], [8, 9, -0.18], [9, 0, 0.10],
-        [0, 10, 0.18], [10, 11, 0.16], [11, 12, 0.18], [12, 0, -0.10],
-        [0, 13, -0.16], [13, 14, -0.18], [14, 15, -0.16], [15, 19, 0.10],
-        [0, 16, 0.16], [16, 17, 0.18], [17, 18, 0.16], [18, 19, -0.10],
-        [19, 20, -0.20], [19, 21, 0.04]
+      // Definición de los 6 pétalos en coordenadas normalizadas (cx, cy, ángulo, largo, ancho)
+      const PETALS = [
+        { ang: -Math.PI / 2,        len: 0.68, wid: 0.19, req: 6 },
+        { ang: -Math.PI / 2 - 0.68, len: 0.66, wid: 0.18, req: 9 },
+        { ang: -Math.PI / 2 + 0.68, len: 0.66, wid: 0.18, req: 12 },
+        { ang: Math.PI / 2 + 0.82,  len: 0.56, wid: 0.17, req: 15 },
+        { ang: Math.PI / 2 - 0.82,  len: 0.56, wid: 0.17, req: 18 },
+        { ang: Math.PI / 2,         len: 0.42, wid: 0.15, req: 19 }
       ];
 
       const SCALE = [
@@ -342,11 +341,16 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function starPos(i) {
-        const def = STAR_DEFS[i];
+      function anchor() {
         const base = Math.min(W * 0.44, H * 0.39);
         const cx = W * 0.5 + panX;
-        const cy = H * 0.44 + panY;
+        const cy = H * 0.43 + panY;
+        return { cx, cy, base };
+      }
+
+      function starPos(i) {
+        const def = STAR_DEFS[i];
+        const { cx, cy, base } = anchor();
         return {
           x: cx + def.nx * base,
           y: cy + def.ny * base
@@ -496,63 +500,97 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      function drawLinks() {
+      function petalPath(cx, cy, base, p) {
+        const cos = Math.cos(p.ang);
+        const sin = Math.sin(p.ang);
+        const px = -sin;
+        const py = cos;
+
+        const len = p.len * base;
+        const wid = p.wid * base;
+
+        const tipX = cx + cos * len;
+        const tipY = cy + sin * len;
+
+        const c1x = cx + cos * (len * 0.34) + px * wid;
+        const c1y = cy + sin * (len * 0.34) + py * wid;
+        const c2x = cx + cos * (len * 0.78) + px * (wid * 0.62);
+        const c2y = cy + sin * (len * 0.78) + py * (wid * 0.62);
+
+        const c3x = cx + cos * (len * 0.78) - px * (wid * 0.62);
+        const c3y = cy + sin * (len * 0.78) - py * (wid * 0.62);
+        const c4x = cx + cos * (len * 0.34) - px * wid;
+        const c4y = cy + sin * (len * 0.34) - py * wid;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.bezierCurveTo(c1x, c1y, c2x, c2y, tipX, tipY);
+        ctx.bezierCurveTo(c3x, c3y, c4x, c4y, cx, cy);
+        ctx.closePath();
+      }
+
+      function drawLilyGeometry() {
+        const { cx, cy, base } = anchor();
         ctx.save();
-        ctx.lineCap = "round";
 
-        // Silueta guía muy sutil del lirio para orientar la forma
-        const base = Math.min(W * 0.44, H * 0.39);
-        const cx = W * 0.5 + panX;
-        const cy = H * 0.44 + panY;
-        const angles = [-90, -30, 30, 90, 150, 210];
-        ctx.strokeStyle = completed ? "rgba(253, 230, 138, 0.14)" : "rgba(255, 228, 230, 0.05)";
-        ctx.lineWidth = 1.2;
-        for (const deg of angles) {
-          const rad = (deg * Math.PI) / 180;
-          const tipX = cx + Math.cos(rad) * base * 0.68;
-          const tipY = cy + Math.sin(rad) * base * 0.68;
-          const perp = rad + Math.PI / 2;
-          const spread = base * 0.22;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.quadraticCurveTo(
-            cx + Math.cos(rad) * base * 0.38 + Math.cos(perp) * spread,
-            cy + Math.sin(rad) * base * 0.38 + Math.sin(perp) * spread,
-            tipX, tipY
-          );
-          ctx.quadraticCurveTo(
-            cx + Math.cos(rad) * base * 0.38 - Math.cos(perp) * spread,
-            cy + Math.sin(rad) * base * 0.38 - Math.sin(perp) * spread,
-            cx, cy
-          );
-          ctx.stroke();
-        }
+        // Pétalos orgánicos con Bézier cúbicas (se iluminan progresivamente)
+        for (const p of PETALS) {
+          const unlocked = completed || lit >= p.req;
+          const active = !unlocked && lit >= p.req - 2;
+          if (!unlocked && !active) continue;
 
-        for (const [a, b, curve] of LINKS) {
-          const active = a < lit && b < lit;
-          const partial = !active && (a === lit || b === lit) && Math.min(a, b) < lit;
-          if (!active && !partial && !completed) continue;
+          petalPath(cx, cy, base, p);
+          ctx.fillStyle = unlocked
+            ? "rgba(251, 113, 133, 0.14)"
+            : "rgba(251, 113, 133, 0.04)";
+          ctx.fill();
 
-          const p1 = starPos(a);
-          const p2 = starPos(b);
-          const dx = p2.x - p1.x;
-          const dy = p2.y - p1.y;
-          const nx = -dy;
-          const ny = dx;
-          const ctrlX = (p1.x + p2.x) * 0.5 + nx * curve;
-          const ctrlY = (p1.y + p2.y) * 0.5 + ny * curve;
-
-          ctx.strokeStyle = completed
+          ctx.strokeStyle = unlocked
             ? "rgba(253, 230, 138, 0.78)"
-            : active
-              ? "rgba(251, 113, 133, 0.72)"
-              : "rgba(253, 230, 138, 0.22)";
-          ctx.lineWidth = completed ? 2.2 : 1.6;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.quadraticCurveTo(ctrlX, ctrlY, p2.x, p2.y);
+            : "rgba(251, 113, 133, 0.35)";
+          ctx.lineWidth = unlocked ? 1.8 : 1.1;
           ctx.stroke();
         }
+
+        // Estambres arqueados (1, 2, 3)
+        if (lit >= 1) {
+          const center = starPos(0);
+          for (const idx of [1, 2, 3]) {
+            if (idx > lit && !completed) continue;
+            const st = starPos(idx);
+            ctx.strokeStyle = "rgba(253, 230, 138, 0.7)";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(center.x, center.y);
+            ctx.quadraticCurveTo(
+              (center.x + st.x) * 0.5,
+              (center.y + st.y) * 0.5 - 8,
+              st.x, st.y
+            );
+            ctx.stroke();
+          }
+        }
+
+        // Tallo y hoja (19 -> 20, 19 -> 21)
+        if (lit >= 19 || completed) {
+          const p19 = starPos(19);
+          const p20 = starPos(20);
+          const p21 = starPos(21);
+          ctx.strokeStyle = "rgba(253, 230, 138, 0.65)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(p19.x, p19.y);
+          ctx.quadraticCurveTo(p19.x - 10, (p19.y + p21.y) * 0.5, p21.x, p21.y);
+          ctx.stroke();
+
+          if (lit >= 20 || completed) {
+            ctx.beginPath();
+            ctx.moveTo(p19.x, (p19.y + p21.y) * 0.52);
+            ctx.quadraticCurveTo(p20.x, p20.y - 12, p20.x, p20.y);
+            ctx.stroke();
+          }
+        }
+
         ctx.restore();
       }
 
@@ -632,7 +670,7 @@
 
         drawSky();
         drawAura();
-        drawLinks();
+        drawLilyGeometry();
         drawStars();
         drawEffects();
         requestAnimationFrame(loop);
