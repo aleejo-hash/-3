@@ -323,7 +323,6 @@
         return x - Math.floor(x);
       }
 
-      // --- 48 flores 3D escalonadas para evitar interpenetración ---
       const flowers = [];
       const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
       lilyAngles.forEach((ang, idx) => {
@@ -347,8 +346,7 @@
           x: Math.cos(ang) * r,
           y: -70 - (i % 2) * 8,
           z: Math.sin(ang) * r,
-          size: 0.78,
-          stemBase: { x: Math.cos(ang) * 18, y: 144, z: Math.sin(ang) * 18 }
+          size: 0.78
         });
       }
 
@@ -391,7 +389,7 @@
 
       const pearls = Array.from({ length: 18 }, (_, i) => ({
         ang: (i / 18) * Math.PI * 2,
-        rad: 118,
+        rad: 112,
         y: -24
       }));
 
@@ -609,6 +607,14 @@
         ctx.restore();
       }
 
+      function coneRadiusAt(t) {
+        return 8 + Math.pow(t, 0.88) * 114;
+      }
+
+      function coneYAt(t) {
+        return 148 - t * 172;
+      }
+
       function drawQuad3D(p0, p1, p2, p3, scale, fill, stroke, lw, twoSided) {
         const a = project3D(p0, scale), b = project3D(p1, scale), c = project3D(p2, scale), d = project3D(p3, scale);
         const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
@@ -629,16 +635,16 @@
         const scale = Math.min(W, H) * 0.0042 * bloom;
         const items = [];
 
-        const rings = 5, segs = 18;
+        const rings = 5, segs = 20;
         const outer = [], inner = [];
         for (let r = 0; r <= rings; r++) {
           const t = r / rings;
-          const rad = 8 + Math.pow(t, 0.88) * 114;
-          const y = 148 - t * 172;
+          const rad = coneRadiusAt(t);
+          const y = coneYAt(t);
           const rOut = [], rIn = [];
           for (let s = 0; s <= segs; s++) {
             const ang = (s / segs) * Math.PI * 2;
-            const fold = Math.sin(ang * 9 + t * 2) * (t * 7);
+            const fold = Math.sin(ang * 10 + t * 2) * (t * 6);
             const ca = Math.cos(ang), sa = Math.sin(ang);
             rOut.push(rot3D(ca * (rad + fold), y, sa * (rad + fold)));
             rIn.push(rot3D(ca * (rad * 0.94 + fold * 0.6), y + 5, sa * (rad * 0.94 + fold * 0.6)));
@@ -659,26 +665,6 @@
               ctx.beginPath(); ctx.moveTo(pc.x, pc.y); ctx.lineTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.closePath();
               ctx.fillStyle = "#3b0a1c"; ctx.fill();
             }
-          });
-        }
-
-        // Cordón/cinta 3D envolvente visible en todos los ángulos (dos caras)
-        const cordRing = [];
-        for (let s = 0; s <= segs; s++) {
-          const ang = (s / segs) * Math.PI * 2;
-          const rad = 66;
-          const ca = Math.cos(ang), sa = Math.sin(ang);
-          cordRing.push({
-            top: rot3D(ca * rad, 54, sa * rad),
-            bot: rot3D(ca * (rad * 0.96), 72, sa * (rad * 0.96)),
-            z: sa * rad
-          });
-        }
-        for (let s = 0; s < segs; s++) {
-          const c0 = cordRing[s], c1 = cordRing[s + 1];
-          items.push({
-            z: (c0.z + c1.z) * 0.5 - 6,
-            draw: () => drawQuad3D(c0.top, c0.bot, c1.bot, c1.top, scale, "#be123c", "rgba(253,230,138,0.65)", 1.1, true)
           });
         }
 
@@ -703,9 +689,39 @@
           }
         }
 
+        // Cinta continua calculada sobre el radio real del cono (t = 0.44 .. 0.56)
+        const tBot = 0.44, tTop = 0.56;
+        const radBot = coneRadiusAt(tBot) + 2.6, radTop = coneRadiusAt(tTop) + 2.6;
+        const yBot = coneYAt(tBot), yTop = coneYAt(tTop);
+        const ribbonPts = [];
+        for (let s = 0; s <= segs; s++) {
+          const ang = (s / segs) * Math.PI * 2;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          ribbonPts.push({
+            b: rot3D(ca * radBot, yBot, sa * radBot),
+            t: rot3D(ca * radTop, yTop, sa * radTop),
+            z: sa * ((radBot + radTop) * 0.5)
+          });
+        }
+        for (let s = 0; s < segs; s++) {
+          const p0 = ribbonPts[s], p1 = ribbonPts[s + 1];
+          const midZ = (p0.z + p1.z) * 0.5 - 1.5;
+          items.push({
+            z: midZ,
+            draw: () => drawQuad3D(
+              p0.b, p0.t, p1.t, p1.b, scale,
+              "#be123c",
+              "rgba(253,230,138,0.55)",
+              0.9,
+              false
+            )
+          });
+        }
+
         // Perlas pegadas al borde superior del envoltorio
+        const rimRad = coneRadiusAt(1) - 2;
         for (const p of pearls) {
-          const pt = rot3D(Math.cos(p.ang) * 108, -22, Math.sin(p.ang) * 108);
+          const pt = rot3D(Math.cos(p.ang) * rimRad, -24, Math.sin(p.ang) * rimRad);
           items.push({
             z: pt.z - 2,
             draw: () => {
@@ -717,25 +733,27 @@
           });
         }
 
-        // Moño 3D anclado sobre el cordón
-        const bowCenter = rot3D(0, 62, 68);
+        // Moño 3D pegado al frente de la cinta (t = 0.5)
+        const bowRad = coneRadiusAt(0.5) + 5.5;
+        const bowY = coneYAt(0.5);
+        const bowCenter = rot3D(0, bowY, bowRad);
         const bowWings = [
-          [rot3D(0, 62, 68), rot3D(-28, 50, 74), rot3D(-34, 68, 72), rot3D(-6, 68, 69)],
-          [rot3D(0, 62, 68), rot3D(6, 68, 69), rot3D(34, 68, 72), rot3D(28, 50, 74)],
-          [rot3D(-4, 64, 68), rot3D(-18, 98, 66), rot3D(-9, 100, 65), rot3D(0, 68, 68)],
-          [rot3D(4, 64, 68), rot3D(0, 68, 68), rot3D(9, 100, 65), rot3D(18, 98, 66)]
+          [rot3D(0, bowY, bowRad), rot3D(-22, bowY - 10, bowRad + 4), rot3D(-26, bowY + 6, bowRad + 3), rot3D(-4, bowY + 5, bowRad + 1)],
+          [rot3D(0, bowY, bowRad), rot3D(4, bowY + 5, bowRad + 1), rot3D(26, bowY + 6, bowRad + 3), rot3D(22, bowY - 10, bowRad + 4)],
+          [rot3D(-3, bowY + 4, bowRad + 1), rot3D(-14, bowY + 34, bowRad + 2), rot3D(-6, bowY + 36, bowRad + 1), rot3D(0, bowY + 7, bowRad + 1)],
+          [rot3D(3, bowY + 4, bowRad + 1), rot3D(0, bowY + 7, bowRad + 1), rot3D(6, bowY + 36, bowRad + 1), rot3D(14, bowY + 34, bowRad + 2)]
         ];
         bowWings.forEach((w, idx) => {
           items.push({
-            z: bowCenter.z - 12,
-            draw: () => drawQuad3D(w[0], w[1], w[2], w[3], scale, idx < 2 ? "#e11d48" : "#be123c", "rgba(253,230,138,0.5)", 1, true)
+            z: bowCenter.z - 8,
+            draw: () => drawQuad3D(w[0], w[1], w[2], w[3], scale, idx < 2 ? "#e11d48" : "#9f1239", "rgba(253,230,138,0.5)", 0.9, true)
           });
         });
         items.push({
-          z: bowCenter.z - 16,
+          z: bowCenter.z - 12,
           draw: () => {
             const pr = project3D(bowCenter, scale);
-            const r = Math.max(3, 6.8 * pr.k);
+            const r = Math.max(2.8, 5.8 * pr.k);
             ctx.fillStyle = "#fde68a";
             ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
           }
@@ -828,7 +846,6 @@
           });
         }
 
-        // Tikki en 3D
         const tikkiBase = rot3D(0, -82 * bloom, 0);
         items.push({
           z: tikkiBase.z - 26,
@@ -942,7 +959,6 @@
         const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
         if (Math.hypot(dx, dy) > 6) didDrag = true;
         if (dragMode === "orbit") {
-          // Dirección natural: arrastrar a la derecha gira a la derecha
           targetYaw = dragStart.yw - dx * 0.012;
           targetPitch = Math.max(-0.65, Math.min(0.8, dragStart.pt + dy * 0.008));
         } else {
