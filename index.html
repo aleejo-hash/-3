@@ -9,10 +9,10 @@
   <meta property="og:url" content="https://aleejo-hash.github.io/-3/">
   <meta property="og:site_name" content="para que te distraigas un rato mi amor ♥">
   <meta property="og:title" content="para que te distraigas un rato mi amor ♥">
-  <meta property="og:description" content="Constelación de lirio 3D · 14.06">
+  <meta property="og:description" content="Constelación de lirio a ramo XL 3D · 14.06">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="para que te distraigas un rato mi amor ♥">
-  <meta name="twitter:description" content="Constelación de lirio 3D · 14.06">
+  <meta name="twitter:description" content="Constelación de lirio a ramo XL 3D · 14.06">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 
@@ -26,7 +26,7 @@
       touch-action: none;
     }
 
-    #sky {
+    #scene {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -49,10 +49,10 @@
 
     .pill {
       pointer-events: auto;
-      background: rgba(24, 5, 11, 0.62);
+      background: rgba(28, 6, 13, 0.65);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(254, 205, 211, 0.24);
+      border: 1px solid rgba(254, 205, 211, 0.25);
       border-radius: 999px;
       padding: 6px 13px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -72,8 +72,8 @@
     button {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
-      border: 1px solid rgba(254, 205, 211, 0.28);
-      background: rgba(36, 7, 16, 0.68);
+      border: 1px solid rgba(254, 205, 211, 0.3);
+      background: rgba(42, 8, 19, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #ffe4e6;
@@ -92,7 +92,7 @@
       font-weight: 700;
       padding: 12px 26px;
       font-size: 0.86rem;
-      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.38);
+      box-shadow: 0 12px 34px rgba(225, 29, 72, 0.4);
     }
 
     .hud-bottom {
@@ -108,43 +108,43 @@
       pointer-events: none;
     }
 
-    .quote {
-      max-width: 540px;
+    .note {
+      max-width: 560px;
       width: 100%;
-      background: rgba(18, 3, 8, 0.66);
+      background: rgba(20, 4, 10, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(253, 230, 138, 0.24);
+      border: 1px solid rgba(253, 230, 138, 0.25);
       border-radius: 16px;
       padding: 10px 16px;
       text-align: center;
-      font-size: 0.85rem;
-      line-height: 1.42;
+      font-size: 0.84rem;
+      line-height: 1.45;
       font-style: italic;
       color: #fff1f4;
     }
 
-    .letter-dock {
+    .dock {
       pointer-events: auto;
       display: none;
-      max-width: 540px;
+      max-width: 560px;
       width: 100%;
       background: rgba(20, 4, 10, 0.84);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(253, 230, 138, 0.4);
+      border: 1px solid rgba(253, 230, 138, 0.38);
       border-radius: 18px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       text-align: center;
       font-size: 0.8rem;
       line-height: 1.5;
       color: #fef3c7;
     }
 
-    .letter-dock.show { display: block; }
+    .dock.show { display: block; }
 
-    .letter-dock .controls {
-      margin-top: 10px;
+    .dock .controls {
+      margin-top: 8px;
       display: flex;
       justify-content: center;
       gap: 8px;
@@ -161,7 +161,7 @@
       justify-content: center;
       padding: 28px;
       text-align: center;
-      background: radial-gradient(circle at 50% 42%, rgba(74, 12, 28, 0.48), rgba(9, 2, 5, 0.94) 72%);
+      background: radial-gradient(circle at 50% 42%, rgba(86, 15, 34, 0.52), rgba(10, 2, 6, 0.95) 74%);
       transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
@@ -182,14 +182,14 @@
 
     .intro h1 {
       font-weight: normal;
-      font-size: clamp(1.7rem, 6vw, 2.4rem);
+      font-size: clamp(1.75rem, 6vw, 2.45rem);
       line-height: 1.15;
       color: #fff1f4;
       margin-bottom: 12px;
     }
 
     .intro p {
-      max-width: 350px;
+      max-width: 360px;
       font-size: 0.92rem;
       line-height: 1.55;
       color: rgba(255, 228, 230, 0.88);
@@ -198,81 +198,77 @@
   </style>
 </head>
 <body>
-  <canvas id="sky"></canvas>
+  <canvas id="scene"></canvas>
 
   <div class="hud-top">
     <div class="pill">
-      <span id="counter">0 / 22</span>
+      <span id="statusLabel">0 / 22</span>
       <span style="opacity:.45">·</span>
-      <span id="modeLabel">14.06</span>
+      <span>14.06</span>
     </div>
     <div class="actions">
-      <button id="orbitBtn" type="button" style="display:none">↻ Auto</button>
+      <button id="orbitBtn" class="active" type="button" style="display:none">↻ Auto</button>
       <button id="hintBtn" type="button">✦ Pista</button>
       <button id="soundBtn" type="button">🔊</button>
     </div>
   </div>
 
   <div class="hud-bottom">
-    <div class="letter-dock" id="letterDock">
-      <div>
-        Arrastra para girar alrededor del lirio 3D y ver cada pétalo. Cuando nos volvamos a ver, te llevo uno real.
-      </div>
+    <div class="dock" id="dock">
+      <div>Para mi vaquita hermosa: gira alrededor del ramo XL y toca las flores para escucharlas.</div>
       <div class="controls">
-        <button id="songBtn" type="button">♪ Melodía</button>
-        <button id="resetBtn" type="button">Reiniciar</button>
+        <button id="chimeBtn" type="button">♪ Acorde</button>
+        <button id="resetBtn" type="button">Volver al cielo</button>
       </div>
     </div>
-    <div class="quote" id="quote">Toca la estrella brillante para encender el primer pétalo.</div>
+    <div class="note" id="note">Toca la estrella brillante para encender el primer pétalo.</div>
   </div>
 
   <section class="intro" id="intro">
     <div class="tag">Constelación · 14.06</div>
     <h1>Lirio de medianoche</h1>
-    <p>Conecta las 22 estrellas en orden. Al terminar, florecerá un lirio 3D que gira solo y puedes mover a tu gusto.</p>
+    <p>Conecta las 22 estrellas en orden. Al completar el cielo, florecerá un ramo XL en 3D con lirios, rosas, tulipanes y su peluche.</p>
     <button class="primary" id="startBtn" type="button">Entrar al cielo</button>
   </section>
 
   <script>
     (function () {
-      const canvas = document.getElementById("sky");
+      const canvas = document.getElementById("scene");
       const ctx = canvas.getContext("2d");
-      const counter = document.getElementById("counter");
-      const modeLabel = document.getElementById("modeLabel");
-      const quote = document.getElementById("quote");
+      const statusLabel = document.getElementById("statusLabel");
+      const note = document.getElementById("note");
+      const dock = document.getElementById("dock");
       const intro = document.getElementById("intro");
-      const letterDock = document.getElementById("letterDock");
       const orbitBtn = document.getElementById("orbitBtn");
-      const startBtn = document.getElementById("startBtn");
       const hintBtn = document.getElementById("hintBtn");
       const soundBtn = document.getElementById("soundBtn");
-      const songBtn = document.getElementById("songBtn");
+      const chimeBtn = document.getElementById("chimeBtn");
       const resetBtn = document.getElementById("resetBtn");
+      const startBtn = document.getElementById("startBtn");
 
-      // 22 estrellas de la constelación (lirio stargazer estilizado)
       const STAR_DEFS = [
-        { nx: 0.00,  ny: 0.02,  note: "El centro: donde aterriza mi cabeza cuando el día pesa.", role: "core" },
-        { nx: -0.14, ny: -0.16, note: "Estambre 1: tu voz cuando me dice que ya llegaste.", role: "stamen" },
-        { nx: 0.00,  ny: -0.24, note: "Estambre 2: el brillo que no se apaga ni lejos.", role: "stamen" },
-        { nx: 0.14,  ny: -0.16, note: "Estambre 3: tu risa corta cuando finges ser seria.", role: "stamen" },
-        { nx: -0.13, ny: -0.36, note: "Pétalo alto: tu terquedad bonita.", role: "petal" },
-        { nx: 0.00,  ny: -0.68, note: "Corona: lo alto que me haces apuntar.", role: "petal" },
-        { nx: 0.13,  ny: -0.36, note: "Borde alto: cómo me lees sin decir mucho.", role: "petal" },
-        { nx: -0.30, ny: -0.18, note: "Ala izq: las madrugadas hablando de todo.", role: "petal" },
-        { nx: -0.68, ny: -0.34, note: "Punta izq alta: el tramo largo sin soltarte.", role: "petal" },
-        { nx: -0.40, ny: 0.03,  note: "Curva izq: la calma después de un día difícil.", role: "petal" },
-        { nx: 0.30,  ny: -0.18, note: "Ala der: lo mucho que me importa cómo estás.", role: "petal" },
-        { nx: 0.68,  ny: -0.34, note: "Punta der alta: cada kilómetro que no pudo.", role: "petal" },
-        { nx: 0.40,  ny: 0.03,  note: "Curva der: el refugio a distancia.", role: "petal" },
-        { nx: -0.28, ny: 0.18,  note: "Cáliz izq: tus audios guardados como oro.", role: "petal" },
-        { nx: -0.58, ny: 0.42,  note: "Punta baja izq: no irme nunca a las malas.", role: "petal" },
-        { nx: -0.19, ny: 0.34,  note: "Base izq: volver a buscarte.", role: "petal" },
-        { nx: 0.28,  ny: 0.18,  note: "Cáliz der: lo real que se siente quererte.", role: "petal" },
-        { nx: 0.58,  ny: 0.42,  note: "Punta baja der: seguir eligiendo el 14.06.", role: "petal" },
-        { nx: 0.19,  ny: 0.34,  note: "Base der: todo lo que construimos.", role: "petal" },
-        { nx: 0.00,  ny: 0.35,  note: "Garganta: donde nace el tallo.", role: "stem" },
-        { nx: -0.24, ny: 0.56,  note: "Hoja: crecer juntos aunque el mapa sea largo.", role: "leaf" },
-        { nx: 0.02,  ny: 0.84,  note: "Raíz 14.06: mi vaquita hermosa, siempre.", role: "stem" }
+        { nx: 0.00,  ny: 0.02,  note: "El centro: donde aterriza mi cabeza cuando el día pesa." },
+        { nx: -0.14, ny: -0.16, note: "Estambre 1: tu voz cuando me dice que ya llegaste." },
+        { nx: 0.00,  ny: -0.24, note: "Estambre 2: el brillo que no se apaga ni lejos." },
+        { nx: 0.14,  ny: -0.16, note: "Estambre 3: tu risa corta cuando finges ser seria." },
+        { nx: -0.13, ny: -0.36, note: "Pétalo alto: tu terquedad bonita." },
+        { nx: 0.00,  ny: -0.68, note: "Corona: lo alto que me haces apuntar." },
+        { nx: 0.13,  ny: -0.36, note: "Borde alto: cómo me lees sin decir mucho." },
+        { nx: -0.30, ny: -0.18, note: "Ala izq: las madrugadas hablando de todo." },
+        { nx: -0.68, ny: -0.34, note: "Punta izq alta: el tramo largo sin soltarte." },
+        { nx: -0.40, ny: 0.03,  note: "Curva izq: la calma después de un día difícil." },
+        { nx: 0.30,  ny: -0.18, note: "Ala der: lo mucho que me importa cómo estás." },
+        { nx: 0.68,  ny: -0.34, note: "Punta der alta: cada kilómetro que no pudo." },
+        { nx: 0.40,  ny: 0.03,  note: "Curva der: el refugio a distancia." },
+        { nx: -0.28, ny: 0.18,  note: "Cáliz izq: tus audios guardados como oro." },
+        { nx: -0.58, ny: 0.42,  note: "Punta baja izq: no irme nunca a las malas." },
+        { nx: -0.19, ny: 0.34,  note: "Base izq: volver a buscarte." },
+        { nx: 0.28,  ny: 0.18,  note: "Cáliz der: lo real que se siente quererte." },
+        { nx: 0.58,  ny: 0.42,  note: "Punta baja der: seguir eligiendo el 14.06." },
+        { nx: 0.19,  ny: 0.34,  note: "Base der: todo lo que construimos." },
+        { nx: 0.00,  ny: 0.35,  note: "Garganta: donde nace el tallo." },
+        { nx: -0.24, ny: 0.56,  note: "Hoja: crecer juntos aunque el mapa sea largo." },
+        { nx: 0.02,  ny: 0.84,  note: "Raíz 14.06: mi vaquita hermosa, siempre." }
       ];
 
       const PETALS_2D = [
@@ -286,37 +282,91 @@
 
       const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
 
-      const bgStars = Array.from({ length: 150 }, (_, i) => ({
+      const FLOWER_NOTES = [
+        "Lirios stargazer abiertos y capullos listos para florecer contigo.",
+        "Rosas en tonos rubor y vino por cada día que te elijo.",
+        "Tulipanes crema para que el 14.06 siempre se sienta cerca.",
+        "Con su perrito de lazo rosa cuidando todo el ramo desde arriba."
+      ];
+
+      const bgDust = Array.from({ length: 140 }, (_, i) => ({
         x: Math.random(),
         y: Math.random(),
-        r: 0.5 + (i % 4) * 0.45,
+        r: 0.55 + (i % 4) * 0.42,
         tw: Math.random() * Math.PI * 2,
-        depth: 0.15 + (i % 3) * 0.25
+        depth: 0.12 + (i % 3) * 0.22
       }));
 
-      // Partículas de polen flotante en 3D
-      const pollen = Array.from({ length: 42 }, (_, i) => ({
-        ang: (Math.PI * 2 * i) / 42,
-        rad: 22 + Math.random() * 75,
-        y: -35 + Math.random() * 90,
-        speed: 0.004 + Math.random() * 0.008,
-        size: 1.2 + Math.random() * 2.2
-      }));
+      // --- 48 flores 3D para el ramo XL ---
+      const flowers = [];
+      function seeded(i) {
+        const x = Math.sin(i * 91.7 + 13.3) * 43758.5453;
+        return x - Math.floor(x);
+      }
 
-      let dpr = 1, W = 0, H = 0;
-      let lit = 0, completed = false, started = false, time = 0, hintBoost = 0;
-      let bloom = 0; // 0 -> 1 al armarse el lirio 3D
+      const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
+      lilyAngles.forEach((ang, idx) => {
+        const r = 115 * (idx < 7 ? 0.66 : 0.42) + seeded(idx) * 14;
+        flowers.push({
+          type: "lilyOpen",
+          x: Math.cos(ang) * r,
+          y: -78 + (idx < 7 ? 12 : -18) + (seeded(idx + 5) - 0.5) * 18,
+          z: Math.sin(ang) * r,
+          size: idx < 7 ? 1.08 : 0.96,
+          hue: idx % 3 === 0 ? "deep" : (idx % 2 === 0 ? "rose" : "blush"),
+          noteIdx: 0
+        });
+      });
+
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI * 2) / 8 + 0.32;
+        const r = 92 + seeded(i + 40) * 26;
+        flowers.push({
+          type: "lilyBud",
+          x: Math.cos(ang) * r,
+          y: -116 - seeded(i + 50) * 24,
+          z: Math.sin(ang) * r,
+          size: 0.95 + seeded(i + 70) * 0.2,
+          noteIdx: 0
+        });
+      }
+
+      for (let i = 0; i < 14; i++) {
+        const ang = (i * Math.PI * 2) / 14 + (i % 2) * 0.15;
+        const r = 44 + (i % 3) * 28 + seeded(i + 100) * 12;
+        flowers.push({
+          type: "rose",
+          x: Math.cos(ang) * r,
+          y: -58 + (i % 3) * 16 - 10,
+          z: Math.sin(ang) * r,
+          size: 0.85 + seeded(i + 120) * 0.22,
+          tone: i % 3,
+          noteIdx: 1
+        });
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const ang = (i * Math.PI * 2) / 12 + 0.18;
+        const r = 56 + (i % 2) * 34 + seeded(i + 150) * 10;
+        flowers.push({
+          type: "tulip",
+          x: Math.cos(ang) * r,
+          y: -76 - (i % 2) * 16,
+          z: Math.sin(ang) * r,
+          size: 0.88 + seeded(i + 170) * 0.18,
+          noteIdx: 2
+        });
+      }
+
+      let dpr = 1, W = 0, H = 0, time = 0;
+      let started = false, lit = 0, completed = false;
+      let bloom = 0, hintBoost = 0;
       let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
-
-      // Cámara orbital 3D
-      let yaw = 0.35, pitch = 0.32, targetYaw = 0.35, targetPitch = 0.32;
+      let yaw = 0.22, pitch = 0.24, targetYaw = 0.22, targetPitch = 0.24;
       let zoom = 1.0, targetZoom = 1.0;
       let autoOrbit = true;
-
-      let dragMode = null; // "pan" | "orbit"
-      let dragStart = null;
-      let didDrag = false;
-      const ripples = [], sparkles = [];
+      let dragMode = null, dragStart = null, didDrag = false;
+      const bursts = [];
 
       let audioCtx = null, delayNode = null, soundOn = true;
 
@@ -348,8 +398,8 @@
           audioCtx = new Ctx();
           delayNode = audioCtx.createDelay(1.0);
           delayNode.delayTime.value = 0.28;
-          const fb = audioCtx.createGain(); fb.gain.value = 0.3;
-          const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1900;
+          const fb = audioCtx.createGain(); fb.gain.value = 0.28;
+          const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1850;
           delayNode.connect(filter); filter.connect(fb); fb.connect(delayNode); delayNode.connect(audioCtx.destination);
         }
         if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
@@ -360,72 +410,63 @@
         const ac = ensureAudio();
         if (!ac) return;
         const t = ac.currentTime + (delay || 0);
-        const osc = ac.createOscillator(), over = ac.createOscillator(), gain = ac.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(freq, t);
-        over.type = "triangle"; over.frequency.setValueAtTime(freq * 2, t);
-        const overGain = ac.createGain(); overGain.gain.setValueAtTime(0.15, t);
+        const osc = ac.createOscillator(), gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
         gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.075, t + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        osc.connect(gain); over.connect(overGain); overGain.connect(gain);
-        gain.connect(ac.destination);
+        osc.connect(gain); gain.connect(ac.destination);
         if (delayNode) gain.connect(delayNode);
-        osc.start(t); over.start(t);
-        osc.stop(t + dur + 0.04); over.stop(t + dur + 0.04);
+        osc.start(t); osc.stop(t + dur + 0.04);
       }
 
-      function playFinale() {
-        [261.63, 392.00, 523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => playNote(f, 2.0, idx * 0.14, 0.065));
-      }
-
-      function spawnBurst(x, y, count) {
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.5;
-          const spd = 0.8 + Math.random() * 2.2;
-          sparkles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, decay: 0.02 + Math.random() * 0.02, color: i % 2 === 0 ? "#fde68a" : "#fda4af" });
-        }
-        ripples.push({ x, y, r: 6, alpha: 0.75 });
+      function playChord() {
+        [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playNote(f, 1.8, i * 0.12, 0.06));
       }
 
       function updateHud() {
-        counter.textContent = lit + " / " + STAR_DEFS.length;
-        modeLabel.textContent = completed ? "3D · 14.06" : "14.06";
+        statusLabel.textContent = completed ? `${flowers.length} flores · 3D` : `${lit} / ${STAR_DEFS.length}`;
       }
 
-      function lightStar(index, fromReplay) {
+      function lightStar(index) {
         const pos = starPos(index);
-        playNote(SCALE[index % SCALE.length], 0.75, 0, 0.085);
-        spawnBurst(pos.x, pos.y, fromReplay ? 7 : 15);
-        if (!fromReplay) {
-          lit = Math.max(lit, index + 1);
-          quote.textContent = STAR_DEFS[index].note;
+        playNote(SCALE[index % SCALE.length], 0.72, 0, 0.08);
+        bursts.push({ x: pos.x, y: pos.y, r: 6, alpha: 0.85 });
+        lit = Math.max(lit, index + 1);
+        note.textContent = STAR_DEFS[index].note;
+        updateHud();
+
+        if (lit >= STAR_DEFS.length && !completed) {
+          completed = true;
+          autoOrbit = true;
+          targetYaw = 0.22;
+          targetPitch = 0.24;
+          targetZoom = 1.0;
+          orbitBtn.style.display = "inline-flex";
+          orbitBtn.classList.add("active");
+          hintBtn.style.display = "none";
+          note.textContent = "Constelación completa · floreciendo tu ramo XL en 3D...";
           updateHud();
-          if (lit >= STAR_DEFS.length && !completed) {
-            completed = true;
-            autoOrbit = true;
-            orbitBtn.style.display = "inline-flex";
-            orbitBtn.classList.add("active");
-            quote.textContent = "Lirio 3D florecido · arrastra para girar a tu alrededor.";
-            updateHud();
-            playFinale();
-            setTimeout(() => letterDock.classList.add("show"), 950);
-          }
+          playChord();
+          setTimeout(() => dock.classList.add("show"), 900);
         }
       }
 
-      function resetSky(showIntro) {
-        lit = 0; completed = false; bloom = 0;
-        targetPanX = 0; targetPanY = 0;
-        targetYaw = 0.35; targetPitch = 0.32; targetZoom = 1.0;
-        autoOrbit = true;
+      function resetToSky() {
+        started = true;
+        lit = 0;
+        completed = false;
+        bloom = 0;
+        targetPanX = 0;
+        targetPanY = 0;
         orbitBtn.style.display = "none";
-        letterDock.classList.remove("show");
-        quote.textContent = "Toca la estrella brillante para encender el primer pétalo.";
+        hintBtn.style.display = "inline-flex";
+        dock.classList.remove("show");
+        note.textContent = "Toca la estrella brillante para encender el primer pétalo.";
         updateHud();
-        if (showIntro) { started = false; intro.classList.remove("gone"); }
       }
 
-      // --- Motor 3D propio para el lirio stargazer ---
       function rot3D(x, y, z, yw, pt) {
         const cy = Math.cos(yw), sy = Math.sin(yw);
         const x1 = x * cy + z * sy;
@@ -436,247 +477,38 @@
         return { x: x1, y: y2, z: z2 };
       }
 
-      function project3D(p, scale, cyOffset) {
-        const fov = 560;
-        const zCam = p.z + 360;
-        const k = fov / Math.max(80, zCam) * scale * zoom;
-        return {
-          x: W * 0.5 + p.x * k,
-          y: H * 0.48 + cyOffset + p.y * k,
-          z: p.z,
-          k
-        };
+      function project3D(p, scale) {
+        const fov = 620;
+        const zCam = p.z + 440;
+        const k = (fov / Math.max(90, zCam)) * scale * zoom;
+        return { x: W * 0.5 + p.x * k, y: H * 0.54 + p.y * k, z: p.z, k };
       }
 
-      function draw3DLily() {
-        const scale = Math.min(W, H) * 0.46 * bloom;
-        const cyOffset = (1 - bloom) * 40;
-        const lightDir = { x: 0.45, y: -0.72, z: 0.52 };
-        const norm = Math.hypot(lightDir.x, lightDir.y, lightDir.z);
-        lightDir.x /= norm; lightDir.y /= norm; lightDir.z /= norm;
-
-        // Halo cálido detrás del lirio 3D
-        const glowR = Math.min(W, H) * 0.42 * bloom;
-        const glow = ctx.createRadialGradient(W * 0.5, H * 0.47, 10, W * 0.5, H * 0.47, glowR);
-        glow.addColorStop(0, "rgba(251, 113, 133, 0.24)");
-        glow.addColorStop(0.55, "rgba(190, 24, 93, 0.08)");
-        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, W, H);
-
-        const faces = [];
-
-        // Tallo 3D (cilindro segmentado curvado)
-        const stemSegs = 14;
-        for (let i = 0; i < stemSegs; i++) {
-          const t0 = i / stemSegs, t1 = (i + 1) / stemSegs;
-          const y0 = 8 + t0 * 145, y1 = 8 + t1 * 145;
-          const x0 = Math.sin(t0 * 2.2) * 8, x1 = Math.sin(t1 * 2.2) * 8;
-          const r0 = 5.2 - t0 * 1.4, r1 = 5.2 - t1 * 1.4;
-          const p0 = rot3D(x0, y0, 0, yaw, pitch);
-          const p1 = rot3D(x1, y1, 0, yaw, pitch);
-          const pr0 = project3D(p0, scale * 0.0062, cyOffset);
-          const pr1 = project3D(p1, scale * 0.0062, cyOffset);
-          faces.push({
-            z: (p0.z + p1.z) * 0.5,
-            draw: () => {
-              ctx.strokeStyle = "#2d6a4f";
-              ctx.lineWidth = Math.max(2, (r0 + r1) * 0.5 * pr0.k);
-              ctx.lineCap = "round";
-              ctx.beginPath(); ctx.moveTo(pr0.x, pr0.y); ctx.lineTo(pr1.x, pr1.y); ctx.stroke();
-            }
-          });
-        }
-
-        // Hojas verdes 3D en el tallo
-        for (const side of [-1, 1]) {
-          const pts = [];
-          for (let s = 0; s <= 6; s++) {
-            const u = s / 6;
-            const lx = side * (6 + u * 64);
-            const ly = 68 + u * 34 - Math.sin(u * Math.PI) * 18;
-            const lz = Math.sin(u * Math.PI) * 14 * side;
-            pts.push({ p: rot3D(lx, ly, lz, yaw, pitch), u });
-          }
-          const avgZ = pts.reduce((a, b) => a + b.p.z, 0) / pts.length;
-          faces.push({
-            z: avgZ,
-            draw: () => {
-              ctx.save();
-              ctx.beginPath();
-              pts.forEach((item, idx) => {
-                const pr = project3D(item.p, scale * 0.0062, cyOffset);
-                if (idx === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
-              });
-              for (let idx = pts.length - 1; idx >= 0; idx--) {
-                const item = pts[idx];
-                const w = Math.sin(item.u * Math.PI) * 13;
-                const p2 = rot3D(item.p.x, item.p.y + w * 0.45, item.p.z - w * 0.25, yaw, pitch);
-                const pr = project3D(p2, scale * 0.0062, cyOffset);
-                ctx.lineTo(pr.x, pr.y);
-              }
-              ctx.closePath();
-              ctx.fillStyle = "rgba(45, 122, 86, 0.88)";
-              ctx.fill();
-              ctx.strokeStyle = "rgba(167, 243, 208, 0.35)";
-              ctx.lineWidth = 1;
-              ctx.stroke();
-              ctx.restore();
-            }
-          });
-        }
-
-        // 6 pétalos stargazer 3D (malla de parches curvados)
-        const numPetals = 6;
-        for (let k = 0; k < numPetals; k++) {
-          const isOuter = k % 2 === 1;
-          const baseYaw = (k * Math.PI * 2) / numPetals;
-          const tilt = isOuter ? 0.92 : 0.62; // apertura en copa 3D
-          const length = isOuter ? 102 : 92;
-          const maxWidth = isOuter ? 34 : 30;
-
-          const uSteps = 7, vSteps = 4;
-          const grid = [];
-          for (let i = 0; i <= uSteps; i++) {
-            const u = i / uSteps; // 0 centro -> 1 punta
-            const row = [];
-            const profileW = Math.sin(Math.pow(u, 0.72) * Math.PI) * maxWidth * (1 - u * 0.28);
-            const archY = -Math.sin(u * Math.PI * 0.82) * (isOuter ? 28 : 22) + u * 18;
-            const curlZ = Math.pow(u, 2.2) * (isOuter ? 38 : 26);
-
-            for (let j = 0; j <= vSteps; j++) {
-              const v = (j / vSteps) * 2 - 1; // -1 a 1
-              const localX = v * profileW;
-              const localY = archY + Math.abs(v) * 6 * u;
-              const localZ = u * length + curlZ - Math.abs(v) * 7 * (1 - u);
-
-              // Rotar pétalo alrededor de Y por baseYaw y levantar por tilt
-              const cB = Math.cos(baseYaw), sB = Math.sin(baseYaw);
-              const px = localX * cB + localZ * sB;
-              const pz = -localX * sB + localZ * cB;
-
-              const cT = Math.cos(tilt), sT = Math.sin(tilt);
-              const py = localY * cT - pz * sT;
-              const pz2 = localY * sT + pz * cT;
-
-              row.push(rot3D(px, py, pz2, yaw, pitch));
-            }
-            grid.push(row);
-          }
-
-          for (let i = 0; i < uSteps; i++) {
-            for (let j = 0; j < vSteps; j++) {
-              const a = grid[i][j], b = grid[i + 1][j], c = grid[i + 1][j + 1], d = grid[i][j + 1];
-              const avgZ = (a.z + b.z + c.z + d.z) * 0.25;
-              const uMid = (i + 0.5) / uSteps;
-              const vMid = Math.abs(((j + 0.5) / vSteps) * 2 - 1);
-
-              // Normal aproximada para iluminación
-              const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
-              const vx = d.x - a.x, vy = d.y - a.y, vz = d.z - a.z;
-              let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-              const nl = Math.hypot(nx, ny, nz) || 1;
-              nx /= nl; ny /= nl; nz /= nl;
-              const diff = Math.max(0.25, Math.abs(nx * lightDir.x + ny * lightDir.y + nz * lightDir.z));
-
-              // Color carmesí/rosa stargazer con borde nacarado
-              const edgeMix = Math.min(1, vMid * 0.75 + uMid * 0.35);
-              const r = Math.round((195 + edgeMix * 60) * diff + 25);
-              const g = Math.round((28 + edgeMix * 175) * diff);
-              const bl = Math.round((78 + edgeMix * 145) * diff);
-
-              faces.push({
-                z: avgZ,
-                draw: () => {
-                  const pa = project3D(a, scale * 0.0062, cyOffset);
-                  const pb = project3D(b, scale * 0.0062, cyOffset);
-                  const pc = project3D(c, scale * 0.0062, cyOffset);
-                  const pd = project3D(d, scale * 0.0062, cyOffset);
-                  ctx.beginPath();
-                  ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.lineTo(pc.x, pc.y); ctx.lineTo(pd.x, pd.y);
-                  ctx.closePath();
-                  ctx.fillStyle = `rgb(${Math.min(255, r)}, ${Math.min(255, g)}, ${Math.min(255, bl)})`;
-                  ctx.fill();
-                  ctx.strokeStyle = `rgba(255, 228, 236, ${0.14 + edgeMix * 0.22})`;
-                  ctx.lineWidth = 0.7;
-                  ctx.stroke();
-
-                  // Motas oscuras típicas del lirio en la zona media
-                  if (uMid > 0.25 && uMid < 0.65 && vMid < 0.55 && (i + j) % 2 === 0) {
-                    ctx.fillStyle = "rgba(88, 12, 34, 0.55)";
-                    ctx.beginPath();
-                    ctx.arc((pa.x + pc.x) * 0.5, (pa.y + pc.y) * 0.5, Math.max(1, 1.8 * pa.k), 0, Math.PI * 2);
-                    ctx.fill();
-                  }
-                }
-              });
-            }
-          }
-        }
-
-        // 6 estambres dorados 3D
-        for (let k = 0; k < 6; k++) {
-          const ang = (k * Math.PI * 2) / 6 + 0.25;
-          const tip = rot3D(Math.cos(ang) * 44, -46 - (k % 2) * 8, Math.sin(ang) * 44, yaw, pitch);
-          const mid = rot3D(Math.cos(ang) * 20, -18, Math.sin(ang) * 20, yaw, pitch);
-          const baseP = rot3D(0, 6, 0, yaw, pitch);
-          faces.push({
-            z: tip.z,
-            draw: () => {
-              const p0 = project3D(baseP, scale * 0.0062, cyOffset);
-              const p1 = project3D(mid, scale * 0.0062, cyOffset);
-              const p2 = project3D(tip, scale * 0.0062, cyOffset);
-              ctx.strokeStyle = "#fde68a";
-              ctx.lineWidth = Math.max(1.2, 1.8 * p2.k);
-              ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
-
-              ctx.fillStyle = "#f59e0b";
-              ctx.beginPath(); ctx.ellipse(p2.x, p2.y, Math.max(2.5, 5.5 * p2.k), Math.max(1.5, 3 * p2.k), ang, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          });
-        }
-
-        faces.sort((a, b) => b.z - a.z);
-        for (const f of faces) f.draw();
-
-        // Polen flotante alrededor
-        for (const pt of pollen) {
-          pt.ang += pt.speed;
-          const p = rot3D(Math.cos(pt.ang) * pt.rad, pt.y + Math.sin(time * 0.03 + pt.ang) * 6, Math.sin(pt.ang) * pt.rad, yaw, pitch);
-          const pr = project3D(p, scale * 0.0062, cyOffset);
-          ctx.fillStyle = "rgba(254, 240, 138, 0.72)";
-          ctx.beginPath(); ctx.arc(pr.x, pr.y, Math.max(0.8, pt.size * pr.k), 0, Math.PI * 2); ctx.fill();
-        }
-      }
-
-      function drawSky() {
-        const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 16, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
-        g.addColorStop(0, completed ? "#4c0d22" : "#2d0814");
-        g.addColorStop(0.5, "#14040a");
-        g.addColorStop(1, "#060103");
+      function drawBackdrop() {
+        const g = ctx.createRadialGradient(W * 0.5, H * 0.44, 18, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+        g.addColorStop(0, completed ? "#4e1124" : "#2d0814");
+        g.addColorStop(0.55, "#17050c");
+        g.addColorStop(1, "#070204");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
 
-        for (const s of bgStars) {
-          const sx = ((s.x * W + panX * s.depth + yaw * 24 * s.depth) % W + W) % W;
-          const sy = ((s.y * H + panY * s.depth) % H + H) % H;
-          const a = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.03 + s.tw));
-          ctx.fillStyle = `rgba(255, 238, 242, ${a.toFixed(2)})`;
+        for (const s of bgDust) {
+          const sx = ((s.x * W + (completed ? yaw * 32 : panX) * s.depth) % W + W) % W;
+          const sy = ((s.y * H + (completed ? pitch * 18 : panY) * s.depth) % H + H) % H;
+          const a = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.03 + s.tw));
+          ctx.fillStyle = `rgba(255, 232, 238, ${a.toFixed(2)})`;
           ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
         }
       }
 
-      function drawConstellation2D() {
+      function drawConstellation() {
         const { cx, cy, base } = anchor2D();
         ctx.save();
 
-        // Pétalos orgánicos limpios
         for (const p of PETALS_2D) {
-          const unlocked = completed || lit >= p.req;
+          const unlocked = lit >= p.req;
           const active = !unlocked && lit >= p.req - 2;
           if (!unlocked && !active) continue;
-
           const cos = Math.cos(p.ang), sin = Math.sin(p.ang);
           const px = -sin, py = cos;
           const len = p.len * base, wid = p.wid * base;
@@ -702,10 +534,9 @@
           ctx.stroke();
         }
 
-        // Estrellas
         for (let i = 0; i < STAR_DEFS.length; i++) {
           const p = starPos(i);
-          const isLit = i < lit, isNext = !completed && i === lit;
+          const isLit = i < lit, isNext = i === lit;
           const pulse = 0.5 + 0.5 * Math.sin(time * 0.07 + i * 0.8);
 
           if (isNext) {
@@ -731,22 +562,179 @@
         ctx.restore();
       }
 
-      function drawEffects() {
-        for (let i = ripples.length - 1; i >= 0; i--) {
-          const rp = ripples[i]; rp.r += 2.2; rp.alpha -= 0.025;
-          if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
-          ctx.strokeStyle = `rgba(253, 230, 138, ${rp.alpha.toFixed(2)})`;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+      function drawBouquet3D() {
+        const scale = Math.min(W, H) * 0.0046 * bloom;
+        const faces = [];
+
+        const wrapRings = 6, wrapSegs = 18, wrapGrid = [];
+        for (let r = 0; r <= wrapRings; r++) {
+          const t = r / wrapRings;
+          const rad = 18 + Math.pow(t, 0.85) * 168;
+          const y = 165 - t * 215;
+          const row = [];
+          for (let s = 0; s <= wrapSegs; s++) {
+            const ang = (s / wrapSegs) * Math.PI * 2;
+            const ruffle = Math.sin(ang * 9 + t * 4) * (t * 14);
+            row.push(rot3D(Math.cos(ang) * (rad + ruffle), y, Math.sin(ang) * (rad + ruffle), yaw, pitch));
+          }
+          wrapGrid.push(row);
         }
-        for (let i = sparkles.length - 1; i >= 0; i--) {
-          const sp = sparkles[i]; sp.x += sp.vx; sp.y += sp.vy; sp.life -= sp.decay;
-          if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
-          ctx.globalAlpha = Math.max(0, sp.life);
-          ctx.fillStyle = sp.color;
-          ctx.beginPath(); ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2); ctx.fill();
+
+        for (let r = 0; r < wrapRings; r++) {
+          for (let s = 0; s < wrapSegs; s++) {
+            const a = wrapGrid[r][s], b = wrapGrid[r + 1][s], c = wrapGrid[r + 1][s + 1], d = wrapGrid[r][s + 1];
+            const z = (a.z + b.z + c.z + d.z) * 0.25;
+            const shade = 0.72 + 0.28 * Math.cos((s / wrapSegs) * Math.PI * 2 - yaw);
+            faces.push({
+              z,
+              draw: () => {
+                const pa = project3D(a, scale), pb = project3D(b, scale), pc = project3D(c, scale), pd = project3D(d, scale);
+                ctx.beginPath();
+                ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.lineTo(pc.x, pc.y); ctx.lineTo(pd.x, pd.y);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(${Math.round(236 * shade)}, ${Math.round(176 * shade)}, ${Math.round(190 * shade)}, 0.88)`;
+                ctx.fill();
+                ctx.strokeStyle = "rgba(255, 240, 244, 0.24)";
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            });
+          }
         }
-        ctx.globalAlpha = 1;
+
+        const ribbonP = project3D(rot3D(0, 74, 0, yaw, pitch), scale);
+        faces.push({
+          z: 60,
+          draw: () => {
+            ctx.save();
+            ctx.strokeStyle = "#be123c";
+            ctx.lineWidth = Math.max(5, 11 * ribbonP.k);
+            ctx.beginPath();
+            ctx.ellipse(ribbonP.x, ribbonP.y, 72 * ribbonP.k, 16 * ribbonP.k, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+
+        flowers.forEach((f, idx) => {
+          const p = rot3D(f.x, f.y * bloom + (1 - bloom) * 70, f.z, yaw, pitch);
+          const pr = project3D(p, scale);
+          const screenR = f.size * 26 * pr.k;
+
+          faces.push({
+            z: p.z,
+            draw: () => {
+              ctx.save();
+              ctx.translate(pr.x, pr.y);
+              if (f.type === "lilyOpen") {
+                const palette = f.hue === "deep"
+                  ? ["#be185d", "#f472b6", "#fce7f3"]
+                  : f.hue === "rose"
+                    ? ["#db2777", "#f9a8d4", "#fff1f2"]
+                    : ["#e11d48", "#fda4af", "#ffe4e6"];
+                for (let k = 0; k < 6; k++) {
+                  const ang = (k * Math.PI) / 3 + Math.sin(time * 0.02 + idx) * 0.04;
+                  ctx.save();
+                  ctx.rotate(ang);
+                  const grad = ctx.createLinearGradient(0, 0, 0, -screenR * 1.35);
+                  grad.addColorStop(0, palette[0]); grad.addColorStop(0.6, palette[1]); grad.addColorStop(1, palette[2]);
+                  ctx.fillStyle = grad;
+                  ctx.beginPath();
+                  ctx.moveTo(0, 0);
+                  ctx.bezierCurveTo(-screenR * 0.65, -screenR * 0.45, -screenR * 0.45, -screenR * 1.15, 0, -screenR * 1.38);
+                  ctx.bezierCurveTo(screenR * 0.45, -screenR * 1.15, screenR * 0.65, -screenR * 0.45, 0, 0);
+                  ctx.fill();
+                  ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.lineWidth = 0.8; ctx.stroke();
+                  ctx.fillStyle = "rgba(91, 14, 45, 0.55)";
+                  ctx.beginPath();
+                  ctx.arc(-screenR * 0.1, -screenR * 0.52, Math.max(1, screenR * 0.07), 0, Math.PI * 2);
+                  ctx.arc(screenR * 0.11, -screenR * 0.62, Math.max(1, screenR * 0.06), 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.restore();
+                }
+                for (let k = 0; k < 5; k++) {
+                  const ang = (k * Math.PI * 2) / 5 + 0.3;
+                  const tx = Math.cos(ang) * screenR * 0.48, ty = Math.sin(ang) * screenR * 0.48;
+                  ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 1.2;
+                  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(tx, ty); ctx.stroke();
+                  ctx.fillStyle = "#d97706";
+                  ctx.beginPath(); ctx.arc(tx, ty, Math.max(1.8, screenR * 0.11), 0, Math.PI * 2); ctx.fill();
+                }
+              } else if (f.type === "lilyBud") {
+                const g = ctx.createLinearGradient(0, screenR * 0.8, 0, -screenR * 1.4);
+                g.addColorStop(0, "#2d6a4f"); g.addColorStop(0.65, "#74c69d"); g.addColorStop(1, "#fbcfe8");
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.moveTo(0, screenR * 0.7);
+                ctx.quadraticCurveTo(-screenR * 0.55, -screenR * 0.2, 0, -screenR * 1.45);
+                ctx.quadraticCurveTo(screenR * 0.55, -screenR * 0.2, 0, screenR * 0.7);
+                ctx.fill();
+              } else if (f.type === "rose") {
+                const colors = [
+                  ["#881337", "#e11d48", "#fda4af"],
+                  ["#9d174d", "#ec4899", "#fbcfe8"],
+                  ["#701a75", "#c084fc", "#f3e8ff"]
+                ][f.tone];
+                for (let ring = 3; ring >= 1; ring--) {
+                  ctx.fillStyle = colors[ring - 1];
+                  ctx.beginPath(); ctx.arc(0, 0, screenR * (0.24 * ring + 0.18), 0, Math.PI * 2); ctx.fill();
+                  ctx.strokeStyle = "rgba(255,241,244,0.28)"; ctx.lineWidth = 0.8; ctx.stroke();
+                }
+              } else {
+                ctx.fillStyle = "#fef3c7";
+                ctx.strokeStyle = "rgba(251, 207, 232, 0.75)";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(-screenR * 0.65, -screenR * 0.25);
+                ctx.quadraticCurveTo(-screenR * 0.72, screenR * 0.75, 0, screenR * 0.82);
+                ctx.quadraticCurveTo(screenR * 0.72, screenR * 0.75, screenR * 0.65, -screenR * 0.25);
+                ctx.lineTo(screenR * 0.35, -screenR * 0.75);
+                ctx.lineTo(0, -screenR * 0.35);
+                ctx.lineTo(-screenR * 0.35, -screenR * 0.75);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+              }
+              ctx.restore();
+            }
+          });
+        });
+
+        const snoopyP = project3D(rot3D(0, -138 * bloom, -8, yaw, pitch), scale);
+        faces.push({
+          z: -12,
+          draw: () => {
+            const s = Math.max(12, 34 * snoopyP.k);
+            ctx.save();
+            ctx.translate(snoopyP.x, snoopyP.y);
+            ctx.fillStyle = "#fffaf6";
+            ctx.beginPath(); ctx.ellipse(0, s * 0.68, s * 0.52, s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#e11d48"; ctx.fillRect(-s * 0.42, s * 0.26, s * 0.84, s * 0.14);
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.48, s * 0.42, -0.1, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#18181b";
+            ctx.beginPath(); ctx.ellipse(-s * 0.45, s * 0.14, s * 0.16, s * 0.44, 0.25, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(s * 0.42, s * 0.16, s * 0.16, s * 0.42, -0.22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#f472b6";
+            ctx.beginPath(); ctx.arc(-s * 0.28, -s * 0.34, s * 0.14, 0, Math.PI * 2); ctx.arc(s * 0.28, -s * 0.34, s * 0.14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#18181b";
+            ctx.beginPath(); ctx.arc(-s * 0.14, -s * 0.04, s * 0.06, 0, Math.PI * 2); ctx.arc(s * 0.16, -s * 0.04, s * 0.06, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(s * 0.38, s * 0.04, s * 0.1, s * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        faces.sort((a, b) => b.z - a.z);
+        for (const f of faces) f.draw();
+      }
+
+      function drawBursts() {
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; b.r += 2.2; b.alpha -= 0.028;
+          if (b.alpha <= 0) { bursts.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(253, 230, 138, ${b.alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+        }
       }
 
       function loop() {
@@ -756,28 +744,27 @@
         if (hintBoost > 0) hintBoost = Math.max(0, hintBoost - 0.03);
 
         if (completed) {
-          bloom += (1 - bloom) * 0.055;
-          if (autoOrbit && !dragStart) targetYaw += 0.011;
+          bloom += (1 - bloom) * 0.05;
+          if (autoOrbit && !dragStart) targetYaw += 0.009;
         }
-
         yaw += (targetYaw - yaw) * 0.08;
         pitch += (targetPitch - pitch) * 0.08;
         zoom += (targetZoom - zoom) * 0.1;
 
-        drawSky();
-        if (bloom < 0.92) {
+        drawBackdrop();
+        if (!completed || bloom < 0.92) {
           ctx.save();
-          ctx.globalAlpha = 1 - bloom;
-          drawConstellation2D();
+          ctx.globalAlpha = completed ? Math.max(0, 1 - bloom) : 1;
+          drawConstellation();
           ctx.restore();
         }
-        if (bloom > 0.02) {
+        if (completed && bloom > 0.02) {
           ctx.save();
           ctx.globalAlpha = Math.min(1, bloom * 1.25);
-          draw3DLily();
+          drawBouquet3D();
           ctx.restore();
         }
-        drawEffects();
+        drawBursts();
         requestAnimationFrame(loop);
       }
 
@@ -795,7 +782,7 @@
         if (Math.hypot(dx, dy) > 6) didDrag = true;
         if (dragMode === "orbit") {
           targetYaw = dragStart.yw + dx * 0.012;
-          targetPitch = Math.max(-1.1, Math.min(1.15, dragStart.pt + dy * 0.009));
+          targetPitch = Math.max(-0.85, Math.min(0.95, dragStart.pt + dy * 0.008));
         } else {
           targetPanX = Math.max(-70, Math.min(70, dragStart.px + dx * 0.45));
           targetPanY = Math.max(-60, Math.min(60, dragStart.py + dy * 0.45));
@@ -806,13 +793,26 @@
         if (!dragStart) return;
         const wasDrag = didDrag;
         dragStart = null;
-        if (wasDrag || !started || completed) return;
+        if (wasDrag || !started) return;
 
         const rect = canvas.getBoundingClientRect();
         const x = e.clientX - rect.left, y = e.clientY - rect.top;
+
+        if (completed) {
+          const idx = Math.floor(Math.random() * flowers.length);
+          const f = flowers[idx];
+          playNote(SCALE[idx % SCALE.length], 0.65, 0, 0.075);
+          bursts.push({ x, y, r: 8, alpha: 0.85 });
+          note.textContent = FLOWER_NOTES[f.noteIdx] || FLOWER_NOTES[0];
+          return;
+        }
+
         const target = starPos(lit);
-        if (Math.hypot(x - target.x, y - target.y) <= 46) lightStar(lit, false);
-        else quote.textContent = `Busca la estrella #${lit + 1} (o toca Pista arriba).`;
+        if (Math.hypot(x - target.x, y - target.y) <= 46) {
+          lightStar(lit);
+        } else {
+          note.textContent = `Busca la estrella #${lit + 1} (o toca Pista arriba).`;
+        }
       });
 
       canvas.addEventListener("wheel", (e) => {
@@ -821,36 +821,43 @@
         targetZoom = Math.max(0.65, Math.min(1.75, targetZoom - e.deltaY * 0.001));
       }, { passive: false });
 
-      orbitBtn.addEventListener("click", () => {
-        autoOrbit = !autoOrbit;
-        orbitBtn.classList.toggle("active", autoOrbit);
-      });
-
       startBtn.addEventListener("click", () => {
-        ensureAudio(); started = true; intro.classList.add("gone"); playNote(523.25, 0.5, 0, 0.06);
+        ensureAudio();
+        started = true;
+        intro.classList.add("gone");
+        playNote(523.25, 0.45, 0, 0.06);
       });
 
       hintBtn.addEventListener("click", () => {
         if (completed) return;
         hintBoost = 1;
         const p = starPos(lit);
-        spawnBurst(p.x, p.y, 10);
+        bursts.push({ x: p.x, y: p.y, r: 6, alpha: 0.85 });
         playNote(SCALE[lit % SCALE.length], 0.3, 0, 0.04);
       });
 
+      orbitBtn.addEventListener("click", () => {
+        autoOrbit = !autoOrbit;
+        orbitBtn.classList.toggle("active", autoOrbit);
+      });
+
+      chimeBtn.addEventListener("click", () => {
+        playChord();
+        note.textContent = FLOWER_NOTES[0];
+      });
+
+      resetBtn.addEventListener("click", () => resetToSky());
+
       soundBtn.addEventListener("click", () => {
-        soundOn = !soundOn; soundBtn.textContent = soundOn ? "🔊" : "🔇";
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "🔊" : "🔇";
         if (soundOn) playNote(659.25, 0.25, 0, 0.05);
       });
 
-      songBtn.addEventListener("click", () => {
-        STAR_DEFS.forEach((_, i) => setTimeout(() => { if (completed) playNote(SCALE[i % SCALE.length], 0.55, 0, 0.05); }, i * 130));
-      });
-
-      resetBtn.addEventListener("click", () => resetSky(false));
-
       window.addEventListener("resize", resize);
-      resize(); updateHud(); loop();
+      resize();
+      updateHud();
+      loop();
     })();
   </script>
 </body>
