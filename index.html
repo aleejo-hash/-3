@@ -49,7 +49,7 @@
 
     .pill {
       pointer-events: auto;
-      background: rgba(28, 6, 13, 0.65);
+      background: rgba(28, 6, 13, 0.68);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(254, 205, 211, 0.25);
@@ -73,7 +73,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
       border: 1px solid rgba(254, 205, 211, 0.3);
-      background: rgba(42, 8, 19, 0.72);
+      background: rgba(42, 8, 19, 0.76);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #ffe4e6;
@@ -99,11 +99,11 @@
       position: fixed;
       left: 16px;
       right: 16px;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       z-index: 5;
       pointer-events: none;
     }
@@ -111,15 +111,15 @@
     .note {
       max-width: 560px;
       width: 100%;
-      background: rgba(20, 4, 10, 0.72);
+      background: rgba(20, 4, 10, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(253, 230, 138, 0.25);
       border-radius: 16px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       text-align: center;
-      font-size: 0.84rem;
-      line-height: 1.45;
+      font-size: 0.82rem;
+      line-height: 1.4;
       font-style: italic;
       color: #fff1f4;
     }
@@ -129,15 +129,15 @@
       display: none;
       max-width: 560px;
       width: 100%;
-      background: rgba(20, 4, 10, 0.84);
+      background: rgba(20, 4, 10, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(253, 230, 138, 0.38);
       border-radius: 18px;
-      padding: 12px 16px;
+      padding: 11px 16px;
       text-align: center;
-      font-size: 0.8rem;
-      line-height: 1.5;
+      font-size: 0.79rem;
+      line-height: 1.45;
       color: #fef3c7;
     }
 
@@ -215,7 +215,7 @@
 
   <div class="hud-bottom">
     <div class="dock" id="dock">
-      <div>Para mi vaquita hermosa: gira alrededor del ramo XL y toca las flores para escucharlas.</div>
+      <div>Para mi vaquita hermosa: gira 360° alrededor del ramo XL con Tikki arriba y toca las flores.</div>
       <div class="controls">
         <button id="chimeBtn" type="button">♪ Acorde</button>
         <button id="resetBtn" type="button">Volver al cielo</button>
@@ -227,7 +227,7 @@
   <section class="intro" id="intro">
     <div class="tag">Constelación · 14.06</div>
     <h1>Lirio de medianoche</h1>
-    <p>Conecta las 22 estrellas en orden. Al completar el cielo, florecerá un ramo XL en 3D con lirios, rosas, tulipanes y su peluche.</p>
+    <p>Conecta las 22 estrellas en orden. Al completar el cielo, florecerá un ramo XL en 3D con lirios, rosas, tulipanes y Tikki.</p>
     <button class="primary" id="startBtn" type="button">Entrar al cielo</button>
   </section>
 
@@ -246,38 +246,40 @@
       const resetBtn = document.getElementById("resetBtn");
       const startBtn = document.getElementById("startBtn");
 
-      const STAR_DEFS = [
-        { nx: 0.00,  ny: 0.02,  note: "El centro: donde aterriza mi cabeza cuando el día pesa." },
-        { nx: -0.14, ny: -0.16, note: "Estambre 1: tu voz cuando me dice que ya llegaste." },
-        { nx: 0.00,  ny: -0.24, note: "Estambre 2: el brillo que no se apaga ni lejos." },
-        { nx: 0.14,  ny: -0.16, note: "Estambre 3: tu risa corta cuando finges ser seria." },
-        { nx: -0.13, ny: -0.36, note: "Pétalo alto: tu terquedad bonita." },
-        { nx: 0.00,  ny: -0.68, note: "Corona: lo alto que me haces apuntar." },
-        { nx: 0.13,  ny: -0.36, note: "Borde alto: cómo me lees sin decir mucho." },
-        { nx: -0.30, ny: -0.18, note: "Ala izq: las madrugadas hablando de todo." },
-        { nx: -0.68, ny: -0.34, note: "Punta izq alta: el tramo largo sin soltarte." },
-        { nx: -0.40, ny: 0.03,  note: "Curva izq: la calma después de un día difícil." },
-        { nx: 0.30,  ny: -0.18, note: "Ala der: lo mucho que me importa cómo estás." },
-        { nx: 0.68,  ny: -0.34, note: "Punta der alta: cada kilómetro que no pudo." },
-        { nx: 0.40,  ny: 0.03,  note: "Curva der: el refugio a distancia." },
-        { nx: -0.28, ny: 0.18,  note: "Cáliz izq: tus audios guardados como oro." },
-        { nx: -0.58, ny: 0.42,  note: "Punta baja izq: no irme nunca a las malas." },
-        { nx: -0.19, ny: 0.34,  note: "Base izq: volver a buscarte." },
-        { nx: 0.28,  ny: 0.18,  note: "Cáliz der: lo real que se siente quererte." },
-        { nx: 0.58,  ny: 0.42,  note: "Punta baja der: seguir eligiendo el 14.06." },
-        { nx: 0.19,  ny: 0.34,  note: "Base der: todo lo que construimos." },
-        { nx: 0.00,  ny: 0.35,  note: "Garganta: donde nace el tallo." },
-        { nx: -0.24, ny: 0.56,  note: "Hoja: crecer juntos aunque el mapa sea largo." },
-        { nx: 0.02,  ny: 0.84,  note: "Raíz 14.06: mi vaquita hermosa, siempre." }
+      // 6 pétalos simétricos en coordenadas polares normalizadas (ang, dist) para que
+      // estrellas y silueta guía coincidan al 100%
+      const PETAL_SPECS = [
+        { ang: -Math.PI / 2,        len: 0.72, wid: 0.21, req: 4 },
+        { ang: -Math.PI / 2 - 0.64, len: 0.68, wid: 0.19, req: 8 },
+        { ang: -Math.PI / 2 + 0.64, len: 0.68, wid: 0.19, req: 12 },
+        { ang: Math.PI / 2 + 0.84,  len: 0.58, wid: 0.18, req: 16 },
+        { ang: Math.PI / 2 - 0.84,  len: 0.58, wid: 0.18, req: 19 },
+        { ang: Math.PI / 2,         len: 0.44, wid: 0.15, req: 21 }
       ];
 
-      const PETALS_2D = [
-        { ang: -Math.PI / 2,        len: 0.68, wid: 0.19, req: 6 },
-        { ang: -Math.PI / 2 - 0.68, len: 0.66, wid: 0.18, req: 9 },
-        { ang: -Math.PI / 2 + 0.68, len: 0.66, wid: 0.18, req: 12 },
-        { ang: Math.PI / 2 + 0.82,  len: 0.56, wid: 0.17, req: 15 },
-        { ang: Math.PI / 2 - 0.82,  len: 0.56, wid: 0.17, req: 18 },
-        { ang: Math.PI / 2,         len: 0.42, wid: 0.15, req: 19 }
+      const STAR_DEFS = [
+        { ang: 0,                   dist: 0.00, note: "El centro: donde aterriza mi cabeza cuando el día pesa." },
+        { ang: -Math.PI / 2 - 0.55, dist: 0.25, note: "Estambre 1: tu voz cuando me dice que ya llegaste." },
+        { ang: -Math.PI / 2,        dist: 0.30, note: "Estambre 2: el brillo que no se apaga ni lejos." },
+        { ang: -Math.PI / 2 + 0.55, dist: 0.25, note: "Estambre 3: tu risa corta cuando finges ser seria." },
+        { ang: -Math.PI / 2 - 0.16, dist: 0.45, note: "Pétalo alto: tu terquedad bonita." },
+        { ang: -Math.PI / 2,        dist: 0.72, note: "Corona: lo alto que me haces apuntar." },
+        { ang: -Math.PI / 2 + 0.16, dist: 0.45, note: "Borde alto: cómo me lees sin decir mucho." },
+        { ang: -Math.PI / 2 - 0.48, dist: 0.42, note: "Ala izq: las madrugadas hablando de todo." },
+        { ang: -Math.PI / 2 - 0.64, dist: 0.68, note: "Punta izq alta: el tramo largo sin soltarte." },
+        { ang: -Math.PI / 2 - 0.90, dist: 0.44, note: "Curva izq: la calma después de un día difícil." },
+        { ang: -Math.PI / 2 + 0.48, dist: 0.42, note: "Ala der: lo mucho que me importa cómo estás." },
+        { ang: -Math.PI / 2 + 0.64, dist: 0.68, note: "Punta der alta: cada kilómetro que no pudo." },
+        { ang: -Math.PI / 2 + 0.90, dist: 0.44, note: "Curva der: el refugio a distancia." },
+        { ang: Math.PI / 2 + 1.12,  dist: 0.36, note: "Cáliz izq: tus audios guardados como oro." },
+        { ang: Math.PI / 2 + 0.84,  dist: 0.58, note: "Punta baja izq: no irme nunca a las malas." },
+        { ang: Math.PI / 2 + 0.52,  dist: 0.36, note: "Base izq: volver a buscarte." },
+        { ang: Math.PI / 2 - 1.12,  dist: 0.36, note: "Cáliz der: lo real que se siente quererte." },
+        { ang: Math.PI / 2 - 0.84,  dist: 0.58, note: "Punta baja der: seguir eligiendo el 14.06." },
+        { ang: Math.PI / 2 - 0.52,  dist: 0.36, note: "Base der: todo lo que construimos." },
+        { ang: Math.PI / 2,         dist: 0.44, note: "Garganta: donde nace el tallo." },
+        { ang: Math.PI / 2 + 0.32,  dist: 0.72, note: "Hoja: crecer juntos aunque el mapa sea largo." },
+        { ang: Math.PI / 2,         dist: 0.96, note: "Raíz 14.06: mi vaquita hermosa, siempre." }
       ];
 
       const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
@@ -286,18 +288,18 @@
         "Lirios stargazer abiertos y capullos listos para florecer contigo.",
         "Rosas en tonos rubor y vino por cada día que te elijo.",
         "Tulipanes crema para que el 14.06 siempre se sienta cerca.",
-        "Con su perrito de lazo rosa cuidando todo el ramo desde arriba."
+        "Tikki cuidando el ramo entero desde arriba, mota por mota."
       ];
 
-      const bgDust = Array.from({ length: 140 }, (_, i) => ({
+      const bgDust = Array.from({ length: 130 }, (_, i) => ({
         x: Math.random(),
         y: Math.random(),
-        r: 0.55 + (i % 4) * 0.42,
+        r: 0.55 + (i % 4) * 0.4,
         tw: Math.random() * Math.PI * 2,
-        depth: 0.12 + (i % 3) * 0.22
+        depth: 0.12 + (i % 3) * 0.2
       }));
 
-      // --- 48 flores 3D para el ramo XL ---
+      // --- 48 flores compactas dentro de la copa del ramo ---
       const flowers = [];
       function seeded(i) {
         const x = Math.sin(i * 91.7 + 13.3) * 43758.5453;
@@ -306,13 +308,13 @@
 
       const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
       lilyAngles.forEach((ang, idx) => {
-        const r = 115 * (idx < 7 ? 0.66 : 0.42) + seeded(idx) * 14;
+        const r = (idx < 7 ? 74 : 46) + seeded(idx) * 10;
         flowers.push({
           type: "lilyOpen",
           x: Math.cos(ang) * r,
-          y: -78 + (idx < 7 ? 12 : -18) + (seeded(idx + 5) - 0.5) * 18,
+          y: -52 + (idx < 7 ? 10 : -14) + (seeded(idx + 5) - 0.5) * 12,
           z: Math.sin(ang) * r,
-          size: idx < 7 ? 1.08 : 0.96,
+          size: idx < 7 ? 0.96 : 0.86,
           hue: idx % 3 === 0 ? "deep" : (idx % 2 === 0 ? "rose" : "blush"),
           noteIdx: 0
         });
@@ -320,26 +322,26 @@
 
       for (let i = 0; i < 8; i++) {
         const ang = (i * Math.PI * 2) / 8 + 0.32;
-        const r = 92 + seeded(i + 40) * 26;
+        const r = 62 + seeded(i + 40) * 16;
         flowers.push({
           type: "lilyBud",
           x: Math.cos(ang) * r,
-          y: -116 - seeded(i + 50) * 24,
+          y: -82 - seeded(i + 50) * 16,
           z: Math.sin(ang) * r,
-          size: 0.95 + seeded(i + 70) * 0.2,
+          size: 0.82 + seeded(i + 70) * 0.14,
           noteIdx: 0
         });
       }
 
       for (let i = 0; i < 14; i++) {
         const ang = (i * Math.PI * 2) / 14 + (i % 2) * 0.15;
-        const r = 44 + (i % 3) * 28 + seeded(i + 100) * 12;
+        const r = 28 + (i % 3) * 18 + seeded(i + 100) * 8;
         flowers.push({
           type: "rose",
           x: Math.cos(ang) * r,
-          y: -58 + (i % 3) * 16 - 10,
+          y: -38 + (i % 3) * 10 - 6,
           z: Math.sin(ang) * r,
-          size: 0.85 + seeded(i + 120) * 0.22,
+          size: 0.78 + seeded(i + 120) * 0.16,
           tone: i % 3,
           noteIdx: 1
         });
@@ -347,13 +349,13 @@
 
       for (let i = 0; i < 12; i++) {
         const ang = (i * Math.PI * 2) / 12 + 0.18;
-        const r = 56 + (i % 2) * 34 + seeded(i + 150) * 10;
+        const r = 36 + (i % 2) * 22 + seeded(i + 150) * 8;
         flowers.push({
           type: "tulip",
           x: Math.cos(ang) * r,
-          y: -76 - (i % 2) * 16,
+          y: -54 - (i % 2) * 12,
           z: Math.sin(ang) * r,
-          size: 0.88 + seeded(i + 170) * 0.18,
+          size: 0.78 + seeded(i + 170) * 0.14,
           noteIdx: 2
         });
       }
@@ -362,7 +364,7 @@
       let started = false, lit = 0, completed = false;
       let bloom = 0, hintBoost = 0;
       let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
-      let yaw = 0.22, pitch = 0.24, targetYaw = 0.22, targetPitch = 0.24;
+      let yaw = 0.25, pitch = 0.28, targetYaw = 0.25, targetPitch = 0.28;
       let zoom = 1.0, targetZoom = 1.0;
       let autoOrbit = true;
       let dragMode = null, dragStart = null, didDrag = false;
@@ -380,14 +382,17 @@
       }
 
       function anchor2D() {
-        const base = Math.min(W * 0.44, H * 0.39);
-        return { cx: W * 0.5 + panX, cy: H * 0.43 + panY, base };
+        const base = Math.min(W * 0.34, H * 0.31);
+        return { cx: W * 0.5 + panX, cy: H * 0.47 + panY, base };
       }
 
       function starPos(i) {
         const def = STAR_DEFS[i];
         const { cx, cy, base } = anchor2D();
-        return { x: cx + def.nx * base, y: cy + def.ny * base };
+        return {
+          x: cx + Math.cos(def.ang) * def.dist * base,
+          y: cy + Math.sin(def.ang) * def.dist * base
+        };
       }
 
       function ensureAudio() {
@@ -440,16 +445,16 @@
         if (lit >= STAR_DEFS.length && !completed) {
           completed = true;
           autoOrbit = true;
-          targetYaw = 0.22;
-          targetPitch = 0.24;
-          targetZoom = 1.0;
+          targetYaw = 0.25;
+          targetPitch = 0.28;
+          targetZoom = 0.92;
           orbitBtn.style.display = "inline-flex";
           orbitBtn.classList.add("active");
           hintBtn.style.display = "none";
           note.textContent = "Constelación completa · floreciendo tu ramo XL en 3D...";
           updateHud();
           playChord();
-          setTimeout(() => dock.classList.add("show"), 900);
+          setTimeout(() => dock.classList.add("show"), 850);
         }
       }
 
@@ -478,14 +483,14 @@
       }
 
       function project3D(p, scale) {
-        const fov = 620;
-        const zCam = p.z + 440;
-        const k = (fov / Math.max(90, zCam)) * scale * zoom;
-        return { x: W * 0.5 + p.x * k, y: H * 0.54 + p.y * k, z: p.z, k };
+        const fov = 720;
+        const zCam = p.z + 520;
+        const k = (fov / Math.max(120, zCam)) * scale * zoom;
+        return { x: W * 0.5 + p.x * k, y: H * 0.53 + p.y * k, z: p.z, k };
       }
 
       function drawBackdrop() {
-        const g = ctx.createRadialGradient(W * 0.5, H * 0.44, 18, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+        const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 18, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
         g.addColorStop(0, completed ? "#4e1124" : "#2d0814");
         g.addColorStop(0.55, "#17050c");
         g.addColorStop(1, "#070204");
@@ -505,10 +510,10 @@
         const { cx, cy, base } = anchor2D();
         ctx.save();
 
-        for (const p of PETALS_2D) {
+        // Silueta guía y pétalos alineados exactamente con las estrellas
+        for (const p of PETAL_SPECS) {
           const unlocked = lit >= p.req;
           const active = !unlocked && lit >= p.req - 2;
-          if (!unlocked && !active) continue;
           const cos = Math.cos(p.ang), sin = Math.sin(p.ang);
           const px = -sin, py = cos;
           const len = p.len * base, wid = p.wid * base;
@@ -517,19 +522,23 @@
           ctx.beginPath();
           ctx.moveTo(cx, cy);
           ctx.bezierCurveTo(
-            cx + cos * len * 0.34 + px * wid, cy + sin * len * 0.34 + py * wid,
-            cx + cos * len * 0.78 + px * wid * 0.62, cy + sin * len * 0.78 + py * wid * 0.62,
+            cx + cos * len * 0.36 + px * wid, cy + sin * len * 0.36 + py * wid,
+            cx + cos * len * 0.76 + px * wid * 0.55, cy + sin * len * 0.76 + py * wid * 0.55,
             tipX, tipY
           );
           ctx.bezierCurveTo(
-            cx + cos * len * 0.78 - px * wid * 0.62, cy + sin * len * 0.78 - py * wid * 0.62,
-            cx + cos * len * 0.34 - px * wid, cy + sin * len * 0.34 - py * wid,
+            cx + cos * len * 0.76 - px * wid * 0.55, cy + sin * len * 0.76 - py * wid * 0.55,
+            cx + cos * len * 0.36 - px * wid, cy + sin * len * 0.36 - py * wid,
             cx, cy
           );
           ctx.closePath();
-          ctx.fillStyle = unlocked ? "rgba(251, 113, 133, 0.14)" : "rgba(251, 113, 133, 0.04)";
+          ctx.fillStyle = unlocked ? "rgba(251, 113, 133, 0.16)" : "rgba(255, 228, 230, 0.03)";
           ctx.fill();
-          ctx.strokeStyle = unlocked ? "rgba(253, 230, 138, 0.78)" : "rgba(251, 113, 133, 0.35)";
+          ctx.strokeStyle = unlocked
+            ? "rgba(253, 230, 138, 0.85)"
+            : active
+              ? "rgba(251, 113, 133, 0.36)"
+              : "rgba(255, 228, 230, 0.12)";
           ctx.lineWidth = unlocked ? 1.8 : 1.1;
           ctx.stroke();
         }
@@ -542,18 +551,18 @@
           if (isNext) {
             const haloR = 20 + pulse * 10 + hintBoost * 16;
             const halo = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, haloR);
-            halo.addColorStop(0, "rgba(253, 230, 138, 0.85)");
+            halo.addColorStop(0, "rgba(253, 230, 138, 0.88)");
             halo.addColorStop(0.5, "rgba(251, 113, 133, 0.35)");
             halo.addColorStop(1, "rgba(251, 113, 133, 0)");
             ctx.fillStyle = halo;
             ctx.beginPath(); ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2); ctx.fill();
           }
 
-          ctx.fillStyle = isLit ? "#fef08a" : (isNext ? "#fda4af" : "rgba(255, 228, 230, 0.36)");
+          ctx.fillStyle = isLit ? "#fef08a" : (isNext ? "#fda4af" : "rgba(255, 228, 230, 0.42)");
           ctx.beginPath(); ctx.arc(p.x, p.y, isLit ? 5.5 : (isNext ? 6.5 : 4), 0, Math.PI * 2); ctx.fill();
 
           if (isLit || isNext) {
-            ctx.fillStyle = "rgba(255, 241, 244, 0.78)";
+            ctx.fillStyle = "rgba(255, 241, 244, 0.82)";
             ctx.font = "10px ui-monospace, monospace";
             ctx.textAlign = "center";
             ctx.fillText(String(i + 1), p.x, p.y - 12);
@@ -563,18 +572,19 @@
       }
 
       function drawBouquet3D() {
-        const scale = Math.min(W, H) * 0.0046 * bloom;
+        const scale = Math.min(W, H) * 0.0044 * bloom;
         const faces = [];
 
-        const wrapRings = 6, wrapSegs = 18, wrapGrid = [];
+        // Envoltorio cónico bien cerrado: punta abajo (y = +165), boca arriba (y = -32)
+        const wrapRings = 6, wrapSegs = 20, wrapGrid = [];
         for (let r = 0; r <= wrapRings; r++) {
-          const t = r / wrapRings;
-          const rad = 18 + Math.pow(t, 0.85) * 168;
-          const y = 165 - t * 215;
+          const t = r / wrapRings; // 0 punta inferior -> 1 boca superior
+          const rad = 12 + Math.pow(t, 0.9) * 118;
+          const y = 165 - t * 197;
           const row = [];
           for (let s = 0; s <= wrapSegs; s++) {
             const ang = (s / wrapSegs) * Math.PI * 2;
-            const ruffle = Math.sin(ang * 9 + t * 4) * (t * 14);
+            const ruffle = Math.sin(ang * 10 + t * 3) * (t * 8);
             row.push(rot3D(Math.cos(ang) * (rad + ruffle), y, Math.sin(ang) * (rad + ruffle), yaw, pitch));
           }
           wrapGrid.push(row);
@@ -584,7 +594,7 @@
           for (let s = 0; s < wrapSegs; s++) {
             const a = wrapGrid[r][s], b = wrapGrid[r + 1][s], c = wrapGrid[r + 1][s + 1], d = wrapGrid[r][s + 1];
             const z = (a.z + b.z + c.z + d.z) * 0.25;
-            const shade = 0.72 + 0.28 * Math.cos((s / wrapSegs) * Math.PI * 2 - yaw);
+            const shade = 0.68 + 0.32 * Math.cos((s / wrapSegs) * Math.PI * 2 - yaw);
             faces.push({
               z,
               draw: () => {
@@ -592,34 +602,36 @@
                 ctx.beginPath();
                 ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.lineTo(pc.x, pc.y); ctx.lineTo(pd.x, pd.y);
                 ctx.closePath();
-                ctx.fillStyle = `rgba(${Math.round(236 * shade)}, ${Math.round(176 * shade)}, ${Math.round(190 * shade)}, 0.88)`;
+                ctx.fillStyle = `rgba(${Math.round(235 * shade)}, ${Math.round(168 * shade)}, ${Math.round(186 * shade)}, 0.92)`;
                 ctx.fill();
-                ctx.strokeStyle = "rgba(255, 240, 244, 0.24)";
-                ctx.lineWidth = 0.8;
+                ctx.strokeStyle = "rgba(255, 240, 244, 0.18)";
+                ctx.lineWidth = 0.7;
                 ctx.stroke();
               }
             });
           }
         }
 
-        const ribbonP = project3D(rot3D(0, 74, 0, yaw, pitch), scale);
+        // Lazo rojo anclado en el cuello del cono (y = 88)
+        const ribbonP = project3D(rot3D(0, 88, 0, yaw, pitch), scale);
         faces.push({
-          z: 60,
+          z: 40,
           draw: () => {
             ctx.save();
             ctx.strokeStyle = "#be123c";
-            ctx.lineWidth = Math.max(5, 11 * ribbonP.k);
+            ctx.lineWidth = Math.max(4, 9 * ribbonP.k);
             ctx.beginPath();
-            ctx.ellipse(ribbonP.x, ribbonP.y, 72 * ribbonP.k, 16 * ribbonP.k, 0, 0, Math.PI * 2);
+            ctx.ellipse(ribbonP.x, ribbonP.y, 44 * ribbonP.k, 11 * ribbonP.k, 0, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
           }
         });
 
+        // Flores 3D
         flowers.forEach((f, idx) => {
-          const p = rot3D(f.x, f.y * bloom + (1 - bloom) * 70, f.z, yaw, pitch);
+          const p = rot3D(f.x, f.y * bloom + (1 - bloom) * 55, f.z, yaw, pitch);
           const pr = project3D(p, scale);
-          const screenR = f.size * 26 * pr.k;
+          const screenR = f.size * 22 * pr.k;
 
           faces.push({
             z: p.z,
@@ -633,41 +645,41 @@
                     ? ["#db2777", "#f9a8d4", "#fff1f2"]
                     : ["#e11d48", "#fda4af", "#ffe4e6"];
                 for (let k = 0; k < 6; k++) {
-                  const ang = (k * Math.PI) / 3 + Math.sin(time * 0.02 + idx) * 0.04;
+                  const ang = (k * Math.PI) / 3 + Math.sin(time * 0.02 + idx) * 0.03;
                   ctx.save();
                   ctx.rotate(ang);
-                  const grad = ctx.createLinearGradient(0, 0, 0, -screenR * 1.35);
+                  const grad = ctx.createLinearGradient(0, 0, 0, -screenR * 1.3);
                   grad.addColorStop(0, palette[0]); grad.addColorStop(0.6, palette[1]); grad.addColorStop(1, palette[2]);
                   ctx.fillStyle = grad;
                   ctx.beginPath();
                   ctx.moveTo(0, 0);
-                  ctx.bezierCurveTo(-screenR * 0.65, -screenR * 0.45, -screenR * 0.45, -screenR * 1.15, 0, -screenR * 1.38);
-                  ctx.bezierCurveTo(screenR * 0.45, -screenR * 1.15, screenR * 0.65, -screenR * 0.45, 0, 0);
+                  ctx.bezierCurveTo(-screenR * 0.62, -screenR * 0.42, -screenR * 0.42, -screenR * 1.1, 0, -screenR * 1.32);
+                  ctx.bezierCurveTo(screenR * 0.42, -screenR * 1.1, screenR * 0.62, -screenR * 0.42, 0, 0);
                   ctx.fill();
-                  ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.lineWidth = 0.8; ctx.stroke();
+                  ctx.strokeStyle = "rgba(255,255,255,0.38)"; ctx.lineWidth = 0.75; ctx.stroke();
                   ctx.fillStyle = "rgba(91, 14, 45, 0.55)";
                   ctx.beginPath();
-                  ctx.arc(-screenR * 0.1, -screenR * 0.52, Math.max(1, screenR * 0.07), 0, Math.PI * 2);
-                  ctx.arc(screenR * 0.11, -screenR * 0.62, Math.max(1, screenR * 0.06), 0, Math.PI * 2);
+                  ctx.arc(-screenR * 0.1, -screenR * 0.5, Math.max(1, screenR * 0.065), 0, Math.PI * 2);
+                  ctx.arc(screenR * 0.11, -screenR * 0.6, Math.max(1, screenR * 0.055), 0, Math.PI * 2);
                   ctx.fill();
                   ctx.restore();
                 }
                 for (let k = 0; k < 5; k++) {
                   const ang = (k * Math.PI * 2) / 5 + 0.3;
-                  const tx = Math.cos(ang) * screenR * 0.48, ty = Math.sin(ang) * screenR * 0.48;
-                  ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 1.2;
+                  const tx = Math.cos(ang) * screenR * 0.46, ty = Math.sin(ang) * screenR * 0.46;
+                  ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 1.1;
                   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(tx, ty); ctx.stroke();
                   ctx.fillStyle = "#d97706";
-                  ctx.beginPath(); ctx.arc(tx, ty, Math.max(1.8, screenR * 0.11), 0, Math.PI * 2); ctx.fill();
+                  ctx.beginPath(); ctx.arc(tx, ty, Math.max(1.6, screenR * 0.1), 0, Math.PI * 2); ctx.fill();
                 }
               } else if (f.type === "lilyBud") {
-                const g = ctx.createLinearGradient(0, screenR * 0.8, 0, -screenR * 1.4);
+                const g = ctx.createLinearGradient(0, screenR * 0.7, 0, -screenR * 1.35);
                 g.addColorStop(0, "#2d6a4f"); g.addColorStop(0.65, "#74c69d"); g.addColorStop(1, "#fbcfe8");
                 ctx.fillStyle = g;
                 ctx.beginPath();
-                ctx.moveTo(0, screenR * 0.7);
-                ctx.quadraticCurveTo(-screenR * 0.55, -screenR * 0.2, 0, -screenR * 1.45);
-                ctx.quadraticCurveTo(screenR * 0.55, -screenR * 0.2, 0, screenR * 0.7);
+                ctx.moveTo(0, screenR * 0.65);
+                ctx.quadraticCurveTo(-screenR * 0.52, -screenR * 0.2, 0, -screenR * 1.38);
+                ctx.quadraticCurveTo(screenR * 0.52, -screenR * 0.2, 0, screenR * 0.65);
                 ctx.fill();
               } else if (f.type === "rose") {
                 const colors = [
@@ -677,20 +689,20 @@
                 ][f.tone];
                 for (let ring = 3; ring >= 1; ring--) {
                   ctx.fillStyle = colors[ring - 1];
-                  ctx.beginPath(); ctx.arc(0, 0, screenR * (0.24 * ring + 0.18), 0, Math.PI * 2); ctx.fill();
-                  ctx.strokeStyle = "rgba(255,241,244,0.28)"; ctx.lineWidth = 0.8; ctx.stroke();
+                  ctx.beginPath(); ctx.arc(0, 0, screenR * (0.22 * ring + 0.16), 0, Math.PI * 2); ctx.fill();
+                  ctx.strokeStyle = "rgba(255,241,244,0.28)"; ctx.lineWidth = 0.75; ctx.stroke();
                 }
               } else {
                 ctx.fillStyle = "#fef3c7";
                 ctx.strokeStyle = "rgba(251, 207, 232, 0.75)";
-                ctx.lineWidth = 1.2;
+                ctx.lineWidth = 1.1;
                 ctx.beginPath();
-                ctx.moveTo(-screenR * 0.65, -screenR * 0.25);
-                ctx.quadraticCurveTo(-screenR * 0.72, screenR * 0.75, 0, screenR * 0.82);
-                ctx.quadraticCurveTo(screenR * 0.72, screenR * 0.75, screenR * 0.65, -screenR * 0.25);
-                ctx.lineTo(screenR * 0.35, -screenR * 0.75);
-                ctx.lineTo(0, -screenR * 0.35);
-                ctx.lineTo(-screenR * 0.35, -screenR * 0.75);
+                ctx.moveTo(-screenR * 0.6, -screenR * 0.22);
+                ctx.quadraticCurveTo(-screenR * 0.68, screenR * 0.72, 0, screenR * 0.78);
+                ctx.quadraticCurveTo(screenR * 0.68, screenR * 0.72, screenR * 0.6, -screenR * 0.22);
+                ctx.lineTo(screenR * 0.32, -screenR * 0.7);
+                ctx.lineTo(0, -screenR * 0.32);
+                ctx.lineTo(-screenR * 0.32, -screenR * 0.7);
                 ctx.closePath();
                 ctx.fill(); ctx.stroke();
               }
@@ -699,26 +711,48 @@
           });
         });
 
-        const snoopyP = project3D(rot3D(0, -138 * bloom, -8, yaw, pitch), scale);
+        // Tikki (Miraculous Ladybug) posada en la cima del ramo
+        const tikkiP = project3D(rot3D(0, -106 * bloom, -4, yaw, pitch), scale);
         faces.push({
-          z: -12,
+          z: -24,
           draw: () => {
-            const s = Math.max(12, 34 * snoopyP.k);
+            const s = Math.max(14, 28 * tikkiP.k);
             ctx.save();
-            ctx.translate(snoopyP.x, snoopyP.y);
-            ctx.fillStyle = "#fffaf6";
-            ctx.beginPath(); ctx.ellipse(0, s * 0.68, s * 0.52, s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#e11d48"; ctx.fillRect(-s * 0.42, s * 0.26, s * 0.84, s * 0.14);
+            ctx.translate(tikkiP.x, tikkiP.y);
+            // Antenas
+            ctx.strokeStyle = "#18181b";
+            ctx.lineWidth = Math.max(1.5, 2.2 * tikkiP.k);
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.22, -s * 0.55); ctx.quadraticCurveTo(-s * 0.45, -s * 1.05, -s * 0.55, -s * 1.12);
+            ctx.moveTo(s * 0.22, -s * 0.55); ctx.quadraticCurveTo(s * 0.45, -s * 1.05, s * 0.55, -s * 1.12);
+            ctx.stroke();
+            ctx.fillStyle = "#18181b";
+            ctx.beginPath();
+            ctx.arc(-s * 0.55, -s * 1.12, s * 0.11, 0, Math.PI * 2);
+            ctx.arc(s * 0.55, -s * 1.12, s * 0.11, 0, Math.PI * 2);
+            ctx.fill();
+            // Cuerpo rojo de Tikki
+            ctx.fillStyle = "#e11d48";
+            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.68, s * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+            // Manchas negras
+            ctx.fillStyle = "#18181b";
+            ctx.beginPath();
+            ctx.arc(-s * 0.42, -s * 0.12, s * 0.11, 0, Math.PI * 2);
+            ctx.arc(s * 0.42, -s * 0.12, s * 0.11, 0, Math.PI * 2);
+            ctx.arc(-s * 0.32, s * 0.34, s * 0.09, 0, Math.PI * 2);
+            ctx.arc(s * 0.32, s * 0.34, s * 0.09, 0, Math.PI * 2);
+            ctx.fill();
+            // Ojos grandes de serie
+            ctx.fillStyle = "#1d4ed8";
+            ctx.beginPath();
+            ctx.ellipse(-s * 0.2, 0.02 * s, s * 0.16, s * 0.24, 0, 0, Math.PI * 2);
+            ctx.ellipse(s * 0.2, 0.02 * s, s * 0.16, s * 0.24, 0, 0, Math.PI * 2);
+            ctx.fill();
             ctx.fillStyle = "#ffffff";
-            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.48, s * 0.42, -0.1, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#18181b";
-            ctx.beginPath(); ctx.ellipse(-s * 0.45, s * 0.14, s * 0.16, s * 0.44, 0.25, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.ellipse(s * 0.42, s * 0.16, s * 0.16, s * 0.42, -0.22, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#f472b6";
-            ctx.beginPath(); ctx.arc(-s * 0.28, -s * 0.34, s * 0.14, 0, Math.PI * 2); ctx.arc(s * 0.28, -s * 0.34, s * 0.14, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#18181b";
-            ctx.beginPath(); ctx.arc(-s * 0.14, -s * 0.04, s * 0.06, 0, Math.PI * 2); ctx.arc(s * 0.16, -s * 0.04, s * 0.06, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.ellipse(s * 0.38, s * 0.04, s * 0.1, s * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath();
+            ctx.arc(-s * 0.24, -s * 0.06, s * 0.065, 0, Math.PI * 2);
+            ctx.arc(s * 0.16, -s * 0.06, s * 0.065, 0, Math.PI * 2);
+            ctx.fill();
             ctx.restore();
           }
         });
@@ -782,10 +816,10 @@
         if (Math.hypot(dx, dy) > 6) didDrag = true;
         if (dragMode === "orbit") {
           targetYaw = dragStart.yw + dx * 0.012;
-          targetPitch = Math.max(-0.85, Math.min(0.95, dragStart.pt + dy * 0.008));
+          targetPitch = Math.max(-0.7, Math.min(0.85, dragStart.pt + dy * 0.008));
         } else {
-          targetPanX = Math.max(-70, Math.min(70, dragStart.px + dx * 0.45));
-          targetPanY = Math.max(-60, Math.min(60, dragStart.py + dy * 0.45));
+          targetPanX = Math.max(-60, Math.min(60, dragStart.px + dx * 0.45));
+          targetPanY = Math.max(-50, Math.min(50, dragStart.py + dy * 0.45));
         }
       });
 
@@ -818,7 +852,7 @@
       canvas.addEventListener("wheel", (e) => {
         if (!completed) return;
         e.preventDefault();
-        targetZoom = Math.max(0.65, Math.min(1.75, targetZoom - e.deltaY * 0.001));
+        targetZoom = Math.max(0.6, Math.min(1.5, targetZoom - e.deltaY * 0.001));
       }, { passive: false });
 
       startBtn.addEventListener("click", () => {
@@ -843,7 +877,7 @@
 
       chimeBtn.addEventListener("click", () => {
         playChord();
-        note.textContent = FLOWER_NOTES[0];
+        note.textContent = FLOWER_NOTES[3];
       });
 
       resetBtn.addEventListener("click", () => resetToSky());
