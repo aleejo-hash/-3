@@ -152,11 +152,10 @@
       let hintBoost = 0, panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
       let yaw = 0.25, pitch = 0.22, targetYaw = 0.25, targetPitch = 0.22;
       let camDist = 6.8, targetCamDist = 6.8, autoOrbit = true;
-      let dragStart = null, didDrag = false, pinchDist = null;
+      let skyDrag = null, glDrag = null, didDrag = false, pinchDist = null;
       const bursts = [];
       let audioCtx = null, delayNode = null, soundOn = true;
 
-      // --- Three.js GPU renderer (sin lag, sin z-fighting, cordón sólido) ---
       let renderer = null, scene3 = null, camera3 = null, bouquetGroup = null, glReady = false;
       const flowerMeshes = [];
 
@@ -173,36 +172,24 @@
         camera3.lookAt(0, 0.2, 0);
 
         scene3.add(new THREE.AmbientLight(0xffdfe8, 1.2));
-        const key = new THREE.DirectionalLight(0xfff1f4, 1.8);
-        key.position.set(4, 7, 6);
-        scene3.add(key);
-        const rim = new THREE.DirectionalLight(0xfde68a, 0.9);
-        rim.position.set(-5, 3, -4);
-        scene3.add(rim);
+        const key = new THREE.DirectionalLight(0xfff1f4, 1.8); key.position.set(4, 7, 6); scene3.add(key);
+        const rim = new THREE.DirectionalLight(0xfde68a, 0.9); rim.position.set(-5, 3, -4); scene3.add(rim);
 
         bouquetGroup = new THREE.Group();
         scene3.add(bouquetGroup);
 
-        // Cono envoltorio opaco (doble cara con grosor)
         const wrapMat = new THREE.MeshStandardMaterial({ color: 0xe6a4b8, roughness: 0.72, metalness: 0.05, side: THREE.DoubleSide });
-        const wrapGeo = new THREE.CylinderGeometry(1.75, 0.18, 2.55, 24, 1, true);
-        const wrapMesh = new THREE.Mesh(wrapGeo, wrapMat);
+        const wrapMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 0.18, 2.55, 24, 1, true), wrapMat);
         wrapMesh.position.y = -0.95;
         bouquetGroup.add(wrapMesh);
 
-        // Base/cama interior oscura para ocultar tallos
-        const linerMat = new THREE.MeshStandardMaterial({ color: 0x3b0a1c, roughness: 0.9 });
-        const linerGeo = new THREE.CylinderGeometry(1.66, 1.66, 0.14, 24);
-        const liner = new THREE.Mesh(linerGeo, linerMat);
+        const liner = new THREE.Mesh(new THREE.CylinderGeometry(1.66, 1.66, 0.14, 24), new THREE.MeshStandardMaterial({ color: 0x3b0a1c, roughness: 0.9 }));
         liner.position.y = 0.26;
         bouquetGroup.add(liner);
 
-        // Cordón sólido 3D pegado al cono + moño con lazos
         const cordMat = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.45, metalness: 0.15 });
-        const cordGeo = new THREE.TorusGeometry(1.12, 0.065, 12, 32);
-        const cord = new THREE.Mesh(cordGeo, cordMat);
-        cord.rotation.x = Math.PI / 2;
-        cord.position.y = -1.15;
+        const cord = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.065, 12, 32), cordMat);
+        cord.rotation.x = Math.PI / 2; cord.position.y = -1.15;
         bouquetGroup.add(cord);
 
         const bowGroup = new THREE.Group();
@@ -214,7 +201,6 @@
         bowGroup.add(wingL, wingR, knot);
         bouquetGroup.add(bowGroup);
 
-        // Materiales compartidos para flores y tallos
         const stemMat = new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.75 });
         const petalMats = [
           new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.55, side: THREE.DoubleSide }),
@@ -224,17 +210,13 @@
         const roseMat = new THREE.MeshStandardMaterial({ color: 0xdb2777, roughness: 0.5 });
         const tulipMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 });
         const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfffbfc, roughness: 0.85 });
-        const petalGeo = new THREE.ConeGeometry(0.19, 0.62, 5);
-        petalGeo.translate(0, 0.3, 0);
+        const petalGeo = new THREE.ConeGeometry(0.19, 0.62, 5); petalGeo.translate(0, 0.3, 0);
 
-        // Flores + tallos internos (sin traspasar el cono)
-        const total = 44;
-        for (let i = 0; i < total; i++) {
+        for (let i = 0; i < 44; i++) {
           const ring = i < 12 ? 0 : (i < 28 ? 1 : 2);
           const ang = i * 2.39996;
           const rad = ring === 0 ? 1.18 : (ring === 1 ? 0.78 : 0.42);
-          const fx = Math.cos(ang) * rad;
-          const fz = Math.sin(ang) * rad;
+          const fx = Math.cos(ang) * rad, fz = Math.sin(ang) * rad;
           const fy = 0.52 + (ring === 2 ? 0.28 : (i % 3) * 0.08);
 
           const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.9, 6), stemMat);
@@ -247,13 +229,11 @@
             const mat = petalMats[i % 3];
             for (let p = 0; p < 6; p++) {
               const pet = new THREE.Mesh(petalGeo, mat);
-              pet.rotation.y = (p * Math.PI) / 3;
-              pet.rotation.x = 1.05;
+              pet.rotation.y = (p * Math.PI) / 3; pet.rotation.x = 1.05;
               fGroup.add(pet);
             }
           } else if (i % 3 === 1) {
-            const rose = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), roseMat);
-            fGroup.add(rose);
+            fGroup.add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), roseMat));
           } else {
             const tulip = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.42, 7), tulipMat);
             tulip.rotation.x = Math.PI;
@@ -263,27 +243,24 @@
           flowerMeshes.push({ mesh: fGroup, noteIdx: i % 3 });
         }
 
-        // Velo de novia / flores nube
         const cloudGeo = new THREE.SphereGeometry(0.085, 8, 8);
         for (let i = 0; i < 64; i++) {
-          const ang = i * 2.39996;
-          const rad = 0.28 + (i % 7) * 0.18;
+          const ang = i * 2.39996, rad = 0.28 + (i % 7) * 0.18;
           const c = new THREE.Mesh(cloudGeo, cloudMat);
           c.position.set(Math.cos(ang) * rad, 0.52 + (i % 4) * 0.09, Math.sin(ang) * rad);
           bouquetGroup.add(c);
         }
 
-        // Tikki 3D en la cima
         const tikki = new THREE.Group();
         tikki.position.set(0, 1.38, 0.05);
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 18), new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.4 }));
+        tikki.add(new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 18), new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.4 })));
         const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.2 });
         const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), eyeMat); eyeL.position.set(-0.11, 0.03, 0.3);
         const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), eyeMat); eyeR.position.set(0.11, 0.03, 0.3);
         const spotMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.7 });
         const spotL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), spotMat); spotL.position.set(-0.27, 0.05, 0.15);
         const spotR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), spotMat); spotR.position.set(0.27, 0.05, 0.15);
-        tikki.add(body, eyeL, eyeR, spotL, spotR);
+        tikki.add(eyeL, eyeR, spotL, spotR);
         bouquetGroup.add(tikki);
 
         glReady = true;
@@ -449,10 +426,8 @@
         time++;
         panX += (targetPanX - panX) * 0.08; panY += (targetPanY - panY) * 0.08;
         if (hintBoost > 0) hintBoost = Math.max(0, hintBoost - 0.03);
-        if (revealed && autoOrbit && !dragStart) targetYaw -= 0.009;
-        yaw += (targetYaw - yaw) * 0.08;
-        pitch += (targetPitch - pitch) * 0.08;
-        camDist += (targetCamDist - camDist) * 0.1;
+        if (revealed && autoOrbit && !glDrag) targetYaw -= 0.009;
+        yaw += (targetYaw - yaw) * 0.08; pitch += (targetPitch - pitch) * 0.08; camDist += (targetCamDist - camDist) * 0.1;
 
         drawBackdrop();
         if (!revealed) drawConstellation();
@@ -469,25 +444,25 @@
       }
 
       function touchDist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
-      glCanvas.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { pinchDist = touchDist(e.touches); dragStart = null; } }, { passive: true });
+      glCanvas.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { pinchDist = touchDist(e.touches); glDrag = null; } }, { passive: true });
       glCanvas.addEventListener("touchmove", (e) => { if (e.touches.length === 2 && pinchDist) { const d = touchDist(e.touches); targetCamDist = Math.max(3.8, Math.min(11, targetCamDist * (pinchDist / d))); pinchDist = d; } }, { passive: true });
       glCanvas.addEventListener("touchend", () => { pinchDist = null; }, { passive: true });
 
       glCanvas.addEventListener("pointerdown", (e) => {
         if (pinchDist) return;
-        dragStart = { x: e.clientX, y: e.clientY, yw: targetYaw, pt: targetPitch };
+        glDrag = { x: e.clientX, y: e.clientY, yw: targetYaw, pt: targetPitch };
         didDrag = false; autoOrbit = false; orbitBtn.classList.remove("active");
       });
       glCanvas.addEventListener("pointermove", (e) => {
-        if (!dragStart || pinchDist) return;
-        const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+        if (!glDrag || pinchDist) return;
+        const dx = e.clientX - glDrag.x, dy = e.clientY - glDrag.y;
         if (Math.hypot(dx, dy) > 6) didDrag = true;
-        targetYaw = dragStart.yw - dx * 0.012;
-        targetPitch = Math.max(-0.6, Math.min(0.9, dragStart.pt + dy * 0.008));
+        targetYaw = glDrag.yw - dx * 0.012;
+        targetPitch = Math.max(-0.6, Math.min(0.9, glDrag.pt + dy * 0.008));
       });
-      window.addEventListener("pointerup", (e) => {
-        if (!dragStart) return;
-        const wasDrag = didDrag; dragStart = null;
+      glCanvas.addEventListener("pointerup", (e) => {
+        if (!glDrag) return;
+        const wasDrag = didDrag; glDrag = null;
         if (wasDrag) return;
         const idx = Math.floor(Math.random() * flowerMeshes.length);
         playNote(SCALE[idx % SCALE.length], 0.65, 0, 0.075);
@@ -498,22 +473,24 @@
 
       canvas.addEventListener("pointerdown", (e) => {
         if (!started || revealed) return;
-        dragStart = { x: e.clientX, y: e.clientY, px: targetPanX, py: targetPanY }; didDrag = false;
+        skyDrag = { x: e.clientX, y: e.clientY, px: targetPanX, py: targetPanY };
+        didDrag = false;
       });
       canvas.addEventListener("pointermove", (e) => {
-        if (!dragStart || revealed) return;
-        const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
-        if (Math.hypot(dx, dy) > 6) didDrag = true;
-        targetPanX = Math.max(-60, Math.min(60, dragStart.px + dx * 0.45));
-        targetPanY = Math.max(-50, Math.min(50, dragStart.py + dy * 0.45));
+        if (!skyDrag || revealed) return;
+        const dx = e.clientX - skyDrag.x, dy = e.clientY - skyDrag.y;
+        if (Math.hypot(dx, dy) > 8) didDrag = true;
+        targetPanX = Math.max(-60, Math.min(60, skyDrag.px + dx * 0.45));
+        targetPanY = Math.max(-50, Math.min(50, skyDrag.py + dy * 0.45));
       });
-      window.addEventListener("pointerup", (e) => {
-        if (!dragStart || revealed) return;
-        const wasDrag = didDrag; dragStart = null;
+      canvas.addEventListener("pointerup", (e) => {
+        if (!skyDrag || revealed) return;
+        const wasDrag = didDrag; skyDrag = null;
         if (wasDrag || !started || completed) return;
         const rect = canvas.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
         const target = starPos(lit);
-        if (Math.hypot(x - target.x, y - target.y) <= 54) lightStar(lit);
+        const hitRadius = W < 640 ? 68 : 54;
+        if (Math.hypot(x - target.x, y - target.y) <= hitRadius) lightStar(lit);
         else note.textContent = `Busca el punto #${lit + 1} (o toca Pista arriba).`;
       });
 
