@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>para que te distraigas un rato mi amor ♥</title>
-  <meta name="description" content="para que te distraigas un rato mi amor ♥">
+  <title>cuando nos volvamos a ver, te dare uno de verdad ♥</title>
+  <meta name="description" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aleejo-hash.github.io/-3/">
-  <meta property="og:site_name" content="para que te distraigas un rato mi amor ♥">
-  <meta property="og:title" content="para que te distraigas un rato mi amor ♥">
+  <meta property="og:site_name" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
+  <meta property="og:title" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
   <meta property="og:description" content="Constelación de lirio a ramo XL 3D · 14.06">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="para que te distraigas un rato mi amor ♥">
+  <meta name="twitter:title" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
   <meta name="twitter:description" content="Constelación de lirio a ramo XL 3D · 14.06">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -182,10 +182,11 @@
 
     .intro h1 {
       font-weight: normal;
-      font-size: clamp(1.75rem, 6vw, 2.45rem);
-      line-height: 1.15;
+      font-size: clamp(1.55rem, 5.2vw, 2.2rem);
+      line-height: 1.18;
       color: #fff1f4;
       margin-bottom: 12px;
+      max-width: 520px;
     }
 
     .intro p {
@@ -215,7 +216,7 @@
 
   <div class="hud-bottom">
     <div class="dock" id="dock">
-      <div>Para mi vaquita hermosa: gira 360° alrededor del ramo XL con Tikki arriba y toca las flores.</div>
+      <div>cuando nos volvamos a ver, te dare uno de verdad ♥ · gira 360° y toca las flores.</div>
       <div class="controls">
         <button id="chimeBtn" type="button">♪ Acorde</button>
         <button id="resetBtn" type="button">Volver al cielo</button>
@@ -226,7 +227,7 @@
 
   <section class="intro" id="intro">
     <div class="tag">Constelación · 14.06</div>
-    <h1>Lirio de medianoche</h1>
+    <h1>cuando nos volvamos a ver, te dare uno de verdad ♥</h1>
     <p>Conecta las 22 estrellas en orden. Al completar el cielo, florecerá un ramo XL en 3D con lirios, rosas, tulipanes, velo de novia y Tikki.</p>
     <button class="primary" id="startBtn" type="button">Entrar al cielo</button>
   </section>
@@ -293,13 +294,13 @@
       const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
 
       const FLOWER_NOTES = [
-        "Lirios stargazer 3D con pétalos arqueados y capullos.",
+        "Lirios stargazer 3D con pétalos arqueados y tallos firmes.",
         "Rosas en capas 3D rubor y vino por cada día que te elijo.",
         "Tulipanes crema y velo de novia rellenando cada hueco.",
         "Tikki en 3D cuidando el ramo entero desde arriba."
       ];
 
-      const bgDust = Array.from({ length: 90 }, (_, i) => ({
+      const bgDust = Array.from({ length: 85 }, (_, i) => ({
         x: Math.random(),
         y: Math.random(),
         r: 0.55 + (i % 3) * 0.4,
@@ -312,7 +313,7 @@
         return x - Math.floor(x);
       }
 
-      // --- 48 flores 3D densas (sin huecos bajo Tikki) ---
+      // --- 48 flores 3D + tallos conectados al cuello/base del ramo ---
       const flowers = [];
       const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
       lilyAngles.forEach((ang, idx) => {
@@ -323,7 +324,7 @@
           y: -46 + (idx < 7 ? 10 : -14) + (seeded(idx + 5) - 0.5) * 8,
           z: Math.sin(ang) * r,
           rotY: -ang,
-          size: idx < 7 ? 0.95 : 0.84,
+          size: idx < 7 ? 0.94 : 0.84,
           hue: idx % 3,
           noteIdx: 0
         });
@@ -335,7 +336,7 @@
         flowers.push({
           type: "lilyBud",
           x: Math.cos(ang) * r,
-          y: -66 - seeded(i + 50) * 12,
+          y: -64 - seeded(i + 50) * 10,
           z: Math.sin(ang) * r,
           size: 0.78 + seeded(i + 70) * 0.12,
           noteIdx: 0
@@ -369,18 +370,24 @@
         });
       }
 
-      // Racimos de velo de novia / flor nube (más densos alrededor del centro y base de Tikki)
+      // Racimos compactos de velo de novia / flor nube
       const babyBreath = [];
-      for (let i = 0; i < 110; i++) {
+      for (let i = 0; i < 84; i++) {
         const ang = i * 2.39996 + seeded(i + 300) * 0.35;
-        const rad = 12 + seeded(i + 400) * 78;
+        const rad = 14 + seeded(i + 400) * 72;
         babyBreath.push({
           x: Math.cos(ang) * rad,
-          y: -26 - seeded(i + 500) * 56,
+          y: -26 - seeded(i + 500) * 48,
           z: Math.sin(ang) * rad,
-          r: 2.2 + seeded(i + 600) * 2.2
+          r: 1.5 + seeded(i + 600) * 1.4
         });
       }
+
+      // Perlas 3D decorativas en el borde del envoltorio
+      const pearls = Array.from({ length: 18 }, (_, i) => {
+        const ang = (i / 18) * Math.PI * 2;
+        return { ang, rad: 122, y: -22 };
+      });
 
       let dpr = 1, W = 0, H = 0, time = 0;
       let started = false, lit = 0, completed = false;
@@ -597,11 +604,10 @@
         ctx.restore();
       }
 
-      // --- Motor 3D de triángulos/quads con backface culling ---
       function drawQuad3D(p0, p1, p2, p3, scale, fill, stroke, lw) {
         const a = project3D(p0, scale), b = project3D(p1, scale), c = project3D(p2, scale), d = project3D(p3, scale);
         const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-        if (cross <= 0) return; // backface culling real
+        if (cross <= 0) return;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y);
         ctx.closePath();
@@ -618,7 +624,7 @@
         const scale = Math.min(W, H) * 0.0043 * bloom;
         const items = [];
 
-        // 1) Envoltorio opaco multicapa (forro vino interior + papel exterior con pliegues)
+        // 1) Envoltorio 3D con pliegues + banda/cinta 3D
         const rings = 5, segs = 18;
         const outer = [], inner = [];
         for (let r = 0; r <= rings; r++) {
@@ -637,7 +643,7 @@
           inner.push(rIn);
         }
 
-        // Tapa/cama interior opaca (evita ver tallos o el vacío de adentro)
+        // Cama interior opaca
         const capPts = inner[rings];
         const capCenter = rot3D(0, -20, 0);
         for (let s = 0; s < segs; s++) {
@@ -652,6 +658,7 @@
           });
         }
 
+        // Caras del envoltorio + cinta 3D envolvente en el anillo r=2
         for (let r = 0; r < rings; r++) {
           for (let s = 0; s < segs; s++) {
             const a = outer[r][s], b = outer[r + 1][s], c = outer[r + 1][s + 1], d = outer[r][s + 1];
@@ -668,32 +675,78 @@
                 isRim ? 1.4 : 0.7
               )
             });
+
+            if (r === 2) {
+              const ribbonBot = [
+                rot3D(a.x * 1.03, a.y + 8, a.z * 1.03),
+                rot3D(d.x * 1.03, d.y + 8, d.z * 1.03)
+              ];
+              const ribbonTop = [
+                rot3D(a.x * 1.03, a.y - 8, a.z * 1.03),
+                rot3D(d.x * 1.03, d.y - 8, d.z * 1.03)
+              ];
+              items.push({
+                z: (a.z + d.z) * 0.5 - 2,
+                draw: () => drawQuad3D(ribbonBot[0], ribbonTop[0], ribbonTop[1], ribbonBot[1], scale, "#9f1239", "rgba(253,230,138,0.35)", 0.8)
+              });
+            }
           }
         }
 
-        // Ribete y moño frontal anclado al papel (sin anillo flotante)
-        const bowBase = rot3D(0, 74, 96);
-        const bowPr = project3D(bowBase, scale);
+        // Perlas 3D en el borde superior del papel
+        for (const p of pearls) {
+          const pt = rot3D(Math.cos(p.ang) * p.rad, p.y, Math.sin(p.ang) * p.rad);
+          items.push({
+            z: pt.z - 1,
+            draw: () => {
+              const pr = project3D(pt, scale);
+              const r = Math.max(1.8, 4.2 * pr.k);
+              ctx.fillStyle = "#fef3c7";
+              ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        }
+
+        // Moño 3D esculpido (4 alas + nudo + listones colgantes) anclado al frente del cuello
+        const bowAnchor = rot3D(0, 56, 76);
+        const bowWings = [
+          [rot3D(0, 56, 76), rot3D(-34, 42, 86), rot3D(-42, 62, 84), rot3D(-8, 64, 78)],
+          [rot3D(0, 56, 76), rot3D(8, 64, 78), rot3D(42, 62, 84), rot3D(34, 42, 86)],
+          [rot3D(-6, 56, 74), rot3D(-22, 98, 72), rot3D(-12, 102, 70), rot3D(0, 62, 74)],
+          [rot3D(6, 56, 74), rot3D(0, 62, 74), rot3D(12, 102, 70), rot3D(22, 98, 72)]
+        ];
+        bowWings.forEach((w, idx) => {
+          items.push({
+            z: bowAnchor.z - (idx < 2 ? 8 : 2),
+            draw: () => drawQuad3D(w[0], w[1], w[2], w[3], scale, idx < 2 ? "#e11d48" : "#be123c", "rgba(253,230,138,0.45)", 1)
+          });
+        });
         items.push({
-          z: bowBase.z + 10,
+          z: bowAnchor.z - 12,
           draw: () => {
-            const k = bowPr.k;
-            ctx.save();
-            ctx.translate(bowPr.x, bowPr.y);
-            ctx.fillStyle = "#be123c";
-            ctx.beginPath();
-            ctx.ellipse(-18 * k, 0, 16 * k, 9 * k, -0.3, 0, Math.PI * 2);
-            ctx.ellipse(18 * k, 0, 16 * k, 9 * k, 0.3, 0, Math.PI * 2);
-            ctx.fill();
+            const pr = project3D(bowAnchor, scale);
+            const r = Math.max(3.5, 8.5 * pr.k);
             ctx.fillStyle = "#fde68a";
-            ctx.beginPath(); ctx.arc(0, 0, 6.5 * k, 0, Math.PI * 2); ctx.fill();
-            ctx.restore();
+            ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
           }
         });
 
-        // 2) Flores 3D con geometría real (no billboards)
+        // 2) Tallos 3D conectados desde la base del ramo hasta cada flor
+        const stemBase = rot3D(0, 144, 0);
         flowers.forEach((f, idx) => {
           const baseP = rot3D(f.x * bloom, f.y * bloom + (1 - bloom) * 40, f.z * bloom);
+          const midP = rot3D(f.x * 0.45 * bloom, 52, f.z * 0.45 * bloom);
+          items.push({
+            z: (baseP.z + stemBase.z) * 0.5 + 8,
+            draw: () => {
+              const p0 = project3D(stemBase, scale), p1 = project3D(midP, scale), p2 = project3D(baseP, scale);
+              ctx.strokeStyle = "#2d6a4f";
+              ctx.lineWidth = Math.max(1.8, 3.6 * p2.k);
+              ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
+            }
+          });
+
+          // Flores 3D
           items.push({
             z: baseP.z,
             draw: () => {
@@ -721,12 +774,11 @@
                   ctx.lineWidth = 1.1;
                   ctx.stroke();
                 }
-                // Centro + estambre dorado
                 const cPr = project3D(baseP, scale);
                 ctx.fillStyle = "#fde68a";
                 ctx.beginPath(); ctx.arc(cPr.x, cPr.y, Math.max(2.2, 4.5 * cPr.k), 0, Math.PI * 2); ctx.fill();
               } else if (f.type === "lilyBud") {
-                const top = rot3D(f.x, f.y - 24 * f.size, f.z);
+                const top = rot3D(f.x, f.y - 22 * f.size, f.z);
                 const p0 = project3D(baseP, scale), p1 = project3D(top, scale);
                 ctx.strokeStyle = "#3a7d5c"; ctx.lineWidth = Math.max(3, 6 * p0.k); ctx.lineCap = "round";
                 ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
@@ -753,7 +805,7 @@
           });
         });
 
-        // 3) Velo de novia / flor nube rellenando huecos
+        // 3) Velo de novia / flor nube compacto
         for (let i = 0; i < babyBreath.length; i += 2) {
           const b = babyBreath[i];
           const p = rot3D(b.x * bloom, b.y * bloom + (1 - bloom) * 35, b.z * bloom);
@@ -761,14 +813,14 @@
             z: p.z,
             draw: () => {
               const pr = project3D(p, scale);
-              const r = Math.max(1.6, b.r * pr.k * 2.1);
-              ctx.fillStyle = "rgba(255,251,252,0.9)";
+              const r = Math.max(1.3, b.r * pr.k * 1.45);
+              ctx.fillStyle = "rgba(255,251,252,0.88)";
               ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
             }
           });
         }
 
-        // 4) Tikki esculpida en 3D (cabeza con pómulos, antenas, ojos con brillo y manchas sin tapar cara)
+        // 4) Tikki en 3D
         const tikkiBase = rot3D(0, -82 * bloom, 0);
         items.push({
           z: tikkiBase.z - 26,
@@ -777,7 +829,6 @@
             const s = Math.max(16, 26 * pr.k);
             ctx.save();
             ctx.translate(pr.x, pr.y);
-            // Antenas
             ctx.strokeStyle = "#18181b"; ctx.lineWidth = Math.max(1.6, 2.2 * pr.k);
             ctx.beginPath();
             ctx.moveTo(-s * 0.25, -s * 0.65); ctx.quadraticCurveTo(-s * 0.55, -s * 1.2, -s * 0.68, -s * 1.25);
@@ -785,18 +836,14 @@
             ctx.stroke();
             ctx.fillStyle = "#18181b";
             ctx.beginPath(); ctx.arc(-s * 0.68, -s * 1.25, s * 0.12, 0, Math.PI * 2); ctx.arc(s * 0.68, -s * 1.25, s * 0.12, 0, Math.PI * 2); ctx.fill();
-            // Cabeza roja de Tikki
             ctx.fillStyle = "#e11d48";
             ctx.beginPath(); ctx.ellipse(0, 0, s * 0.78, s * 0.72, 0, 0, Math.PI * 2); ctx.fill();
-            // Manchas laterales
             ctx.fillStyle = "#18181b";
             ctx.beginPath(); ctx.arc(-s * 0.62, -s * 0.18, s * 0.11, 0, Math.PI * 2); ctx.arc(s * 0.62, -s * 0.18, s * 0.11, 0, Math.PI * 2); ctx.fill();
-            // Ojos azules con brillo
             ctx.fillStyle = "#1d4ed8";
             ctx.beginPath(); ctx.ellipse(-s * 0.24, 0, s * 0.16, s * 0.25, 0, 0, Math.PI * 2); ctx.ellipse(s * 0.24, 0, s * 0.16, s * 0.25, 0, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "#ffffff";
             ctx.beginPath(); ctx.arc(-s * 0.28, -s * 0.08, s * 0.065, 0, Math.PI * 2); ctx.arc(s * 0.2, -s * 0.08, s * 0.065, 0, Math.PI * 2); ctx.fill();
-            // Sonrisa
             ctx.strokeStyle = "#18181b"; ctx.lineWidth = Math.max(1.2, 1.8 * pr.k);
             ctx.beginPath(); ctx.arc(0, s * 0.16, s * 0.18, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
             ctx.restore();
