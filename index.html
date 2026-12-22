@@ -2,470 +2,683 @@
 <html lang="es" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>para que te distraigas un rato mi amor ♥</title>
   <meta name="description" content="para que te distraigas un rato mi amor ♥">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleejo-hash.github.io/-3/">
   <meta property="og:site_name" content="para que te distraigas un rato mi amor ♥">
   <meta property="og:title" content="para que te distraigas un rato mi amor ♥">
-  <meta property="og:description" content="Una constelación en forma de lirio · 14.06">
+  <meta property="og:description" content="Constelación de lirio · 14.06">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="para que te distraigas un rato mi amor ♥">
-  <meta name="twitter:description" content="Una constelación en forma de lirio · 14.06">
+  <meta name="twitter:description" content="Constelación de lirio · 14.06">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 
-    body {
-      background: #170408;
-      color: #fbf8f3;
-      font-family: Georgia, "Times New Roman", serif;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      overflow: hidden;
-    }
-
-    .sheet {
+    html, body {
       width: 100%;
-      max-width: 430px;
-      background: #460913;
-      border: 2px solid #8c1d30;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75), 0 0 28px rgba(140, 29, 48, 0.35);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .masthead {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid rgba(251, 248, 243, 0.22);
-      padding-bottom: 7px;
-      font-size: 0.82rem;
-      color: #ffe4e6;
-    }
-
-    .stamp {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      color: #fecdd3;
-      border: 1px solid #fecdd3;
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .meter {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
-      color: #ffe4e6;
-    }
-
-    .bar {
-      flex: 1;
-      height: 7px;
-      margin: 0 10px;
-      border: 1px solid #8c1d30;
-      background: #230409;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .bar > i {
-      display: block;
       height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #fb7185, #fde68a);
-      transition: width 0.25s ease;
-    }
-
-    .viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border: 2px solid #8c1d30;
-      border-radius: 8px;
-      background: #14050a;
       overflow: hidden;
+      background: #0b0205;
+      color: #fff1f4;
+      font-family: Georgia, "Times New Roman", serif;
       touch-action: none;
     }
 
-    canvas {
+    #sky {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      cursor: pointer;
     }
 
-    .caption {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(23, 4, 8, 0.92);
-      border: 1px solid rgba(251, 113, 133, 0.65);
-      border-radius: 7px;
-      padding: 8px 12px;
-      font-size: 0.76rem;
-      font-style: italic;
-      color: #ffe4e6;
-      text-align: center;
+    .hud-top {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
       pointer-events: none;
-      z-index: 2;
-      min-height: 34px;
-      display: flex;
+    }
+
+    .pill {
+      pointer-events: auto;
+      background: rgba(24, 5, 11, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(254, 205, 211, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #ffe4e6;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
     }
 
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(23, 4, 8, 0.92);
+    .actions {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 12px;
-      z-index: 4;
-    }
-
-    .overlay.hidden { display: none !important; }
-
-    .overlay h1 {
-      font-size: 1.24rem;
-      font-weight: normal;
-      color: #fecdd3;
-    }
-
-    .overlay p {
-      font-size: 0.82rem;
-      line-height: 1.48;
-      max-width: 290px;
-      color: #f9e6ea;
-    }
-
-    .letter {
-      border-top: 1px dashed rgba(253, 230, 138, 0.65);
-      border-bottom: 1px dashed rgba(253, 230, 138, 0.65);
-      padding: 10px 12px;
-      font-size: 0.79rem;
-      line-height: 1.5;
-      color: #fef3c7;
-      max-width: 310px;
+      gap: 6px;
+      pointer-events: auto;
     }
 
     button {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      padding: 9px 18px;
-      background: #fb7185;
-      color: #170408;
-      border: none;
-      border-radius: 6px;
-      font-weight: bold;
+      font-size: 0.72rem;
+      border: 1px solid rgba(254, 205, 211, 0.28);
+      background: rgba(36, 7, 16, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffe4e6;
+      border-radius: 999px;
+      padding: 7px 12px;
       cursor: pointer;
     }
 
-    button:active { background: #fde68a; }
+    button:active { transform: scale(0.96); }
 
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.68rem;
-      color: #fecdd3;
+    button.primary {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      padding: 11px 24px;
+      font-size: 0.84rem;
+      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.35);
     }
 
-    .mini-btn {
-      padding: 3px 9px;
-      font-size: 0.68rem;
-      background: rgba(251, 113, 133, 0.18);
-      color: #ffe4e6;
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      border-radius: 4px;
+    .hud-bottom {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .quote {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(18, 3, 8, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(253, 230, 138, 0.22);
+      border-radius: 16px;
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      font-style: italic;
+      color: #fff1f4;
+      transition: opacity 0.25s ease;
+    }
+
+    .letter-dock {
+      pointer-events: auto;
+      display: none;
+      max-width: 520px;
+      width: 100%;
+      background: rgba(20, 4, 10, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(253, 230, 138, 0.38);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #fef3c7;
+    }
+
+    .letter-dock.show { display: block; }
+
+    .letter-dock .controls {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 42%, rgba(74, 12, 28, 0.45), rgba(9, 2, 5, 0.92) 72%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .intro.gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .intro h1 {
+      font-weight: normal;
+      font-size: clamp(1.65rem, 6vw, 2.35rem);
+      line-height: 1.15;
+      color: #fff1f4;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      max-width: 340px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: rgba(255, 228, 230, 0.86);
+      margin-bottom: 22px;
     }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <header class="masthead">
-      <span>El cielo del 14.06</span>
-      <span class="stamp">LIRIO</span>
-    </header>
+  <canvas id="sky"></canvas>
 
-    <section class="meter">
-      <span id="stepLabel">0 / 8 estrellas</span>
-      <div class="bar"><i id="barFill"></i></div>
-      <span id="stateLabel">abierta</span>
-    </section>
+  <div class="hud-top">
+    <div class="pill">
+      <span id="counter">0 / 22</span>
+      <span style="opacity:.45">·</span>
+      <span>14.06</span>
+    </div>
+    <div class="actions">
+      <button id="hintBtn" type="button">✦ Pista</button>
+      <button id="soundBtn" type="button">🔊</button>
+    </div>
+  </div>
 
-    <section class="viewport">
-      <canvas id="sky" width="400" height="500"></canvas>
-      <div class="caption" id="caption">Toca la estrella dorada que titila para empezar el lirio.</div>
-
-      <div class="overlay" id="startOverlay">
-        <div style="font-size: 2rem; color: #fde68a;">✦</div>
-        <h1>Un lirio en tu cielo</h1>
-        <p>Conecta las 8 estrellas en orden. Cada una guarda una nota y un pedacito de lo que siento por ti.</p>
-        <button id="startBtn" type="button">Encender el cielo</button>
+  <div class="hud-bottom">
+    <div class="letter-dock" id="letterDock">
+      <div>
+        Cuando nos volvamos a ver, te llevo un lirio de verdad. Mientras tanto, cada estrella de este cielo sigue sonando si la tocas.
       </div>
-
-      <div class="overlay hidden" id="endOverlay">
-        <div style="font-size: 2rem; color: #fde68a;">✿</div>
-        <h1>El lirio quedó completo</h1>
-        <p>Aunque estemos lejos, cada día contigo arma algo que no se apaga.</p>
-        <div class="letter">
-          Promesa del 14.06: cuando nos volvamos a ver, te llevo un lirio de verdad y nos quedamos escuchando esta misma melodía sin prisa.
-        </div>
-        <button id="replayBtn" type="button">Ver de nuevo</button>
+      <div class="controls">
+        <button id="songBtn" type="button">♪ Repetir melodía</button>
+        <button id="resetBtn" type="button">Reiniciar</button>
       </div>
-    </section>
+    </div>
+    <div class="quote" id="quote">Toca la estrella brillante para encender el primer pétalo.</div>
+  </div>
 
-    <footer class="foot">
-      <span>toca las estrellas en orden</span>
-      <button id="soundBtn" class="mini-btn" type="button">🔊 Sonido</button>
-    </footer>
-  </main>
+  <section class="intro" id="intro">
+    <div class="tag">Mapa estelar · 14.06</div>
+    <h1>Lirio de medianoche</h1>
+    <p>22 estrellas dibujan un lirio abierto en tu pantalla. Conéctalas en orden y deja que cada nota arme el recuerdo.</p>
+    <button class="primary" id="startBtn" type="button">Entrar al cielo</button>
+  </section>
 
   <script>
     (function () {
       const canvas = document.getElementById("sky");
       const ctx = canvas.getContext("2d");
-      const stepLabel = document.getElementById("stepLabel");
-      const barFill = document.getElementById("barFill");
-      const stateLabel = document.getElementById("stateLabel");
-      const caption = document.getElementById("caption");
-      const startOverlay = document.getElementById("startOverlay");
-      const endOverlay = document.getElementById("endOverlay");
+      const counter = document.getElementById("counter");
+      const quote = document.getElementById("quote");
+      const intro = document.getElementById("intro");
+      const letterDock = document.getElementById("letterDock");
       const startBtn = document.getElementById("startBtn");
-      const replayBtn = document.getElementById("replayBtn");
+      const hintBtn = document.getElementById("hintBtn");
       const soundBtn = document.getElementById("soundBtn");
+      const songBtn = document.getElementById("songBtn");
+      const resetBtn = document.getElementById("resetBtn");
 
-      const W = canvas.width;
-      const H = canvas.height;
+      // Coordenadas normalizadas (-1 a 1 en X, -1 a 1 en Y) para anatomía de lirio stargazer
+      const STAR_DEFS = [
+        // Centro y estambres
+        { nx: 0.00,  ny: -0.02, note: "El centro: donde aterriza mi cabeza cuando el día se pone pesado.", role: "core" },
+        { nx: -0.09, ny: -0.20, note: "Primer estambre: el tono de tu voz cuando me dices 'ya llegué'.", role: "stamen" },
+        { nx: 0.09,  ny: -0.20, note: "Segundo estambre: esa risa corta que te sale cuando finges ser seria.", role: "stamen" },
+        { nx: 0.00,  ny: -0.27, note: "El polen dorado: lo que se queda pegado en mi memoria.", role: "stamen" },
 
-      // 8 puntos que forman un lirio abierto con tallo
-      const STARS = [
-        { x: 200, y: 82,  freq: 523.25, note: "1/8 · El centro donde siempre vuelvo cuando pienso en ti." },
-        { x: 118, y: 146, freq: 587.33, note: "2/8 · El pétalo izquierdo: tu risa que me cambia el día." },
-        { x: 282, y: 146, freq: 659.25, note: "3/8 · El pétalo derecho: tu paciencia con la distancia." },
-        { x: 96,  y: 252, freq: 698.46, note: "4/8 · Cómo haces que hasta una llamada tarde se sienta corta." },
-        { x: 304, y: 252, freq: 783.99, note: "5/8 · Los detalles chiquitos que solo tú sabes dar." },
-        { x: 200, y: 318, freq: 880.00, note: "6/8 · La base del lirio: lo firme que es lo nuestro." },
-        { x: 200, y: 392, freq: 987.77, note: "7/8 · El tallo que aguanta cualquier tormenta." },
-        { x: 200, y: 452, freq: 1046.5, note: "8/8 · Raíz del 14.06: mi vaquita hermosa." }
+        // Pétalo superior (corona)
+        { nx: -0.14, ny: -0.46, note: "Pétalo alto izquierdo: tu terquedad bonita para no rendirte.", role: "petal" },
+        { nx: 0.00,  ny: -0.68, note: "La punta del cielo: lo alto que me haces apuntar.", role: "petal" },
+        { nx: 0.14,  ny: -0.46, note: "Pétalo alto derecho: cómo me lees incluso cuando no escribo mucho.", role: "petal" },
+
+        // Pétalos laterales arqueados (alas del lirio)
+        { nx: -0.40, ny: -0.34, note: "Ala izquierda: las madrugadas hablando de cualquier tontería.", role: "petal" },
+        { nx: -0.74, ny: -0.26, note: "Borde izquierdo: el tramo más largo del mapa, sin soltarte.", role: "petal" },
+        { nx: -0.58, ny: 0.02,  note: "Curva izquierda: la calma después de un día de mierda.", role: "petal" },
+        { nx: 0.40,  ny: -0.34, note: "Ala derecha: lo mucho que me importa cómo estás hoy.", role: "petal" },
+        { nx: 0.74,  ny: -0.26, note: "Borde derecho: cada kilómetro que no nos pudo ganar.", role: "petal" },
+        { nx: 0.58,  ny: 0.02,  note: "Curva derecha: el refugio que armamos a distancia.", role: "petal" },
+
+        // Pétalos inferiores (cáliz)
+        { nx: -0.28, ny: 0.24,  note: "Cáliz izquierdo: tus audios guardados como oro.", role: "petal" },
+        { nx: -0.11, ny: 0.38,  note: "Base izquierda: la promesa de no irme a las malas.", role: "petal" },
+        { nx: 0.11,  ny: 0.38,  note: "Base derecha: la certeza de volver a buscarte.", role: "petal" },
+        { nx: 0.28,  ny: 0.24,  note: "Cáliz derecho: lo real que se siente quererte.", role: "petal" },
+
+        // Tallo y hojas curvas
+        { nx: 0.00,  ny: 0.24,  note: "Garganta del lirio: donde florece todo lo demás.", role: "stem" },
+        { nx: -0.34, ny: 0.52,  note: "Hoja izquierda: crecer juntos aunque el mapa sea largo.", role: "leaf" },
+        { nx: 0.34,  ny: 0.52,  note: "Hoja derecha: aguantar el viento sin partirnos.", role: "leaf" },
+        { nx: 0.00,  ny: 0.58,  note: "Tallo firme: lo que nos mantiene de pie.", role: "stem" },
+        { nx: 0.00,  ny: 0.84,  note: "Raíz 14.06: mi vaquita hermosa, siempre.", role: "stem" }
       ];
 
-      // Conexiones extra para dar silueta floral al cerrar
-      const PETAL_LINKS = [
-        [0, 1], [1, 3], [3, 5],
-        [0, 2], [2, 4], [4, 5],
-        [5, 6], [6, 7]
+      // Conexiones orgánicas (no lineales, para formar pétalos y hojas)
+      const LINKS = [
+        [0, 1], [0, 2], [0, 3],
+        [0, 4], [4, 5], [5, 6], [6, 0],
+        [0, 7], [7, 8], [8, 9], [9, 17],
+        [0, 10], [10, 11], [11, 12], [12, 17],
+        [17, 13], [13, 14], [14, 17], [17, 15], [15, 16], [16, 17],
+        [17, 18], [17, 19], [17, 20], [20, 21]
       ];
 
-      const bgStars = Array.from({ length: 48 }, function (_, i) {
-        return {
-          x: ((i * 73 + 29) % (W - 20)) + 10,
-          y: ((i * 137 + 17) % (H - 70)) + 10,
-          r: (i % 3 === 0) ? 1.5 : 0.9,
-          phase: i * 0.7
-        };
-      });
+      // Escala pentatónica mayor/lírica cálida (Hz)
+      const SCALE = [
+        261.63, 293.66, 329.63, 392.00, 440.00,
+        523.25, 587.33, 659.25, 783.99, 880.00, 1046.50
+      ];
 
-      let litCount = 0;
+      const bgStars = Array.from({ length: 130 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.5 + (i % 4) * 0.42,
+        tw: Math.random() * Math.PI * 2,
+        depth: 0.15 + (i % 3) * 0.25
+      }));
+
+      let dpr = 1;
+      let W = 0;
+      let H = 0;
+      let lit = 0;
       let completed = false;
-      let pulse = 0;
+      let started = false;
+      let time = 0;
+      let hintBoost = 0;
+      let panX = 0;
+      let panY = 0;
+      let targetPanX = 0;
+      let targetPanY = 0;
+      let dragStart = null;
+      let didDrag = false;
+      const ripples = [];
+      const sparkles = [];
+
       let audioCtx = null;
-      let soundEnabled = true;
+      let delayNode = null;
+      let soundOn = true;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function starPos(i) {
+        const def = STAR_DEFS[i];
+        const scaleX = Math.min(W * 0.44, H * 0.34);
+        const scaleY = Math.min(H * 0.42, W * 0.62);
+        const cx = W * 0.5 + panX;
+        const cy = H * 0.45 + panY;
+        return {
+          x: cx + def.nx * scaleX,
+          y: cy + def.ny * scaleY
+        };
+      }
 
       function ensureAudio() {
-        if (!soundEnabled) return null;
+        if (!soundOn) return null;
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+          delayNode = audioCtx.createDelay(1.0);
+          delayNode.delayTime.value = 0.26;
+          const fb = audioCtx.createGain();
+          fb.gain.value = 0.28;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 1800;
+          delayNode.connect(filter);
+          filter.connect(fb);
+          fb.connect(delayNode);
+          delayNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
         return audioCtx;
       }
 
-      function playNote(freq, duration, delay, vol) {
+      function playNote(freq, dur, delay, vol) {
         const ac = ensureAudio();
         if (!ac) return;
         const t = ac.currentTime + (delay || 0);
         const osc = ac.createOscillator();
+        const over = ac.createOscillator();
         const gain = ac.createGain();
-        osc.type = "triangle";
+
+        osc.type = "sine";
         osc.frequency.setValueAtTime(freq, t);
+        over.type = "triangle";
+        over.frequency.setValueAtTime(freq * 2, t);
+
+        const overGain = ac.createGain();
+        overGain.gain.setValueAtTime(0.16, t);
+
         gain.gain.setValueAtTime(0.0001, t);
         gain.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
         osc.connect(gain);
+        over.connect(overGain);
+        overGain.connect(gain);
         gain.connect(ac.destination);
+        if (delayNode) gain.connect(delayNode);
+
         osc.start(t);
-        osc.stop(t + duration + 0.03);
+        over.start(t);
+        osc.stop(t + dur + 0.04);
+        over.stop(t + dur + 0.04);
       }
 
-      function playLilyChord() {
-        [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
-          playNote(f, 1.1, i * 0.12, 0.075);
-        });
+      function playFinale() {
+        const chord = [261.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+        chord.forEach((f, idx) => playNote(f, 1.8, idx * 0.14, 0.065));
       }
 
-      function syncHud() {
-        stepLabel.textContent = litCount + " / " + STARS.length + " estrellas";
-        barFill.style.width = (litCount / STARS.length) * 100 + "%";
-        stateLabel.textContent = completed ? "completo" : "en curso";
+      function spawnBurst(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+          const spd = 0.8 + Math.random() * 2.2;
+          sparkles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            decay: 0.018 + Math.random() * 0.02,
+            color: i % 2 === 0 ? "#fde68a" : "#fda4af"
+          });
+        }
+        ripples.push({ x, y, r: 6, alpha: 0.75 });
       }
 
-      function startSky() {
-        ensureAudio();
-        litCount = 0;
+      function updateHud() {
+        counter.textContent = lit + " / " + STAR_DEFS.length;
+      }
+
+      function lightStar(index, fromReplay) {
+        const pos = starPos(index);
+        const freq = SCALE[index % SCALE.length];
+        playNote(freq, 0.75, 0, 0.085);
+        spawnBurst(pos.x, pos.y, fromReplay ? 8 : 16);
+
+        if (!fromReplay) {
+          lit = Math.max(lit, index + 1);
+          quote.textContent = STAR_DEFS[index].note;
+          updateHud();
+
+          if (lit >= STAR_DEFS.length && !completed) {
+            completed = true;
+            quote.textContent = "Lirio encendido · 14.06";
+            playFinale();
+            setTimeout(() => letterDock.classList.add("show"), 900);
+          }
+        }
+      }
+
+      function resetSky(showIntro) {
+        lit = 0;
         completed = false;
-        startOverlay.classList.add("hidden");
-        endOverlay.classList.add("hidden");
-        caption.textContent = STARS[0].note;
-        playNote(440, 0.18, 0, 0.05);
-        syncHud();
+        targetPanX = 0;
+        targetPanY = 0;
+        letterDock.classList.remove("show");
+        quote.textContent = "Toca la estrella brillante para encender el primer pétalo.";
+        updateHud();
+        if (showIntro) {
+          started = false;
+          intro.classList.remove("gone");
+        }
       }
 
-      function drawBackground() {
-        const grad = ctx.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.5, H * 0.72);
-        grad.addColorStop(0, "#3b0c18");
-        grad.addColorStop(0.55, "#1d060e");
-        grad.addColorStop(1, "#0d0206");
-        ctx.fillStyle = grad;
+      function drawSky() {
+        const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 16, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+        g.addColorStop(0, completed ? "#4b0f22" : "#2d0814");
+        g.addColorStop(0.5, "#14040a");
+        g.addColorStop(1, "#060103");
+        ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
 
         for (const s of bgStars) {
-          const alpha = 0.25 + 0.35 * Math.sin(pulse * 0.04 + s.phase);
-          ctx.fillStyle = "rgba(254, 243, 199," + alpha.toFixed(2) + ")";
+          const sx = ((s.x * W + panX * s.depth) % W + W) % W;
+          const sy = ((s.y * H + panY * s.depth) % H + H) % H;
+          const a = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.03 + s.tw));
+          ctx.fillStyle = `rgba(255, 238, 242, ${a.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      function drawLilyGlow() {
-        if (!completed) return;
-        const glow = ctx.createRadialGradient(W * 0.5, 220, 12, W * 0.5, 220, 175);
-        glow.addColorStop(0, "rgba(253, 230, 138, 0.26)");
-        glow.addColorStop(0.5, "rgba(251, 113, 133, 0.12)");
-        glow.addColorStop(1, "rgba(251, 113, 133, 0)");
-        ctx.fillStyle = glow;
+      function drawAura() {
+        const c = starPos(0);
+        const rad = Math.min(W, H) * (completed ? 0.52 : 0.24 + (lit / STAR_DEFS.length) * 0.22);
+        const aura = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, rad);
+        aura.addColorStop(0, completed ? "rgba(253, 230, 138, 0.22)" : "rgba(251, 113, 133, 0.14)");
+        aura.addColorStop(0.6, "rgba(190, 24, 93, 0.07)");
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
         ctx.fillRect(0, 0, W, H);
       }
 
-      function drawConnections() {
+      function drawLinks() {
         ctx.save();
         ctx.lineCap = "round";
-        ctx.lineJoin = "round";
+        for (const [a, b] of LINKS) {
+          const active = a < lit && b < lit;
+          const partial = !active && (a === lit || b === lit) && Math.min(a, b) < lit;
+          if (!active && !partial && !completed) continue;
 
-        for (const pair of PETAL_LINKS) {
-          const a = pair[0];
-          const b = pair[1];
-          const maxIdx = Math.max(a, b);
-          if (maxIdx < litCount) {
-            ctx.strokeStyle = completed ? "rgba(253, 230, 138, 0.85)" : "rgba(251, 113, 133, 0.72)";
-            ctx.lineWidth = completed ? 2.6 : 2;
-            ctx.beginPath();
-            ctx.moveTo(STARS[a].x, STARS[a].y);
-            ctx.quadraticCurveTo(W * 0.5, (STARS[a].y + STARS[b].y) * 0.5 - 6, STARS[b].x, STARS[b].y);
-            ctx.stroke();
-          }
+          const p1 = starPos(a);
+          const p2 = starPos(b);
+          const mx = (p1.x + p2.x) * 0.5 + (W * 0.5 - (p1.x + p2.x) * 0.5) * 0.12;
+          const my = (p1.y + p2.y) * 0.5 - 10;
+
+          ctx.strokeStyle = completed
+            ? "rgba(253, 230, 138, 0.72)"
+            : active
+              ? "rgba(251, 113, 133, 0.68)"
+              : "rgba(253, 230, 138, 0.18)";
+          ctx.lineWidth = completed ? 2.1 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.quadraticCurveTo(mx, my, p2.x, p2.y);
+          ctx.stroke();
         }
         ctx.restore();
       }
 
       function drawStars() {
-        for (let i = 0; i < STARS.length; i++) {
-          const s = STARS[i];
-          const isLit = i < litCount;
-          const isNext = !completed && i === litCount;
-          const ringR = isNext ? 14 + 4 * Math.sin(pulse * 0.1) : 10;
+        for (let i = 0; i < STAR_DEFS.length; i++) {
+          const p = starPos(i);
+          const isLit = i < lit;
+          const isNext = !completed && i === lit;
+          const pulse = 0.5 + 0.5 * Math.sin(time * 0.07 + i * 0.8);
 
           if (isNext) {
-            ctx.strokeStyle = "rgba(253, 230, 138, 0.65)";
-            ctx.lineWidth = 1.5;
+            const haloR = 20 + pulse * 10 + hintBoost * 16;
+            const halo = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, haloR);
+            halo.addColorStop(0, "rgba(253, 230, 138, 0.85)");
+            halo.addColorStop(0.5, "rgba(251, 113, 133, 0.35)");
+            halo.addColorStop(1, "rgba(251, 113, 133, 0)");
+            ctx.fillStyle = halo;
             ctx.beginPath();
-            ctx.arc(s.x, s.y, ringR, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(253, 230, 138, 0.8)";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 12 + pulse * 4, 0, Math.PI * 2);
             ctx.stroke();
           }
 
-          ctx.fillStyle = isLit ? "#fde68a" : (isNext ? "#fb7185" : "rgba(255, 228, 230, 0.45)");
+          const r = isLit ? (STAR_DEFS[i].role === "core" ? 7.5 : 5.5) : (isNext ? 6.5 : 4);
+          ctx.fillStyle = isLit ? "#fef08a" : (isNext ? "#fda4af" : "rgba(255, 228, 230, 0.36)");
           ctx.beginPath();
-          ctx.arc(s.x, s.y, isLit ? 6.5 : 5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = "#ffe4e6";
-          ctx.font = "11px ui-monospace, monospace";
-          ctx.textAlign = "center";
-          ctx.fillText(String(i + 1), s.x, s.y - 13);
-        }
-      }
-
-      function render() {
-        pulse++;
-        drawBackground();
-        drawLilyGlow();
-        drawConnections();
-        drawStars();
-        requestAnimationFrame(render);
-      }
-
-      function handleTap(clientX, clientY) {
-        if (completed || !startOverlay.classList.contains("hidden")) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width) * W;
-        const y = ((clientY - rect.top) / rect.height) * H;
-
-        const target = STARS[litCount];
-        if (!target) return;
-
-        if (Math.hypot(x - target.x, y - target.y) <= 34) {
-          litCount++;
-          playNote(target.freq, 0.42, 0, 0.085);
-          caption.textContent = target.note;
-          syncHud();
-
-          if (litCount >= STARS.length) {
-            completed = true;
-            syncHud();
-            playLilyChord();
-            setTimeout(function () {
-              endOverlay.classList.remove("hidden");
-            }, 950);
+          if (isLit || isNext) {
+            ctx.fillStyle = "rgba(255, 241, 244, 0.78)";
+            ctx.font = "10px ui-monospace, monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(String(i + 1), p.x, p.y - 12);
           }
-        } else {
-          caption.textContent = "Busca la estrella #" + (litCount + 1) + " que está pulsando.";
         }
       }
 
-      canvas.addEventListener("pointerdown", function (e) {
-        handleTap(e.clientX, e.clientY);
+      function drawEffects() {
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 2.2;
+          rp.alpha -= 0.025;
+          if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(253, 230, 138, ${rp.alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function loop() {
+        time++;
+        panX += (targetPanX - panX) * 0.08;
+        panY += (targetPanY - panY) * 0.08;
+        if (hintBoost > 0) hintBoost = Math.max(0, hintBoost - 0.03);
+
+        drawSky();
+        drawAura();
+        drawLinks();
+        drawStars();
+        drawEffects();
+        requestAnimationFrame(loop);
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!started) return;
+        dragStart = { x: e.clientX, y: e.clientY, px: targetPanX, py: targetPanY };
+        didDrag = false;
       });
 
-      startBtn.addEventListener("click", startSky);
-      replayBtn.addEventListener("click", startSky);
-
-      soundBtn.addEventListener("click", function () {
-        soundEnabled = !soundEnabled;
-        soundBtn.textContent = soundEnabled ? "🔊 Sonido" : "🔇 Mute";
-        if (soundEnabled) playNote(659.25, 0.14, 0, 0.06);
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragStart) return;
+        const dx = e.clientX - dragStart.x;
+        const dy = e.clientY - dragStart.y;
+        if (Math.hypot(dx, dy) > 8) didDrag = true;
+        targetPanX = Math.max(-70, Math.min(70, dragStart.px + dx * 0.45));
+        targetPanY = Math.max(-60, Math.min(60, dragStart.py + dy * 0.45));
       });
 
-      syncHud();
-      render();
+      window.addEventListener("pointerup", (e) => {
+        if (!dragStart) return;
+        const wasDrag = didDrag;
+        dragStart = null;
+        if (wasDrag || !started) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (completed) {
+          let best = -1;
+          let bestD = 42;
+          for (let i = 0; i < STAR_DEFS.length; i++) {
+            const p = starPos(i);
+            const d = Math.hypot(x - p.x, y - p.y);
+            if (d < bestD) { bestD = d; best = i; }
+          }
+          if (best !== -1) lightStar(best, true);
+          return;
+        }
+
+        const target = starPos(lit);
+        if (Math.hypot(x - target.x, y - target.y) <= 46) {
+          lightStar(lit, false);
+        } else {
+          quote.textContent = `Busca la estrella #${lit + 1} (o toca Pista arriba).`;
+        }
+      });
+
+      startBtn.addEventListener("click", () => {
+        ensureAudio();
+        started = true;
+        intro.classList.add("gone");
+        playNote(523.25, 0.5, 0, 0.06);
+      });
+
+      hintBtn.addEventListener("click", () => {
+        if (completed) return;
+        hintBoost = 1;
+        const p = starPos(lit);
+        spawnBurst(p.x, p.y, 10);
+        playNote(SCALE[lit % SCALE.length], 0.3, 0, 0.04);
+      });
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "🔊" : "🔇";
+        if (soundOn) playNote(659.25, 0.25, 0, 0.05);
+      });
+
+      songBtn.addEventListener("click", () => {
+        STAR_DEFS.forEach((_, i) => {
+          setTimeout(() => {
+            if (completed) lightStar(i, true);
+          }, i * 150);
+        });
+      });
+
+      resetBtn.addEventListener("click", () => resetSky(false));
+
+      window.addEventListener("resize", resize);
+      resize();
+      updateHud();
+      loop();
     })();
   </script>
 </body>
