@@ -9,10 +9,10 @@
   <meta property="og:url" content="https://aleejo-hash.github.io/-3/">
   <meta property="og:site_name" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
   <meta property="og:title" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
-  <meta property="og:description" content="Constelación de lirio a ramo XL 3D · 14.06">
+  <meta property="og:description" content="Constelación · 14.06">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
-  <meta name="twitter:description" content="Constelación de lirio a ramo XL 3D · 14.06">
+  <meta name="twitter:description" content="Constelación · 14.06">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 
@@ -67,6 +67,8 @@
       display: flex;
       gap: 6px;
       pointer-events: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     button {
@@ -78,7 +80,7 @@
       -webkit-backdrop-filter: blur(12px);
       color: #ffe4e6;
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       cursor: pointer;
     }
 
@@ -151,6 +153,46 @@
       flex-wrap: wrap;
     }
 
+    .reveal-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(9, 2, 5, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .reveal-modal.show { display: flex; }
+
+    .reveal-card {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(30, 6, 15, 0.96);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .reveal-card h2 {
+      font-weight: normal;
+      font-size: 1.55rem;
+      color: #fff1f4;
+      margin-bottom: 10px;
+    }
+
+    .reveal-card p {
+      font-size: 0.95rem;
+      color: #fde68a;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
     .intro {
       position: fixed;
       inset: 0;
@@ -185,16 +227,8 @@
       font-size: clamp(1.55rem, 5.2vw, 2.2rem);
       line-height: 1.18;
       color: #fff1f4;
-      margin-bottom: 12px;
-      max-width: 520px;
-    }
-
-    .intro p {
-      max-width: 370px;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: rgba(255, 228, 230, 0.88);
       margin-bottom: 22px;
+      max-width: 520px;
     }
   </style>
 </head>
@@ -208,6 +242,9 @@
       <span>14.06</span>
     </div>
     <div class="actions">
+      <button id="zoomOutBtn" type="button" style="display:none">−</button>
+      <button id="zoomInBtn" type="button" style="display:none">+</button>
+      <button id="zoomResetBtn" type="button" style="display:none">1:1</button>
       <button id="orbitBtn" class="active" type="button" style="display:none">↻ Auto</button>
       <button id="hintBtn" type="button">✦ Pista</button>
       <button id="soundBtn" type="button">🔊</button>
@@ -222,14 +259,21 @@
         <button id="resetBtn" type="button">Volver al cielo</button>
       </div>
     </div>
-    <div class="note" id="note">Toca la estrella brillante para encender el primer pétalo.</div>
+    <div class="note" id="note">Toca la estrella brillante para encender el primer punto.</div>
+  </div>
+
+  <div class="reveal-modal" id="revealModal">
+    <div class="reveal-card">
+      <h2>lo completaste mi vida ♥</h2>
+      <p>estas lista para el resultado final?</p>
+      <button class="primary" id="revealBtn" type="button">Ver resultado</button>
+    </div>
   </div>
 
   <section class="intro" id="intro">
     <div class="tag">Constelación · 14.06</div>
     <h1>cuando nos volvamos a ver, te dare uno de verdad ♥</h1>
-    <p>Conecta las 22 estrellas en orden. Al completar el cielo, florecerá un ramo XL en 3D con lirios, rosas, tulipanes, velo de novia y Tikki.</p>
-    <button class="primary" id="startBtn" type="button">Entrar al cielo</button>
+    <button class="primary" id="startBtn" type="button">Comenzar</button>
   </section>
 
   <script>
@@ -240,7 +284,12 @@
       const note = document.getElementById("note");
       const dock = document.getElementById("dock");
       const intro = document.getElementById("intro");
+      const revealModal = document.getElementById("revealModal");
+      const revealBtn = document.getElementById("revealBtn");
       const orbitBtn = document.getElementById("orbitBtn");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
       const hintBtn = document.getElementById("hintBtn");
       const soundBtn = document.getElementById("soundBtn");
       const chimeBtn = document.getElementById("chimeBtn");
@@ -257,28 +306,28 @@
       ];
 
       const STAR_DEFS = [
-        { ang: 0,                   dist: 0.00, note: "El centro: donde aterriza mi cabeza cuando el día pesa." },
-        { ang: -Math.PI / 2 - 0.55, dist: 0.25, note: "Estambre 1: tu voz cuando me dice que ya llegaste." },
-        { ang: -Math.PI / 2,        dist: 0.30, note: "Estambre 2: el brillo que no se apaga ni lejos." },
-        { ang: -Math.PI / 2 + 0.55, dist: 0.25, note: "Estambre 3: tu risa corta cuando finges ser seria." },
-        { ang: -Math.PI / 2 - 0.16, dist: 0.45, note: "Pétalo alto: tu terquedad bonita." },
-        { ang: -Math.PI / 2,        dist: 0.72, note: "Corona: lo alto que me haces apuntar." },
-        { ang: -Math.PI / 2 + 0.16, dist: 0.45, note: "Borde alto: cómo me lees sin decir mucho." },
-        { ang: -Math.PI / 2 - 0.48, dist: 0.42, note: "Ala izq: las madrugadas hablando de todo." },
-        { ang: -Math.PI / 2 - 0.64, dist: 0.68, note: "Punta izq alta: el tramo largo sin soltarte." },
-        { ang: -Math.PI / 2 - 0.90, dist: 0.44, note: "Curva izq: la calma después de un día difícil." },
-        { ang: -Math.PI / 2 + 0.48, dist: 0.42, note: "Ala der: lo mucho que me importa cómo estás." },
-        { ang: -Math.PI / 2 + 0.64, dist: 0.68, note: "Punta der alta: cada kilómetro que no pudo." },
-        { ang: -Math.PI / 2 + 0.90, dist: 0.44, note: "Curva der: el refugio a distancia." },
-        { ang: Math.PI / 2 + 1.12,  dist: 0.36, note: "Cáliz izq: tus audios guardados como oro." },
-        { ang: Math.PI / 2 + 0.84,  dist: 0.58, note: "Punta baja izq: no irme nunca a las malas." },
-        { ang: Math.PI / 2 + 0.52,  dist: 0.36, note: "Base izq: volver a buscarte." },
-        { ang: Math.PI / 2 - 1.12,  dist: 0.36, note: "Cáliz der: lo real que se siente quererte." },
-        { ang: Math.PI / 2 - 0.84,  dist: 0.58, note: "Punta baja der: seguir eligiendo el 14.06." },
-        { ang: Math.PI / 2 - 0.52,  dist: 0.36, note: "Base der: todo lo que construimos." },
-        { ang: Math.PI / 2,         dist: 0.44, note: "Garganta: donde nace el tallo." },
-        { ang: Math.PI / 2 + 0.32,  dist: 0.72, note: "Hoja: crecer juntos aunque el mapa sea largo." },
-        { ang: Math.PI / 2,         dist: 0.96, note: "Raíz 14.06: mi vaquita hermosa, siempre." }
+        { ang: 0,                   dist: 0.00, note: "Punto 1 encendido." },
+        { ang: -Math.PI / 2 - 0.55, dist: 0.25, note: "Punto 2 encendido." },
+        { ang: -Math.PI / 2,        dist: 0.30, note: "Punto 3 encendido." },
+        { ang: -Math.PI / 2 + 0.55, dist: 0.25, note: "Punto 4 encendido." },
+        { ang: -Math.PI / 2 - 0.16, dist: 0.45, note: "Punto 5 encendido." },
+        { ang: -Math.PI / 2,        dist: 0.72, note: "Punto 6 encendido." },
+        { ang: -Math.PI / 2 + 0.16, dist: 0.45, note: "Punto 7 encendido." },
+        { ang: -Math.PI / 2 - 0.48, dist: 0.42, note: "Punto 8 encendido." },
+        { ang: -Math.PI / 2 - 0.64, dist: 0.68, note: "Punto 9 encendido." },
+        { ang: -Math.PI / 2 - 0.90, dist: 0.44, note: "Punto 10 encendido." },
+        { ang: -Math.PI / 2 + 0.48, dist: 0.42, note: "Punto 11 encendido." },
+        { ang: -Math.PI / 2 + 0.64, dist: 0.68, note: "Punto 12 encendido." },
+        { ang: -Math.PI / 2 + 0.90, dist: 0.44, note: "Punto 13 encendido." },
+        { ang: Math.PI / 2 + 1.12,  dist: 0.36, note: "Punto 14 encendido." },
+        { ang: Math.PI / 2 + 0.84,  dist: 0.58, note: "Punto 15 encendido." },
+        { ang: Math.PI / 2 + 0.52,  dist: 0.36, note: "Punto 16 encendido." },
+        { ang: Math.PI / 2 - 1.12,  dist: 0.36, note: "Punto 17 encendido." },
+        { ang: Math.PI / 2 - 0.84,  dist: 0.58, note: "Punto 18 encendido." },
+        { ang: Math.PI / 2 - 0.52,  dist: 0.36, note: "Punto 19 encendido." },
+        { ang: Math.PI / 2,         dist: 0.44, note: "Punto 20 encendido." },
+        { ang: Math.PI / 2 + 0.32,  dist: 0.72, note: "Punto 21 encendido." },
+        { ang: Math.PI / 2,         dist: 0.96, note: "Punto 22 encendido." }
       ];
 
       const STAR_LINKS = [
@@ -294,10 +343,10 @@
       const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
 
       const FLOWER_NOTES = [
-        "Lirios stargazer 3D con pétalos arqueados y tallos firmes.",
-        "Rosas en capas 3D rubor y vino por cada día que te elijo.",
-        "Tulipanes crema y velo de novia rellenando cada hueco.",
-        "Tikki en 3D cuidando el ramo entero desde arriba."
+        "Lirios stargazer 3D con tallos firmes a la base.",
+        "Rosas en capas 3D sin traslapes.",
+        "Tulipanes crema y velo de novia.",
+        "Tikki en 3D cuidando el ramo."
       ];
 
       const bgDust = Array.from({ length: 85 }, (_, i) => ({
@@ -313,90 +362,89 @@
         return x - Math.floor(x);
       }
 
-      // --- 48 flores 3D + tallos conectados al cuello/base del ramo ---
+      // --- 48 flores 3D con separación escalonada para evitar traslapes ---
       const flowers = [];
-      const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
+      const lilyAngles = [0.1, 0.98, 1.88, 2.78, 3.68, 4.58, 5.46, 0.58, 1.46, 2.34, 3.24, 4.14, 5.04, 5.92];
       lilyAngles.forEach((ang, idx) => {
-        const r = (idx < 7 ? 72 : 42) + seeded(idx) * 9;
+        const r = idx < 7 ? 84 : 52;
         flowers.push({
           type: "lilyOpen",
           x: Math.cos(ang) * r,
-          y: -46 + (idx < 7 ? 10 : -14) + (seeded(idx + 5) - 0.5) * 8,
+          y: -48 + (idx < 7 ? 12 : -18),
           z: Math.sin(ang) * r,
           rotY: -ang,
-          size: idx < 7 ? 0.94 : 0.84,
+          size: idx < 7 ? 0.9 : 0.8,
           hue: idx % 3,
           noteIdx: 0
         });
       });
 
       for (let i = 0; i < 8; i++) {
-        const ang = (i * Math.PI * 2) / 8 + 0.32;
-        const r = 56 + seeded(i + 40) * 14;
+        const ang = (i * Math.PI * 2) / 8 + 0.36;
+        const r = 68;
         flowers.push({
           type: "lilyBud",
           x: Math.cos(ang) * r,
-          y: -64 - seeded(i + 50) * 10,
+          y: -66 - (i % 2) * 8,
           z: Math.sin(ang) * r,
-          size: 0.78 + seeded(i + 70) * 0.12,
+          size: 0.76,
           noteIdx: 0
         });
       }
 
       for (let i = 0; i < 14; i++) {
-        const ang = (i * Math.PI * 2) / 14 + (i % 2) * 0.15;
-        const r = 20 + (i % 3) * 18 + seeded(i + 100) * 7;
+        const ang = (i * Math.PI * 2) / 14 + (i % 2) * 0.12;
+        const r = 24 + (i % 3) * 18;
         flowers.push({
           type: "rose",
           x: Math.cos(ang) * r,
-          y: -36 + (i % 3) * 8 - 8,
+          y: -36 - (i % 3) * 9,
           z: Math.sin(ang) * r,
-          size: 0.86 + seeded(i + 120) * 0.14,
+          size: 0.82,
           tone: i % 3,
           noteIdx: 1
         });
       }
 
       for (let i = 0; i < 12; i++) {
-        const ang = (i * Math.PI * 2) / 12 + 0.18;
-        const r = 34 + (i % 2) * 20 + seeded(i + 150) * 7;
+        const ang = (i * Math.PI * 2) / 12 + 0.2;
+        const r = 42 + (i % 2) * 20;
         flowers.push({
           type: "tulip",
           x: Math.cos(ang) * r,
-          y: -48 - (i % 2) * 10,
+          y: -52 - (i % 2) * 10,
           z: Math.sin(ang) * r,
-          size: 0.78 + seeded(i + 170) * 0.12,
+          size: 0.76,
           noteIdx: 2
         });
       }
 
-      // Racimos compactos de velo de novia / flor nube
-      const babyBreath = [];
-      for (let i = 0; i < 84; i++) {
-        const ang = i * 2.39996 + seeded(i + 300) * 0.35;
-        const rad = 14 + seeded(i + 400) * 72;
-        babyBreath.push({
+      const babyBreath = Array.from({ length: 72 }, (_, i) => {
+        const ang = i * 2.39996 + seeded(i + 300) * 0.25;
+        const rad = 18 + seeded(i + 400) * 74;
+        return {
           x: Math.cos(ang) * rad,
-          y: -26 - seeded(i + 500) * 48,
+          y: -26 - seeded(i + 500) * 44,
           z: Math.sin(ang) * rad,
-          r: 1.5 + seeded(i + 600) * 1.4
-        });
-      }
-
-      // Perlas 3D decorativas en el borde del envoltorio
-      const pearls = Array.from({ length: 18 }, (_, i) => {
-        const ang = (i / 18) * Math.PI * 2;
-        return { ang, rad: 122, y: -22 };
+          r: 1.4 + seeded(i + 600) * 1.2
+        };
       });
 
+      const pearls = Array.from({ length: 18 }, (_, i) => ({
+        ang: (i / 18) * Math.PI * 2,
+        rad: 123,
+        y: -22
+      }));
+
       let dpr = 1, W = 0, H = 0, time = 0;
-      let started = false, lit = 0, completed = false;
+      let started = false, lit = 0, completed = false, revealed = false;
       let bloom = 0, hintBoost = 0;
       let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
       let yaw = 0.25, pitch = 0.28, targetYaw = 0.25, targetPitch = 0.28;
-      let zoom = 0.96, targetZoom = 0.96;
+      let zoom = 0.72, targetZoom = 0.72;
       let autoOrbit = true;
       let dragMode = null, dragStart = null, didDrag = false;
+      let pinchDist = null;
       const bursts = [];
 
       let audioCtx = null, delayNode = null, soundOn = true;
@@ -461,7 +509,15 @@
       }
 
       function updateHud() {
-        statusLabel.textContent = completed ? `${flowers.length} flores · 3D` : `${lit} / ${STAR_DEFS.length}`;
+        statusLabel.textContent = revealed ? `${flowers.length} flores · 3D` : `${lit} / ${STAR_DEFS.length}`;
+      }
+
+      function setCameraButtonsVisible(show) {
+        const display = show ? "inline-flex" : "none";
+        orbitBtn.style.display = display;
+        zoomOutBtn.style.display = display;
+        zoomInBtn.style.display = display;
+        zoomResetBtn.style.display = display;
       }
 
       function lightStar(index) {
@@ -474,17 +530,9 @@
 
         if (lit >= STAR_DEFS.length && !completed) {
           completed = true;
-          autoOrbit = true;
-          targetYaw = 0.25;
-          targetPitch = 0.28;
-          targetZoom = 0.96;
-          orbitBtn.style.display = "inline-flex";
-          orbitBtn.classList.add("active");
           hintBtn.style.display = "none";
-          note.textContent = "Constelación completa · floreciendo tu ramo XL en 3D...";
-          updateHud();
           playChord();
-          setTimeout(() => dock.classList.add("show"), 850);
+          setTimeout(() => revealModal.classList.add("show"), 450);
         }
       }
 
@@ -492,13 +540,16 @@
         started = true;
         lit = 0;
         completed = false;
+        revealed = false;
         bloom = 0;
         targetPanX = 0;
         targetPanY = 0;
-        orbitBtn.style.display = "none";
+        targetZoom = 0.72;
+        setCameraButtonsVisible(false);
         hintBtn.style.display = "inline-flex";
         dock.classList.remove("show");
-        note.textContent = "Toca la estrella brillante para encender el primer pétalo.";
+        revealModal.classList.remove("show");
+        note.textContent = "Toca la estrella brillante para encender el primer punto.";
         updateHud();
       }
 
@@ -512,22 +563,22 @@
       }
 
       function project3D(p, scale) {
-        const zCam = p.z + 540;
+        const zCam = p.z + 560;
         const k = (760 / Math.max(120, zCam)) * scale * zoom;
-        return { x: W * 0.5 + p.x * k, y: H * 0.54 + p.y * k, z: p.z, k };
+        return { x: W * 0.5 + p.x * k, y: H * 0.56 + p.y * k, z: p.z, k };
       }
 
       function drawBackdrop() {
         const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 18, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
-        g.addColorStop(0, completed ? "#4e1124" : "#2d0814");
+        g.addColorStop(0, revealed ? "#4e1124" : "#2d0814");
         g.addColorStop(0.55, "#17050c");
         g.addColorStop(1, "#070204");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
 
         for (const s of bgDust) {
-          const sx = ((s.x * W + (completed ? yaw * 32 : panX) * s.depth) % W + W) % W;
-          const sy = ((s.y * H + (completed ? pitch * 18 : panY) * s.depth) % H + H) % H;
+          const sx = ((s.x * W + (revealed ? yaw * 32 : panX) * s.depth) % W + W) % W;
+          const sy = ((s.y * H + (revealed ? pitch * 18 : panY) * s.depth) % H + H) % H;
           const a = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.03 + s.tw));
           ctx.fillStyle = `rgba(255, 232, 238, ${a.toFixed(2)})`;
           ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
@@ -604,10 +655,12 @@
         ctx.restore();
       }
 
-      function drawQuad3D(p0, p1, p2, p3, scale, fill, stroke, lw) {
+      function drawQuad3D(p0, p1, p2, p3, scale, fill, stroke, lw, skipCull) {
         const a = project3D(p0, scale), b = project3D(p1, scale), c = project3D(p2, scale), d = project3D(p3, scale);
-        const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-        if (cross <= 0) return;
+        if (!skipCull) {
+          const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+          if (cross <= 0) return;
+        }
         ctx.beginPath();
         ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y);
         ctx.closePath();
@@ -624,7 +677,6 @@
         const scale = Math.min(W, H) * 0.0043 * bloom;
         const items = [];
 
-        // 1) Envoltorio 3D con pliegues + banda/cinta 3D
         const rings = 5, segs = 18;
         const outer = [], inner = [];
         for (let r = 0; r <= rings; r++) {
@@ -643,7 +695,6 @@
           inner.push(rIn);
         }
 
-        // Cama interior opaca
         const capPts = inner[rings];
         const capCenter = rot3D(0, -20, 0);
         for (let s = 0; s < segs; s++) {
@@ -658,7 +709,6 @@
           });
         }
 
-        // Caras del envoltorio + cinta 3D envolvente en el anillo r=2
         for (let r = 0; r < rings; r++) {
           for (let s = 0; s < segs; s++) {
             const a = outer[r][s], b = outer[r + 1][s], c = outer[r + 1][s + 1], d = outer[r][s + 1];
@@ -676,28 +726,25 @@
               )
             });
 
+            // Cordón/cinta 3D envolvente sin backface culling para que sea visible en todos los ángulos
             if (r === 2) {
-              const ribbonBot = [
-                rot3D(a.x * 1.03, a.y + 8, a.z * 1.03),
-                rot3D(d.x * 1.03, d.y + 8, d.z * 1.03)
-              ];
-              const ribbonTop = [
-                rot3D(a.x * 1.03, a.y - 8, a.z * 1.03),
-                rot3D(d.x * 1.03, d.y - 8, d.z * 1.03)
-              ];
+              const kOut = 1.045;
+              const rb0 = rot3D(a.x * kOut, a.y + 9, a.z * kOut);
+              const rb1 = rot3D(d.x * kOut, d.y + 9, d.z * kOut);
+              const rt0 = rot3D(a.x * kOut, a.y - 9, a.z * kOut);
+              const rt1 = rot3D(d.x * kOut, d.y - 9, d.z * kOut);
               items.push({
-                z: (a.z + d.z) * 0.5 - 2,
-                draw: () => drawQuad3D(ribbonBot[0], ribbonTop[0], ribbonTop[1], ribbonBot[1], scale, "#9f1239", "rgba(253,230,138,0.35)", 0.8)
+                z: (rb0.z + rb1.z) * 0.5 - 4,
+                draw: () => drawQuad3D(rb0, rt0, rt1, rb1, scale, "#be123c", "rgba(253,230,138,0.55)", 1, true)
               });
             }
           }
         }
 
-        // Perlas 3D en el borde superior del papel
         for (const p of pearls) {
           const pt = rot3D(Math.cos(p.ang) * p.rad, p.y, Math.sin(p.ang) * p.rad);
           items.push({
-            z: pt.z - 1,
+            z: pt.z - 2,
             draw: () => {
               const pr = project3D(pt, scale);
               const r = Math.max(1.8, 4.2 * pr.k);
@@ -707,22 +754,22 @@
           });
         }
 
-        // Moño 3D esculpido (4 alas + nudo + listones colgantes) anclado al frente del cuello
-        const bowAnchor = rot3D(0, 56, 76);
+        // Moño 3D anclado al frente del cordón
+        const bowAnchor = rot3D(0, 56, 78);
         const bowWings = [
-          [rot3D(0, 56, 76), rot3D(-34, 42, 86), rot3D(-42, 62, 84), rot3D(-8, 64, 78)],
-          [rot3D(0, 56, 76), rot3D(8, 64, 78), rot3D(42, 62, 84), rot3D(34, 42, 86)],
-          [rot3D(-6, 56, 74), rot3D(-22, 98, 72), rot3D(-12, 102, 70), rot3D(0, 62, 74)],
-          [rot3D(6, 56, 74), rot3D(0, 62, 74), rot3D(12, 102, 70), rot3D(22, 98, 72)]
+          [rot3D(0, 56, 78), rot3D(-34, 42, 88), rot3D(-42, 62, 86), rot3D(-8, 64, 80)],
+          [rot3D(0, 56, 78), rot3D(8, 64, 80), rot3D(42, 62, 86), rot3D(34, 42, 88)],
+          [rot3D(-6, 56, 76), rot3D(-22, 98, 74), rot3D(-12, 102, 72), rot3D(0, 62, 76)],
+          [rot3D(6, 56, 76), rot3D(0, 62, 76), rot3D(12, 102, 72), rot3D(22, 98, 74)]
         ];
         bowWings.forEach((w, idx) => {
           items.push({
-            z: bowAnchor.z - (idx < 2 ? 8 : 2),
-            draw: () => drawQuad3D(w[0], w[1], w[2], w[3], scale, idx < 2 ? "#e11d48" : "#be123c", "rgba(253,230,138,0.45)", 1)
+            z: bowAnchor.z - (idx < 2 ? 10 : 4),
+            draw: () => drawQuad3D(w[0], w[1], w[2], w[3], scale, idx < 2 ? "#e11d48" : "#be123c", "rgba(253,230,138,0.45)", 1, true)
           });
         });
         items.push({
-          z: bowAnchor.z - 12,
+          z: bowAnchor.z - 14,
           draw: () => {
             const pr = project3D(bowAnchor, scale);
             const r = Math.max(3.5, 8.5 * pr.k);
@@ -731,22 +778,21 @@
           }
         });
 
-        // 2) Tallos 3D conectados desde la base del ramo hasta cada flor
+        // Tallos 3D conectados desde cada flor hasta la base del cono
         const stemBase = rot3D(0, 144, 0);
         flowers.forEach((f, idx) => {
           const baseP = rot3D(f.x * bloom, f.y * bloom + (1 - bloom) * 40, f.z * bloom);
-          const midP = rot3D(f.x * 0.45 * bloom, 52, f.z * 0.45 * bloom);
+          const midP = rot3D(f.x * 0.42 * bloom, 54, f.z * 0.42 * bloom);
           items.push({
-            z: (baseP.z + stemBase.z) * 0.5 + 8,
+            z: (baseP.z + stemBase.z) * 0.5 + 10,
             draw: () => {
               const p0 = project3D(stemBase, scale), p1 = project3D(midP, scale), p2 = project3D(baseP, scale);
               ctx.strokeStyle = "#2d6a4f";
-              ctx.lineWidth = Math.max(1.8, 3.6 * p2.k);
+              ctx.lineWidth = Math.max(1.8, 3.4 * p2.k);
               ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
             }
           });
 
-          // Flores 3D
           items.push({
             z: baseP.z,
             draw: () => {
@@ -758,7 +804,7 @@
                 ][f.hue];
                 for (let k = 0; k < 6; k++) {
                   const ang = (k * Math.PI) / 3 + f.rotY + Math.sin(time * 0.02 + idx) * 0.02;
-                  const len = 34 * f.size, wid = 11 * f.size;
+                  const len = 32 * f.size, wid = 10.5 * f.size;
                   const cA = Math.cos(ang), sA = Math.sin(ang);
                   const p0 = rot3D(f.x, f.y, f.z);
                   const p1 = rot3D(f.x + cA * len * 0.55 - sA * wid, f.y - 11 * f.size, f.z + sA * len * 0.55 + cA * wid);
@@ -787,7 +833,7 @@
               } else if (f.type === "rose") {
                 const tones = ["#be185d", "#db2777", "#a21caf"];
                 const pr = project3D(baseP, scale);
-                const r = Math.max(4, 12 * f.size * pr.k);
+                const r = Math.max(4, 11.5 * f.size * pr.k);
                 for (let l = 0; l < 3; l++) {
                   ctx.fillStyle = tones[f.tone];
                   ctx.globalAlpha = 0.72 + l * 0.14;
@@ -805,7 +851,6 @@
           });
         });
 
-        // 3) Velo de novia / flor nube compacto
         for (let i = 0; i < babyBreath.length; i += 2) {
           const b = babyBreath[i];
           const p = rot3D(b.x * bloom, b.y * bloom + (1 - bloom) * 35, b.z * bloom);
@@ -820,7 +865,6 @@
           });
         }
 
-        // 4) Tikki en 3D
         const tikkiBase = rot3D(0, -82 * bloom, 0);
         items.push({
           z: tikkiBase.z - 26,
@@ -870,9 +914,9 @@
         panY += (targetPanY - panY) * 0.08;
         if (hintBoost > 0) hintBoost = Math.max(0, hintBoost - 0.03);
 
-        if (completed) {
+        if (revealed) {
           bloom += (1 - bloom) * 0.055;
-          if (autoOrbit && !dragStart) targetYaw += 0.0085;
+          if (autoOrbit && !dragStart) targetYaw -= 0.0085;
         }
         yaw += (targetYaw - yaw) * 0.08;
         pitch += (targetPitch - pitch) * 0.08;
@@ -882,13 +926,13 @@
         cp = Math.cos(pitch); sp = Math.sin(pitch);
 
         drawBackdrop();
-        if (!completed || bloom < 0.92) {
+        if (!revealed || bloom < 0.92) {
           ctx.save();
-          ctx.globalAlpha = completed ? Math.max(0, 1 - bloom) : 1;
+          ctx.globalAlpha = revealed ? Math.max(0, 1 - bloom) : 1;
           drawConstellation();
           ctx.restore();
         }
-        if (completed && bloom > 0.02) {
+        if (revealed && bloom > 0.02) {
           ctx.save();
           ctx.globalAlpha = Math.min(1, bloom * 1.25);
           drawBouquet3D();
@@ -898,20 +942,42 @@
         requestAnimationFrame(loop);
       }
 
+      function touchDist(touches) {
+        return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+      }
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (revealed && e.touches.length === 2) {
+          pinchDist = touchDist(e.touches);
+          dragStart = null;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (revealed && e.touches.length === 2 && pinchDist) {
+          const d = touchDist(e.touches);
+          targetZoom = Math.max(0.45, Math.min(1.65, targetZoom * (d / pinchDist)));
+          pinchDist = d;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchend", () => { pinchDist = null; }, { passive: true });
+
       canvas.addEventListener("pointerdown", (e) => {
-        if (!started) return;
-        dragMode = completed ? "orbit" : "pan";
+        if (!started || pinchDist) return;
+        dragMode = revealed ? "orbit" : "pan";
         dragStart = { x: e.clientX, y: e.clientY, px: targetPanX, py: targetPanY, yw: targetYaw, pt: targetPitch };
         didDrag = false;
-        if (completed) { autoOrbit = false; orbitBtn.classList.remove("active"); }
+        if (revealed) { autoOrbit = false; orbitBtn.classList.remove("active"); }
       });
 
       canvas.addEventListener("pointermove", (e) => {
-        if (!dragStart) return;
+        if (!dragStart || pinchDist) return;
         const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
         if (Math.hypot(dx, dy) > 6) didDrag = true;
         if (dragMode === "orbit") {
-          targetYaw = dragStart.yw + dx * 0.012;
+          // Sentido natural: deslizar a la derecha gira hacia la derecha
+          targetYaw = dragStart.yw - dx * 0.012;
           targetPitch = Math.max(-0.65, Math.min(0.8, dragStart.pt + dy * 0.008));
         } else {
           targetPanX = Math.max(-60, Math.min(60, dragStart.px + dx * 0.45));
@@ -928,7 +994,7 @@
         const rect = canvas.getBoundingClientRect();
         const x = e.clientX - rect.left, y = e.clientY - rect.top;
 
-        if (completed) {
+        if (revealed) {
           const idx = Math.floor(Math.random() * flowers.length);
           const f = flowers[idx];
           playNote(SCALE[idx % SCALE.length], 0.65, 0, 0.075);
@@ -937,25 +1003,44 @@
           return;
         }
 
+        if (completed) return;
         const target = starPos(lit);
         if (Math.hypot(x - target.x, y - target.y) <= 54) {
           lightStar(lit);
         } else {
-          note.textContent = `Busca la estrella #${lit + 1} (o toca Pista arriba).`;
+          note.textContent = `Busca el punto #${lit + 1} (o toca Pista arriba).`;
         }
       });
 
       canvas.addEventListener("wheel", (e) => {
-        if (!completed) return;
+        if (!revealed) return;
         e.preventDefault();
-        targetZoom = Math.max(0.65, Math.min(1.5, targetZoom - e.deltaY * 0.001));
+        targetZoom = Math.max(0.45, Math.min(1.65, targetZoom - e.deltaY * 0.001));
       }, { passive: false });
+
+      zoomOutBtn.addEventListener("click", () => { targetZoom = Math.max(0.45, targetZoom - 0.16); });
+      zoomInBtn.addEventListener("click", () => { targetZoom = Math.min(1.65, targetZoom + 0.16); });
+      zoomResetBtn.addEventListener("click", () => { targetZoom = 0.72; targetYaw = 0.25; targetPitch = 0.28; });
 
       startBtn.addEventListener("click", () => {
         ensureAudio();
         started = true;
         intro.classList.add("gone");
         playNote(523.25, 0.45, 0, 0.06);
+      });
+
+      revealBtn.addEventListener("click", () => {
+        revealModal.classList.remove("show");
+        revealed = true;
+        autoOrbit = true;
+        targetYaw = 0.25;
+        targetPitch = 0.28;
+        targetZoom = 0.72;
+        setCameraButtonsVisible(true);
+        orbitBtn.classList.add("active");
+        updateHud();
+        playChord();
+        setTimeout(() => dock.classList.add("show"), 700);
       });
 
       hintBtn.addEventListener("click", () => {
