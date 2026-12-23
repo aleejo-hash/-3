@@ -1,183 +1,1053 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4 Alphas Interactivas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>cuando nos volvamos a ver, te dare uno de verdad ♥</title>
+  <meta name="description" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aleejo-hash.github.io/-3/">
+  <meta property="og:site_name" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
+  <meta property="og:title" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
+  <meta property="og:description" content="14.06">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="cuando nos volvamos a ver, te dare uno de verdad ♥">
+  <meta name="twitter:description" content="14.06">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #0f0b12; color: #f8eff4; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-    nav { display: flex; gap: 6px; padding: 10px; background: #1a121f; border-bottom: 1px solid #35243f; flex-wrap: wrap; }
-    nav button { background: #261a2e; color: #e2d4ea; border: 1px solid #442f52; padding: 7px 12px; border-radius: 99px; cursor: pointer; font-size: 12px; }
-    nav button.active { background: #e11d48; color: #fff; border-color: #fb7185; }
-    .view { display: none; flex: 1; position: relative; align-items: center; justify-content: center; flex-direction: column; padding: 16px; gap: 12px; }
-    .view.active { display: flex; }
-    canvas { background: #140d18; border: 1px solid #35243f; border-radius: 14px; max-width: 100%; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .btn { background: #2d1e36; color: #fff; border: 1px solid #593b6b; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; }
-    .btn.primary { background: #e11d48; border-color: #fb7185; }
-    .card { background: #1a121f; border: 1px solid #3a2747; padding: 16px 20px; border-radius: 14px; text-align: center; min-width: 260px; }
-    .big { font-size: 28px; font-weight: 700; color: #fde68a; }
-    .muted { font-size: 12px; color: #c4b5ce; }
-    .hotspot { position: relative; width: 320px; height: 220px; background: radial-gradient(circle at 50% 60%, #3b261d, #1a1014); border: 1px solid #5c3c2e; border-radius: 16px; }
-    .pin { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #fde68a; color: #1a1014; font-weight: 700; border: 2px solid #fff; cursor: pointer; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090205;
+      color: #fff1f4;
+      font-family: Georgia, "Times New Roman", serif;
+      touch-action: none;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .pill {
+      pointer-events: auto;
+      background: rgba(28, 6, 13, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(254, 205, 211, 0.25);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #ffe4e6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      border: 1px solid rgba(254, 205, 211, 0.3);
+      background: rgba(42, 8, 19, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffe4e6;
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(0.96); }
+    button.active { border-color: #fde68a; color: #fef08a; }
+
+    button.primary {
+      background: linear-gradient(135deg, #fb7185, #be123c);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      padding: 12px 26px;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 34px rgba(225, 29, 72, 0.4);
+    }
+
+    .hud-bottom {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .note {
+      max-width: 580px;
+      width: 100%;
+      background: rgba(20, 4, 10, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      border-radius: 16px;
+      padding: 9px 15px;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      font-style: italic;
+      color: #fff1f4;
+      display: none;
+    }
+
+    .note.show { display: block; }
+
+    .dock {
+      pointer-events: auto;
+      display: none;
+      max-width: 580px;
+      width: 100%;
+      background: rgba(20, 4, 10, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(253, 230, 138, 0.38);
+      border-radius: 18px;
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: #fef3c7;
+    }
+
+    .dock.show { display: block; }
+
+    .dock .controls {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 42%, rgba(86, 15, 34, 0.56), rgba(10, 2, 6, 0.96) 74%);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .overlay.gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      display: none;
+    }
+
+    .overlay .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .overlay h1, .overlay h2 {
+      font-weight: normal;
+      font-size: clamp(1.55rem, 5.2vw, 2.25rem);
+      line-height: 1.18;
+      color: #fff1f4;
+      margin-bottom: 14px;
+      max-width: 520px;
+    }
+
+    .overlay p {
+      max-width: 390px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: rgba(255, 228, 230, 0.9);
+      margin-bottom: 22px;
+    }
   </style>
 </head>
 <body>
-  <nav>
-    <button class="active" data-tab="v1">1. Invernadero</button>
-    <button data-tab="v2">2. Diorama</button>
-    <button data-tab="v3">3. Ritmo</button>
-    <button data-tab="v4">4. Rebirth</button>
-  </nav>
+  <canvas id="scene"></canvas>
 
-  <!-- 1. Invernadero orbital -->
-  <section id="v1" class="view active">
-    <canvas id="c1" width="360" height="260"></canvas>
-    <div class="controls">
-      <button class="btn" onclick="setSeason(0)">Primavera</button>
-      <button class="btn" onclick="setSeason(1)">Otoño</button>
-      <button class="btn" onclick="setSeason(2)">Noche</button>
+  <div class="hud-top">
+    <div class="pill">
+      <span id="statusLabel">0 / 22</span>
+      <span style="opacity:.45">·</span>
+      <span>14.06</span>
     </div>
-    <p class="muted">Partículas orbitales + cúpula simulada en 3D ligero.</p>
+    <div class="actions">
+      <button id="zoomOutBtn" type="button" style="display:none">−</button>
+      <button id="zoomInBtn" type="button" style="display:none">+</button>
+      <button id="orbitBtn" class="active" type="button" style="display:none">↻ Auto</button>
+      <button id="hintBtn" type="button">✦ Pista</button>
+      <button id="soundBtn" type="button">🔊</button>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="dock" id="dock">
+      <div>lo completaste mi vida ♥ · estas lista para el resultado final?</div>
+      <div class="controls">
+        <button id="chimeBtn" type="button">♪ Acorde</button>
+        <button id="resetBtn" type="button">Volver al cielo</button>
+      </div>
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+
+  <section class="overlay" id="intro">
+    <div class="tag">14.06</div>
+    <h1>cuando nos volvamos a ver, te dare uno de verdad ♥</h1>
+    <button class="primary" id="startBtn" type="button">Comenzar</button>
   </section>
 
-  <!-- 2. Diorama de recuerdos -->
-  <section id="v2" class="view">
-    <div class="hotspot">
-      <button class="pin" style="top:34px;left:52px" onclick="openMemory('Linterna','Una noche tranquila y buena conversación.',392)">1</button>
-      <button class="pin" style="top:110px;left:145px" onclick="openMemory('Mapa','El plan de vernos de nuevo sin contar kilómetros.',523)">2</button>
-      <button class="pin" style="top:54px;left:238px" onclick="openMemory('Reloj','Cada minuto cuenta menos cuando estamos juntos.',659)">3</button>
-    </div>
-    <div class="card">
-      <div id="memTitle" style="font-weight:700;color:#fde68a">Toca un punto</div>
-      <div id="memText" class="muted" style="margin-top:4px">Cada pin abre un recuerdo + tono.</div>
-    </div>
-  </section>
-
-  <!-- 3. Mini-juego de ritmo -->
-  <section id="v3" class="view">
-    <canvas id="c3" width="320" height="240"></canvas>
-    <div class="controls">
-      <button class="btn primary" onclick="hitRhythm()">GOLPEAR (Espacio)</button>
-      <span class="btn" id="rScore">Puntos: 0</span>
-    </div>
-  </section>
-
-  <!-- 4. Collect & Rebirth -->
-  <section id="v4" class="view">
-    <div class="card">
-      <div class="muted">Monedas</div>
-      <div class="big" id="coins">0</div>
-      <div class="muted" id="stats" style="margin-top:6px">Poder: 1 · Rebirth x1</div>
-    </div>
-    <div class="controls">
-      <button class="btn primary" onclick="collect()">Recolectar</button>
-      <button class="btn" onclick="buyUpgrade()">Mejorar (10)</button>
-      <button class="btn" onclick="doRebirth()">Rebirth (50)</button>
-    </div>
+  <section class="overlay gone" id="completeModal">
+    <div class="tag">14.06</div>
+    <h2>lo lograste amor, felicidades ♥</h2>
+    <p>estas lista para ver lo que creaste?</p>
+    <button class="primary" id="revealBtn" type="button">Ver resultado</button>
   </section>
 
   <script>
-    // Navegación
-    document.querySelectorAll('nav button').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('nav button, .view').forEach(el => el.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      };
-    });
+    (function () {
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const statusLabel = document.getElementById("statusLabel");
+      const note = document.getElementById("note");
+      const dock = document.getElementById("dock");
+      const intro = document.getElementById("intro");
+      const completeModal = document.getElementById("completeModal");
+      const revealBtn = document.getElementById("revealBtn");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const orbitBtn = document.getElementById("orbitBtn");
+      const hintBtn = document.getElementById("hintBtn");
+      const soundBtn = document.getElementById("soundBtn");
+      const chimeBtn = document.getElementById("chimeBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const startBtn = document.getElementById("startBtn");
 
-    // Audio simple compartido
-    const beep = (f = 440) => {
-      const ac = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.value = f; g.gain.value = 0.06;
-      o.connect(g); g.connect(ac.destination);
-      o.start(); o.stop(ac.currentTime + 0.14);
-    };
+      const PETAL_SPECS = [
+        { ang: -Math.PI / 2,        len: 0.72, wid: 0.21, req: 4 },
+        { ang: -Math.PI / 2 - 0.64, len: 0.68, wid: 0.19, req: 8 },
+        { ang: -Math.PI / 2 + 0.64, len: 0.68, wid: 0.19, req: 12 },
+        { ang: Math.PI / 2 + 0.84,  len: 0.58, wid: 0.18, req: 16 },
+        { ang: Math.PI / 2 - 0.84,  len: 0.58, wid: 0.18, req: 19 },
+        { ang: Math.PI / 2,         len: 0.44, wid: 0.15, req: 21 }
+      ];
 
-    // 1. Invernadero orbital
-    const c1 = document.getElementById('c1'), x1 = c1.getContext('2d');
-    const seasons = [
-      { bg: '#16241b', leaf: '#f472b6', dome: '#86efac' },
-      { bg: '#261712', leaf: '#fb923c', dome: '#fde68a' },
-      { bg: '#0c1026', leaf: '#93c5fd', dome: '#c4b5fd' }
-    ];
-    let season = 0, t1 = 0;
-    const leaves = Array.from({ length: 24 }, (_, i) => ({ a: i * 0.4, r: 25 + (i % 5) * 14, y: (i % 6) * 14 - 35 }));
-    window.setSeason = i => { season = i; beep(330 + i * 110); };
+      const STAR_DEFS = [
+        { ang: 0,                   dist: 0.00, note: "1 / 22" },
+        { ang: -Math.PI / 2 - 0.55, dist: 0.25, note: "2 / 22" },
+        { ang: -Math.PI / 2,        dist: 0.30, note: "3 / 22" },
+        { ang: -Math.PI / 2 + 0.55, dist: 0.25, note: "4 / 22" },
+        { ang: -Math.PI / 2 - 0.16, dist: 0.45, note: "5 / 22" },
+        { ang: -Math.PI / 2,        dist: 0.72, note: "6 / 22" },
+        { ang: -Math.PI / 2 + 0.16, dist: 0.45, note: "7 / 22" },
+        { ang: -Math.PI / 2 - 0.48, dist: 0.42, note: "8 / 22" },
+        { ang: -Math.PI / 2 - 0.64, dist: 0.68, note: "9 / 22" },
+        { ang: -Math.PI / 2 - 0.90, dist: 0.44, note: "10 / 22" },
+        { ang: -Math.PI / 2 + 0.48, dist: 0.42, note: "11 / 22" },
+        { ang: -Math.PI / 2 + 0.64, dist: 0.68, note: "12 / 22" },
+        { ang: -Math.PI / 2 + 0.90, dist: 0.44, note: "13 / 22" },
+        { ang: Math.PI / 2 + 1.12,  dist: 0.36, note: "14 / 22" },
+        { ang: Math.PI / 2 + 0.84,  dist: 0.58, note: "15 / 22" },
+        { ang: Math.PI / 2 + 0.52,  dist: 0.36, note: "16 / 22" },
+        { ang: Math.PI / 2 - 1.12,  dist: 0.36, note: "17 / 22" },
+        { ang: Math.PI / 2 - 0.84,  dist: 0.58, note: "18 / 22" },
+        { ang: Math.PI / 2 - 0.52,  dist: 0.36, note: "19 / 22" },
+        { ang: Math.PI / 2,         dist: 0.44, note: "20 / 22" },
+        { ang: Math.PI / 2 + 0.32,  dist: 0.72, note: "21 / 22" },
+        { ang: Math.PI / 2,         dist: 0.96, note: "22 / 22" }
+      ];
 
-    // 2. Diorama
-    window.openMemory = (t, d, f) => {
-      document.getElementById('memTitle').textContent = t;
-      document.getElementById('memText').textContent = d;
-      beep(f);
-    };
+      const STAR_LINKS = [
+        [0, 1], [0, 2], [0, 3],
+        [0, 4], [4, 5], [5, 6], [6, 0],
+        [0, 7], [7, 8], [8, 9], [9, 0],
+        [0, 10], [10, 11], [11, 12], [12, 0],
+        [0, 13], [13, 14], [14, 15], [15, 19],
+        [0, 16], [16, 17], [17, 18], [18, 19],
+        [0, 19], [19, 20], [19, 21]
+      ];
 
-    // 3. Ritmo
-    const c3 = document.getElementById('c3'), x3 = c3.getContext('2d');
-    let rNotes = [{ y: 0 }], rScore = 0;
-    window.hitRhythm = () => {
-      const hit = rNotes.findIndex(n => Math.abs(n.y - 195) < 28);
-      if (hit >= 0) {
-        rScore += 10; rNotes.splice(hit, 1); beep(587);
-      } else {
-        rScore = Math.max(0, rScore - 2); beep(196);
+      const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+      const bgDust = Array.from({ length: 85 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.55 + (i % 3) * 0.4,
+        tw: Math.random() * Math.PI * 2,
+        depth: 0.12 + (i % 3) * 0.18
+      }));
+
+      function seeded(i) {
+        const x = Math.sin(i * 91.7 + 13.3) * 43758.5453;
+        return x - Math.floor(x);
       }
-      document.getElementById('rScore').textContent = 'Puntos: ' + rScore;
-    };
-    window.addEventListener('keydown', e => {
-      if (e.code === 'Space' && document.getElementById('v3').classList.contains('active')) {
-        e.preventDefault(); hitRhythm();
-      }
-    });
 
-    // 4. Rebirth
-    let coins = 0, power = 1, rebirth = 1;
-    const renderEcon = () => {
-      document.getElementById('coins').textContent = coins;
-      document.getElementById('stats').textContent = `Poder: ${power} · Rebirth x${rebirth}`;
-    };
-    window.collect = () => { coins += power * rebirth; beep(440); renderEcon(); };
-    window.buyUpgrade = () => {
-      if (coins >= 10) { coins -= 10; power += 1; beep(523); renderEcon(); }
-    };
-    window.doRebirth = () => {
-      if (coins >= 50) { coins = 0; power = 1; rebirth += 1; beep(784); renderEcon(); }
-    };
-
-    // Loop único para canvases
-    function loop() {
-      t1 += 0.025;
-      // Canvas 1
-      const s = seasons[season];
-      x1.fillStyle = s.bg; x1.fillRect(0, 0, c1.width, c1.height);
-      x1.strokeStyle = s.dome; x1.lineWidth = 2;
-      x1.beginPath(); x1.arc(180, 155, 86, Math.PI, 0); x1.stroke();
-      x1.beginPath(); x1.ellipse(180, 155, 86, 20, 0, 0, Math.PI * 2); x1.stroke();
-      leaves.forEach(l => {
-        const px = 180 + Math.cos(l.a + t1) * l.r;
-        const py = 128 + l.y + Math.sin(l.a + t1) * 10;
-        x1.fillStyle = s.leaf;
-        x1.beginPath(); x1.arc(px, py, 3.2, 0, Math.PI * 2); x1.fill();
+      const flowers = [];
+      const lilyAngles = [0.1, 0.95, 1.85, 2.75, 3.65, 4.55, 5.45, 0.55, 1.4, 2.3, 3.2, 4.1, 5.05, 5.95];
+      lilyAngles.forEach((ang, idx) => {
+        const r = idx < 7 ? 84 : 46;
+        flowers.push({
+          type: "lilyOpen",
+          x: Math.cos(ang) * r,
+          y: -52 + (idx < 7 ? 12 : -18),
+          z: Math.sin(ang) * r,
+          rotY: -ang,
+          size: idx < 7 ? 0.92 : 0.82,
+          hue: idx % 3
+        });
       });
 
-      // Canvas 3
-      x3.fillStyle = '#140d18'; x3.fillRect(0, 0, c3.width, c3.height);
-      x3.strokeStyle = '#fde68a'; x3.lineWidth = 3;
-      x3.beginPath(); x3.moveTo(40, 195); x3.lineTo(280, 195); x3.stroke();
-      if (Math.random() < 0.022) rNotes.push({ y: -10 });
-      rNotes.forEach(n => {
-        n.y += 2.6;
-        x3.strokeStyle = '#fb7185'; x3.lineWidth = 4;
-        x3.beginPath(); x3.arc(160, n.y, 16, 0, Math.PI * 2); x3.stroke();
-      });
-      rNotes = rNotes.filter(n => n.y < 260);
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI * 2) / 8 + 0.32;
+        const r = 64;
+        flowers.push({
+          type: "lilyBud",
+          x: Math.cos(ang) * r,
+          y: -70 - (i % 2) * 8,
+          z: Math.sin(ang) * r,
+          size: 0.78
+        });
+      }
 
-      requestAnimationFrame(loop);
-    }
-    loop();
+      for (let i = 0; i < 14; i++) {
+        const ang = (i * Math.PI * 2) / 14 + (i % 2) * 0.15;
+        const r = 24 + (i % 3) * 19;
+        flowers.push({
+          type: "rose",
+          x: Math.cos(ang) * r,
+          y: -38 + (i % 3) * 7 - 8,
+          z: Math.sin(ang) * r,
+          size: 0.84,
+          tone: i % 3
+        });
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const ang = (i * Math.PI * 2) / 12 + 0.18;
+        const r = 38 + (i % 2) * 24;
+        flowers.push({
+          type: "tulip",
+          x: Math.cos(ang) * r,
+          y: -50 - (i % 2) * 12,
+          z: Math.sin(ang) * r,
+          size: 0.76
+        });
+      }
+
+      const babyBreath = [];
+      for (let i = 0; i < 84; i++) {
+        const ang = i * 2.39996 + seeded(i + 300) * 0.35;
+        const rad = 16 + seeded(i + 400) * 72;
+        babyBreath.push({
+          x: Math.cos(ang) * rad,
+          y: -26 - seeded(i + 500) * 46,
+          z: Math.sin(ang) * rad,
+          r: 1.4 + seeded(i + 600) * 1.3
+        });
+      }
+
+      const pearls = Array.from({ length: 18 }, (_, i) => ({
+        ang: (i / 18) * Math.PI * 2,
+        rad: 112,
+        y: -24
+      }));
+
+      let dpr = 1, W = 0, H = 0, time = 0;
+      let started = false, lit = 0, completed = false, revealed = false;
+      let bloom = 0, hintBoost = 0;
+      let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
+      let yaw = 0.25, pitch = 0.28, targetYaw = 0.25, targetPitch = 0.28;
+      let zoom = 0.92, targetZoom = 0.92;
+      let autoOrbit = true;
+      let dragMode = null, dragStart = null, didDrag = false;
+      let pinchDist = null;
+      const bursts = [];
+
+      let audioCtx = null, delayNode = null, soundOn = true;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function anchor2D() {
+        const isMobile = W < 640;
+        const base = isMobile ? Math.min(W * 0.48, H * 0.41) : Math.min(W * 0.36, H * 0.33);
+        return { cx: W * 0.5 + panX, cy: H * 0.46 + panY, base };
+      }
+
+      function starPos(i) {
+        const def = STAR_DEFS[i];
+        const { cx, cy, base } = anchor2D();
+        return {
+          x: cx + Math.cos(def.ang) * def.dist * base,
+          y: cy + Math.sin(def.ang) * def.dist * base
+        };
+      }
+
+      function ensureAudio() {
+        if (!soundOn) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+          delayNode = audioCtx.createDelay(1.0);
+          delayNode.delayTime.value = 0.28;
+          const fb = audioCtx.createGain(); fb.gain.value = 0.28;
+          const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 1850;
+          delayNode.connect(filter); filter.connect(fb); fb.connect(delayNode); delayNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playNote(freq, dur, delay, vol) {
+        try {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const t = ac.currentTime + (delay || 0);
+          const osc = ac.createOscillator(), gain = ac.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.075, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain); gain.connect(ac.destination);
+          if (delayNode) gain.connect(delayNode);
+          osc.start(t); osc.stop(t + dur + 0.04);
+        } catch (_) {}
+      }
+
+      function playChord() {
+        [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playNote(f, 1.8, i * 0.12, 0.06));
+      }
+
+      function updateHud() {
+        statusLabel.textContent = revealed ? `${flowers.length} flores · 3D` : `${lit} / ${STAR_DEFS.length}`;
+      }
+
+      function lightStar(index) {
+        const pos = starPos(index);
+        playNote(SCALE[index % SCALE.length], 0.72, 0, 0.08);
+        bursts.push({ x: pos.x, y: pos.y, r: 6, alpha: 0.85 });
+        lit = Math.max(lit, index + 1);
+        note.textContent = STAR_DEFS[index].note;
+        note.classList.add("show");
+        updateHud();
+
+        if (lit >= STAR_DEFS.length && !completed) {
+          completed = true;
+          hintBtn.style.display = "none";
+          note.classList.remove("show");
+          playChord();
+          completeModal.style.display = "flex";
+          completeModal.classList.remove("gone");
+        }
+      }
+
+      function resetToSky() {
+        started = true;
+        lit = 0;
+        completed = false;
+        revealed = false;
+        bloom = 0;
+        targetPanX = 0;
+        targetPanY = 0;
+        zoomOutBtn.style.display = "none";
+        zoomInBtn.style.display = "none";
+        orbitBtn.style.display = "none";
+        hintBtn.style.display = "inline-flex";
+        dock.classList.remove("show");
+        note.classList.remove("show");
+        completeModal.style.display = "none";
+        completeModal.classList.add("gone");
+        updateHud();
+      }
+
+      let cy = 1, sy = 0, cp = 1, sp = 0;
+      function rot3D(x, y, z) {
+        const x1 = x * cy + z * sy;
+        const z1 = -x * sy + z * cy;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function project3D(p, scale) {
+        const zCam = p.z + 540;
+        const k = (760 / Math.max(120, zCam)) * scale * zoom;
+        return { x: W * 0.5 + p.x * k, y: H * 0.54 + p.y * k, z: p.z, k };
+      }
+
+      function drawBackdrop() {
+        const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 18, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+        g.addColorStop(0, revealed ? "#4e1124" : "#2d0814");
+        g.addColorStop(0.55, "#17050c");
+        g.addColorStop(1, "#070204");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        for (const s of bgDust) {
+          const sx = ((s.x * W + (revealed ? yaw * 32 : panX) * s.depth) % W + W) % W;
+          const sy = ((s.y * H + (revealed ? pitch * 18 : panY) * s.depth) % H + H) % H;
+          const a = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.03 + s.tw));
+          ctx.fillStyle = `rgba(255, 232, 238, ${a.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function drawConstellation() {
+        const { cx, cy: ay, base } = anchor2D();
+        ctx.save();
+
+        for (const p of PETAL_SPECS) {
+          const unlocked = lit >= p.req;
+          const cos = Math.cos(p.ang), sin = Math.sin(p.ang);
+          const px = -sin, py = cos;
+          const len = p.len * base, wid = p.wid * base;
+          const tipX = cx + cos * len, tipY = ay + sin * len;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, ay);
+          ctx.bezierCurveTo(
+            cx + cos * len * 0.36 + px * wid, ay + sin * len * 0.36 + py * wid,
+            cx + cos * len * 0.76 + px * wid * 0.55, ay + sin * len * 0.76 + py * wid * 0.55,
+            tipX, tipY
+          );
+          ctx.bezierCurveTo(
+            cx + cos * len * 0.76 - px * wid * 0.55, ay + sin * len * 0.76 - py * wid * 0.55,
+            cx + cos * len * 0.36 - px * wid, ay + sin * len * 0.36 - py * wid,
+            cx, ay
+          );
+          ctx.closePath();
+          ctx.fillStyle = unlocked ? "rgba(251, 113, 133, 0.16)" : "rgba(255, 228, 230, 0.03)";
+          ctx.fill();
+          ctx.strokeStyle = unlocked ? "rgba(253, 230, 138, 0.58)" : "rgba(255, 228, 230, 0.14)";
+          ctx.lineWidth = unlocked ? 1.5 : 1.1;
+          ctx.stroke();
+        }
+
+        ctx.lineCap = "round";
+        for (const [a, b] of STAR_LINKS) {
+          const bothLit = a < lit && b < lit;
+          const partial = !bothLit && Math.min(a, b) < lit;
+          if (!bothLit && !partial) continue;
+          const p1 = starPos(a), p2 = starPos(b);
+          ctx.strokeStyle = bothLit ? "rgba(253, 230, 138, 0.88)" : "rgba(251, 113, 133, 0.32)";
+          ctx.lineWidth = bothLit ? 2.1 : 1.2;
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+
+        for (let i = 0; i < STAR_DEFS.length; i++) {
+          const p = starPos(i);
+          const isLit = i < lit, isNext = i === lit;
+          const pulse = 0.5 + 0.5 * Math.sin(time * 0.07 + i * 0.8);
+
+          if (isNext) {
+            const haloR = 24 + pulse * 11 + hintBoost * 18;
+            const halo = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, haloR);
+            halo.addColorStop(0, "rgba(253, 230, 138, 0.92)");
+            halo.addColorStop(0.5, "rgba(251, 113, 133, 0.38)");
+            halo.addColorStop(1, "rgba(251, 113, 133, 0)");
+            ctx.fillStyle = halo;
+            ctx.beginPath(); ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.fillStyle = isLit ? "#fef08a" : (isNext ? "#fda4af" : "rgba(255, 228, 230, 0.48)");
+          ctx.beginPath(); ctx.arc(p.x, p.y, isLit ? 6.2 : (isNext ? 7.5 : 4.8), 0, Math.PI * 2); ctx.fill();
+
+          if (isLit || isNext) {
+            ctx.fillStyle = "rgba(255, 241, 244, 0.88)";
+            ctx.font = "11px ui-monospace, monospace";
+            ctx.textAlign = "center";
+            ctx.fillText(String(i + 1), p.x, p.y - 14);
+          }
+        }
+        ctx.restore();
+      }
+
+      function coneRadiusAt(t) {
+        return 8 + Math.pow(t, 0.88) * 114;
+      }
+
+      function coneYAt(t) {
+        return 148 - t * 172;
+      }
+
+      function drawQuad3D(p0, p1, p2, p3, scale, fill, stroke, lw, twoSided) {
+        const a = project3D(p0, scale), b = project3D(p1, scale), c = project3D(p2, scale), d = project3D(p3, scale);
+        const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        if (!twoSided && cross <= 0) return;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lw || 0.8;
+          ctx.stroke();
+        }
+      }
+
+      function drawBouquet3D() {
+        const scale = Math.min(W, H) * 0.0042 * bloom;
+        const items = [];
+
+        const rings = 5, segs = 20;
+        const outer = [], inner = [];
+        for (let r = 0; r <= rings; r++) {
+          const t = r / rings;
+          const rad = coneRadiusAt(t);
+          const y = coneYAt(t);
+          const rOut = [], rIn = [];
+          for (let s = 0; s <= segs; s++) {
+            const ang = (s / segs) * Math.PI * 2;
+            const fold = Math.sin(ang * 10 + t * 2) * (t * 6);
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            rOut.push(rot3D(ca * (rad + fold), y, sa * (rad + fold)));
+            rIn.push(rot3D(ca * (rad * 0.94 + fold * 0.6), y + 5, sa * (rad * 0.94 + fold * 0.6)));
+          }
+          outer.push(rOut);
+          inner.push(rIn);
+        }
+
+        const capPts = inner[rings];
+        const capCenter = rot3D(0, -20, 0);
+        for (let s = 0; s < segs; s++) {
+          const a = capPts[s], b = capPts[s + 1];
+          items.push({
+            z: (a.z + b.z + capCenter.z) / 3,
+            draw: () => {
+              const pa = project3D(a, scale), pb = project3D(b, scale), pc = project3D(capCenter, scale);
+              ctx.beginPath(); ctx.moveTo(pc.x, pc.y); ctx.lineTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.closePath();
+              ctx.fillStyle = "#3b0a1c"; ctx.fill();
+            }
+          });
+        }
+
+        for (let r = 0; r < rings; r++) {
+          for (let s = 0; s < segs; s++) {
+            const a = outer[r][s], b = outer[r + 1][s], c = outer[r + 1][s + 1], d = outer[r][s + 1];
+            const angMid = ((s + 0.5) / segs) * Math.PI * 2;
+            const light = 0.62 + 0.38 * Math.max(0, Math.cos(angMid + yaw));
+            const isRim = r === rings - 1;
+            const rr = Math.round(232 * light), gg = Math.round(156 * light), bb = Math.round(178 * light);
+            items.push({
+              z: (a.z + b.z + c.z + d.z) * 0.25,
+              draw: () => drawQuad3D(
+                a, b, c, d, scale,
+                `rgb(${rr},${gg},${bb})`,
+                isRim ? "rgba(253,230,138,0.65)" : "rgba(255,240,244,0.14)",
+                isRim ? 1.4 : 0.7,
+                false
+              )
+            });
+          }
+        }
+
+        const tBot = 0.44, tTop = 0.56;
+        const radBot = coneRadiusAt(tBot) + 2.6, radTop = coneRadiusAt(tTop) + 2.6;
+        const yBot = coneYAt(tBot), yTop = coneYAt(tTop);
+        const ribbonPts = [];
+        for (let s = 0; s <= segs; s++) {
+          const ang = (s / segs) * Math.PI * 2;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          ribbonPts.push({
+            b: rot3D(ca * radBot, yBot, sa * radBot),
+            t: rot3D(ca * radTop, yTop, sa * radTop),
+            z: sa * ((radBot + radTop) * 0.5)
+          });
+        }
+        for (let s = 0; s < segs; s++) {
+          const p0 = ribbonPts[s], p1 = ribbonPts[s + 1];
+          const midZ = (p0.z + p1.z) * 0.5 - 1.5;
+          items.push({
+            z: midZ,
+            draw: () => drawQuad3D(
+              p0.b, p0.t, p1.t, p1.b, scale,
+              "#be123c",
+              "rgba(253,230,138,0.55)",
+              0.9,
+              false
+            )
+          });
+        }
+
+        const rimRad = coneRadiusAt(1) - 2;
+        for (const p of pearls) {
+          const pt = rot3D(Math.cos(p.ang) * rimRad, -24, Math.sin(p.ang) * rimRad);
+          items.push({
+            z: pt.z - 2,
+            draw: () => {
+              const pr = project3D(pt, scale);
+              const r = Math.max(1.6, 3.6 * pr.k);
+              ctx.fillStyle = "#fef3c7";
+              ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        }
+
+        const bowRad = coneRadiusAt(0.5) + 5.5;
+        const bowY = coneYAt(0.5);
+        const bowCenter = rot3D(0, bowY, bowRad);
+        const bowWings = [
+          [rot3D(0, bowY, bowRad), rot3D(-22, bowY - 10, bowRad + 4), rot3D(-26, bowY + 6, bowRad + 3), rot3D(-4, bowY + 5, bowRad + 1)],
+          [rot3D(0, bowY, bowRad), rot3D(4, bowY + 5, bowRad + 1), rot3D(26, bowY + 6, bowRad + 3), rot3D(22, bowY - 10, bowRad + 4)],
+          [rot3D(-3, bowY + 4, bowRad + 1), rot3D(-14, bowY + 34, bowRad + 2), rot3D(-6, bowY + 36, bowRad + 1), rot3D(0, bowY + 7, bowRad + 1)],
+          [rot3D(3, bowY + 4, bowRad + 1), rot3D(0, bowY + 7, bowRad + 1), rot3D(6, bowY + 36, bowRad + 1), rot3D(14, bowY + 34, bowRad + 2)]
+        ];
+        bowWings.forEach((w, idx) => {
+          items.push({
+            z: bowCenter.z - 8,
+            draw: () => drawQuad3D(w[0], w[1], w[2], w[3], scale, idx < 2 ? "#e11d48" : "#9f1239", "rgba(253,230,138,0.5)", 0.9, true)
+          });
+        });
+        items.push({
+          z: bowCenter.z - 12,
+          draw: () => {
+            const pr = project3D(bowCenter, scale);
+            const r = Math.max(2.8, 5.8 * pr.k);
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+
+        const stemBase = rot3D(0, 144, 0);
+        flowers.forEach((f, idx) => {
+          const baseP = rot3D(f.x * bloom, f.y * bloom + (1 - bloom) * 40, f.z * bloom);
+          const midP = rot3D(f.x * 0.42 * bloom, 54, f.z * 0.42 * bloom);
+          items.push({
+            z: (baseP.z + stemBase.z) * 0.5 + 10,
+            draw: () => {
+              const p0 = project3D(stemBase, scale), p1 = project3D(midP, scale), p2 = project3D(baseP, scale);
+              ctx.strokeStyle = "#2d6a4f";
+              ctx.lineWidth = Math.max(1.8, 3.4 * p2.k);
+              ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke();
+            }
+          });
+
+          items.push({
+            z: baseP.z,
+            draw: () => {
+              if (f.type === "lilyOpen") {
+                const palettes = [
+                  [[165, 24, 92], [244, 114, 182]],
+                  [[190, 24, 93], [249, 168, 212]],
+                  [[136, 19, 55], [251, 113, 133]]
+                ][f.hue];
+                for (let k = 0; k < 6; k++) {
+                  const ang = (k * Math.PI) / 3 + f.rotY + Math.sin(time * 0.02 + idx) * 0.02;
+                  const len = 33 * f.size, wid = 10.5 * f.size;
+                  const cA = Math.cos(ang), sA = Math.sin(ang);
+                  const p0 = rot3D(f.x, f.y, f.z);
+                  const p1 = rot3D(f.x + cA * len * 0.55 - sA * wid, f.y - 10 * f.size, f.z + sA * len * 0.55 + cA * wid);
+                  const p2 = rot3D(f.x + cA * len, f.y - 4 * f.size, f.z + sA * len);
+                  const p3 = rot3D(f.x + cA * len * 0.55 + sA * wid, f.y - 10 * f.size, f.z + sA * len * 0.55 - cA * wid);
+
+                  const pr0 = project3D(p0, scale), pr1 = project3D(p1, scale), pr2 = project3D(p2, scale), pr3 = project3D(p3, scale);
+                  ctx.beginPath();
+                  ctx.moveTo(pr0.x, pr0.y); ctx.quadraticCurveTo(pr1.x, pr1.y, pr2.x, pr2.y); ctx.quadraticCurveTo(pr3.x, pr3.y, pr0.x, pr0.y);
+                  ctx.fillStyle = `rgb(${palettes[1][0]},${palettes[1][1]},${palettes[1][2]})`;
+                  ctx.fill();
+                  ctx.strokeStyle = `rgb(${palettes[0][0]},${palettes[0][1]},${palettes[0][2]})`;
+                  ctx.lineWidth = 1.1;
+                  ctx.stroke();
+                }
+                const cPr = project3D(baseP, scale);
+                ctx.fillStyle = "#fde68a";
+                ctx.beginPath(); ctx.arc(cPr.x, cPr.y, Math.max(2.2, 4.4 * cPr.k), 0, Math.PI * 2); ctx.fill();
+              } else if (f.type === "lilyBud") {
+                const top = rot3D(f.x, f.y - 22 * f.size, f.z);
+                const p0 = project3D(baseP, scale), p1 = project3D(top, scale);
+                ctx.strokeStyle = "#3a7d5c"; ctx.lineWidth = Math.max(3, 5.5 * p0.k); ctx.lineCap = "round";
+                ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+                ctx.fillStyle = "#f9a8d4";
+                ctx.beginPath(); ctx.ellipse(p1.x, p1.y, Math.max(2.5, 5.2 * p1.k), Math.max(4, 8.6 * p1.k), 0, 0, Math.PI * 2); ctx.fill();
+              } else if (f.type === "rose") {
+                const tones = ["#be185d", "#db2777", "#a21caf"];
+                const pr = project3D(baseP, scale);
+                const r = Math.max(4, 11.5 * f.size * pr.k);
+                for (let l = 0; l < 3; l++) {
+                  ctx.fillStyle = tones[f.tone];
+                  ctx.globalAlpha = 0.72 + l * 0.14;
+                  ctx.beginPath(); ctx.arc(pr.x, pr.y, r * (1 - l * 0.24), 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+              } else {
+                const top = rot3D(f.x, f.y - 16 * f.size, f.z);
+                const p0 = project3D(baseP, scale), p1 = project3D(top, scale);
+                ctx.fillStyle = "#fef3c7"; ctx.strokeStyle = "#f9a8d4"; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.ellipse((p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5, Math.max(3.5, 7.6 * p1.k), Math.max(5, 11.5 * p1.k), 0, 0, Math.PI * 2);
+                ctx.fill(); ctx.stroke();
+              }
+            }
+          });
+        });
+
+        for (let i = 0; i < babyBreath.length; i += 2) {
+          const b = babyBreath[i];
+          const p = rot3D(b.x * bloom, b.y * bloom + (1 - bloom) * 35, b.z * bloom);
+          items.push({
+            z: p.z,
+            draw: () => {
+              const pr = project3D(p, scale);
+              const r = Math.max(1.3, b.r * pr.k * 1.4);
+              ctx.fillStyle = "rgba(255,251,252,0.88)";
+              ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        }
+
+        const tikkiBase = rot3D(0, -82 * bloom, 0);
+        items.push({
+          z: tikkiBase.z - 26,
+          draw: () => {
+            const pr = project3D(tikkiBase, scale);
+            const s = Math.max(16, 26 * pr.k);
+            ctx.save();
+            ctx.translate(pr.x, pr.y);
+            ctx.strokeStyle = "#18181b"; ctx.lineWidth = Math.max(1.6, 2.2 * pr.k);
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.25, -s * 0.65); ctx.quadraticCurveTo(-s * 0.55, -s * 1.2, -s * 0.68, -s * 1.25);
+            ctx.moveTo(s * 0.25, -s * 0.65); ctx.quadraticCurveTo(s * 0.55, -s * 1.2, s * 0.68, -s * 1.25);
+            ctx.stroke();
+            ctx.fillStyle = "#18181b";
+            ctx.beginPath(); ctx.arc(-s * 0.68, -s * 1.25, s * 0.12, 0, Math.PI * 2); ctx.arc(s * 0.68, -s * 1.25, s * 0.12, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#e11d48";
+            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.78, s * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#18181b";
+            ctx.beginPath(); ctx.arc(-s * 0.62, -s * 0.18, s * 0.11, 0, Math.PI * 2); ctx.arc(s * 0.62, -s * 0.18, s * 0.11, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#1d4ed8";
+            ctx.beginPath(); ctx.ellipse(-s * 0.24, 0, s * 0.16, s * 0.25, 0, 0, Math.PI * 2); ctx.ellipse(s * 0.24, 0, s * 0.16, s * 0.25, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(-s * 0.28, -s * 0.08, s * 0.065, 0, Math.PI * 2); ctx.arc(s * 0.2, -s * 0.08, s * 0.065, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#18181b"; ctx.lineWidth = Math.max(1.2, 1.8 * pr.k);
+            ctx.beginPath(); ctx.arc(0, s * 0.16, s * 0.18, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+            ctx.restore();
+          }
+        });
+
+        items.sort((a, b) => b.z - a.z);
+        for (const it of items) it.draw();
+      }
+
+      function drawBursts() {
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i]; b.r += 2.2; b.alpha -= 0.028;
+          if (b.alpha <= 0) { bursts.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(253, 230, 138, ${b.alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+
+      function loop() {
+        time++;
+        panX += (targetPanX - panX) * 0.08;
+        panY += (targetPanY - panY) * 0.08;
+        if (hintBoost > 0) hintBoost = Math.max(0, hintBoost - 0.03);
+
+        if (revealed) {
+          bloom += (1 - bloom) * 0.055;
+          if (autoOrbit && !dragStart) targetYaw += 0.0085;
+        }
+        yaw += (targetYaw - yaw) * 0.08;
+        pitch += (targetPitch - pitch) * 0.08;
+        zoom += (targetZoom - zoom) * 0.1;
+
+        cy = Math.cos(yaw); sy = Math.sin(yaw);
+        cp = Math.cos(pitch); sp = Math.sin(pitch);
+
+        drawBackdrop();
+        if (!revealed || bloom < 0.92) {
+          ctx.save();
+          ctx.globalAlpha = revealed ? Math.max(0, 1 - bloom) : 1;
+          drawConstellation();
+          ctx.restore();
+        }
+        if (revealed && bloom > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, bloom * 1.25);
+          drawBouquet3D();
+          ctx.restore();
+        }
+        drawBursts();
+        requestAnimationFrame(loop);
+      }
+
+      function touchDist(touches) {
+        return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+      }
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (revealed && e.touches.length === 2) {
+          pinchDist = touchDist(e.touches);
+          dragStart = null;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (revealed && e.touches.length === 2 && pinchDist) {
+          const d = touchDist(e.touches);
+          targetZoom = Math.max(0.45, Math.min(1.85, targetZoom * (d / pinchDist)));
+          pinchDist = d;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) pinchDist = null;
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!started || pinchDist) return;
+        dragMode = revealed ? "orbit" : "pan";
+        dragStart = { x: e.clientX, y: e.clientY, px: targetPanX, py: targetPanY, yw: targetYaw, pt: targetPitch };
+        didDrag = false;
+        if (revealed) { autoOrbit = false; orbitBtn.classList.remove("active"); }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragStart || pinchDist) return;
+        const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+        if (Math.hypot(dx, dy) > 6) didDrag = true;
+        if (dragMode === "orbit") {
+          targetYaw = dragStart.yw - dx * 0.012;
+          targetPitch = Math.max(-0.65, Math.min(0.8, dragStart.pt + dy * 0.008));
+        } else {
+          targetPanX = Math.max(-60, Math.min(60, dragStart.px + dx * 0.45));
+          targetPanY = Math.max(-50, Math.min(50, dragStart.py + dy * 0.45));
+        }
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (!dragStart) return;
+        const wasDrag = didDrag;
+        dragStart = null;
+        if (wasDrag || !started || revealed) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const target = starPos(lit);
+        if (Math.hypot(x - target.x, y - target.y) <= 54) {
+          lightStar(lit);
+        }
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        if (!revealed) return;
+        e.preventDefault();
+        targetZoom = Math.max(0.45, Math.min(1.85, targetZoom - e.deltaY * 0.001));
+      }, { passive: false });
+
+      startBtn.addEventListener("click", () => {
+        started = true;
+        intro.classList.add("gone");
+        intro.style.display = "none";
+        playNote(523.25, 0.45, 0, 0.06);
+      });
+
+      revealBtn.addEventListener("click", () => {
+        completeModal.classList.add("gone");
+        completeModal.style.display = "none";
+        revealed = true;
+        autoOrbit = true;
+        targetYaw = 0.25;
+        targetPitch = 0.28;
+        targetZoom = 0.92;
+        zoomOutBtn.style.display = "inline-flex";
+        zoomInBtn.style.display = "inline-flex";
+        orbitBtn.style.display = "inline-flex";
+        orbitBtn.classList.add("active");
+        dock.classList.add("show");
+        updateHud();
+        playChord();
+      });
+
+      zoomOutBtn.addEventListener("click", () => {
+        targetZoom = Math.max(0.45, targetZoom - 0.16);
+      });
+
+      zoomInBtn.addEventListener("click", () => {
+        targetZoom = Math.min(1.85, targetZoom + 0.16);
+      });
+
+      hintBtn.addEventListener("click", () => {
+        if (completed) return;
+        hintBoost = 1;
+        const p = starPos(lit);
+        bursts.push({ x: p.x, y: p.y, r: 6, alpha: 0.85 });
+        playNote(SCALE[lit % SCALE.length], 0.3, 0, 0.04);
+      });
+
+      orbitBtn.addEventListener("click", () => {
+        autoOrbit = !autoOrbit;
+        orbitBtn.classList.toggle("active", autoOrbit);
+      });
+
+      chimeBtn.addEventListener("click", () => {
+        playChord();
+      });
+
+      resetBtn.addEventListener("click", () => resetToSky());
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "🔊" : "🔇";
+        if (soundOn) playNote(659.25, 0.25, 0, 0.05);
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      updateHud();
+      loop();
+    })();
   </script>
 </body>
 </html>
